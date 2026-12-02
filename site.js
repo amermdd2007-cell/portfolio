@@ -1,103 +1,126 @@
-// Language switch (English / Arabic) and the work reveal. No library.
-// Every translatable element carries its Arabic in data-ar (HTML allowed); the English stays in the markup,
-// so the page reads in full without script. data-ar-alt / data-ar-aria / data-ar-href swap attributes.
+// Amer AL Dalaq: the language switch, the reels player and the motion switch.
+// Loaded first of the modules, so the Arabic words are in place before motion.js lends the h1 its masks.
+
 const root = document.documentElement;
+const ar = new URLSearchParams(location.search).get('lang') === 'ar';
 
-// the language lives in the address (?lang=ar), so a shared link opens in the language it was sent in
-function readLang() {
-  return new URLSearchParams(location.search).get('lang') === 'ar' ? 'ar' : 'en';
+// ---------------------------------------------------------------- language: ?lang=ar only, never stored
+if (ar) {
+  const font = document.createElement('link');
+  font.rel = 'stylesheet';
+  font.href = 'https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap';
+  document.head.appendChild(font);
+  for (const el of document.querySelectorAll('[data-ar]')) {
+    if (el.tagName === 'TITLE') document.title = el.dataset.ar;
+    else el.textContent = el.dataset.ar;
+  }
+  for (const el of document.querySelectorAll('[data-ar-alt]')) el.setAttribute('alt', el.dataset.arAlt);
+  for (const el of document.querySelectorAll('[data-ar-aria]')) el.setAttribute('aria-label', el.dataset.arAria);
+  for (const el of document.querySelectorAll('[data-ar-content]')) el.setAttribute('content', el.dataset.arContent);
+  // links to the other pages keep the language
+  for (const a of document.querySelectorAll('a[href]')) {
+    const h = a.getAttribute('href');
+    if (a.hasAttribute('data-lang-link') || /^(mailto:|https?:|#)/.test(h)) continue;
+    const [path, hash] = h.split('#');
+    if (!/\.html$/.test(path)) continue;
+    a.setAttribute('href', `${path}?lang=ar${hash ? '#' + hash : ''}`);
+  }
 }
-
-function loadArabicFont() {
-  if (document.getElementById('font-ar')) return;
-  const l = document.createElement('link');
-  l.id = 'font-ar'; l.rel = 'stylesheet';
-  l.href = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap';
-  document.head.appendChild(l);
+for (const a of document.querySelectorAll('[data-lang-link]')) {
+  const page = location.pathname.split('/').pop() || 'index.html';
+  if (ar) { a.textContent = 'English'; a.lang = 'en'; a.href = page + location.hash; }
+  else { a.href = `${page}?lang=ar${location.hash}`; }
 }
+if (ar) root.setAttribute('data-i18n', 'ar');
+root.classList.remove('i18n-wait');
 
-function swap(el, attr, key) {
-  const enKey = 'en' + key;
-  if (el.dataset[enKey] === undefined) el.dataset[enKey] = attr ? (el.getAttribute(attr) ?? '') : el.innerHTML;
-  return el.dataset[enKey];
-}
-
-function apply(lang) {
-  const ar = lang === 'ar';
-  if (ar) loadArabicFont();
-  root.lang = ar ? 'ar' : 'en';
-  root.dir = ar ? 'rtl' : 'ltr';
-  document.querySelectorAll('[data-ar]').forEach(el => {
-    const en = swap(el, null, 'Html');
-    el.innerHTML = ar ? el.dataset.ar : en;
+// ---------------------------------------------------------------- reels: the poster turns into the video on a press
+for (const btn of document.querySelectorAll('[data-reel]')) {
+  btn.addEventListener('click', () => {
+    const v = document.createElement('video');
+    v.src = `video/${btn.dataset.reel}.mp4`;
+    v.poster = `video/${btn.dataset.reel}.webp`;
+    v.controls = true; v.playsInline = true; v.preload = 'auto';
+    v.setAttribute('aria-label', btn.getAttribute('aria-label'));
+    btn.replaceWith(v);
+    v.addEventListener('error', () => {
+      const note = document.createElement('p');
+      note.className = 'reel__error';
+      note.setAttribute('role', 'status');
+      note.textContent = ar ? 'لم يُحمَّل الفيديو. جرّب مرة أخرى بعد قليل.' : 'The video did not load. Try again in a moment.';
+      v.replaceWith(btn);
+      btn.after(note);
+    }, { once: true });
+    v.play().catch(() => {});
+    v.focus();
   });
-  for (const [data, attr] of [['arAlt', 'alt'], ['arAria', 'aria-label'], ['arContent', 'content'], ['arTitle', 'title']]) {
-    document.querySelectorAll(`[data-${data.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}]`).forEach(el => {
-      const en = swap(el, attr, data);
-      el.setAttribute(attr, ar ? el.dataset[data] : en);
+}
+
+// ---------------------------------------------------------------- the motion switch (WCAG 2.2.2)
+const KEY = 'amer-motion-paused';
+const label = { en: ['Pause motion', 'Play motion'], ar: ['أوقف الحركة', 'شغّل الحركة'] };
+function holdLoops(on) {
+  // the kit's loops each have their own pause button: press the ones that are not already where we want them
+  for (const b of document.querySelectorAll('.loop-pause, .ui-pause')) {
+    if (b.classList.contains('is-paused') !== on) b.click();
+  }
+}
+function setPaused(on, save = true) {
+  root.toggleAttribute('data-motion-paused', on);
+  for (const t of document.querySelectorAll('[data-motion-toggle]')) {
+    t.setAttribute('aria-pressed', String(on));
+    t.setAttribute('aria-label', (ar ? label.ar : label.en)[on ? 1 : 0]);
+  }
+  holdLoops(on);
+  if (save) { try { sessionStorage.setItem(KEY, on ? '1' : '0'); } catch { /* private mode: this page only */ } }
+}
+for (const t of document.querySelectorAll('[data-motion-toggle]')) {
+  t.addEventListener('click', () => setPaused(!root.hasAttribute('data-motion-paused')));
+}
+let start = false;
+try { start = sessionStorage.getItem(KEY) === '1'; } catch { /* no storage */ }
+if (start) {
+  root.setAttribute('data-motion-paused', '');
+  // the loops mount after system.js: hold them once they exist
+  const wait = () => (document.querySelector('.loop-pause, .ui-pause') ? setPaused(true, false) : setTimeout(wait, 300));
+  setTimeout(wait, 300);
+}
+
+// ---------------------------------------------------------------- the viewer: a gallery row, larger, in a dialog
+// (made on the first press only, so the page itself stays header, main and footer)
+let dlg = null, big = null, from = null;
+function viewer() {
+  if (dlg) return dlg;
+  dlg = document.createElement('dialog');
+  dlg.className = 'viewer';
+  dlg.innerHTML = `<button class="viewer__close" type="button" aria-label="${ar ? 'إغلاق' : 'Close'}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><img alt="">`;
+  document.body.appendChild(dlg);
+  big = dlg.querySelector('img');
+  dlg.querySelector('.viewer__close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { if (from) from.focus(); });
+  return dlg;
+}
+if (typeof HTMLDialogElement === 'function') {
+  for (const b of document.querySelectorAll('[data-view]')) {
+    b.addEventListener('click', () => {
+      const d = viewer();
+      const narrow = b.dataset.viewNarrow && matchMedia('(max-width: 639px)').matches;
+      big.src = narrow ? b.dataset.viewNarrow : b.dataset.view;
+      big.alt = b.querySelector('img')?.alt || '';
+      from = b;
+      d.showModal();
     });
   }
-  const t = document.querySelector('title');
-  if (t && t.dataset.arTitleText) {
-    if (t.dataset.enTitleText === undefined) t.dataset.enTitleText = t.textContent;
-    t.textContent = ar ? t.dataset.arTitleText : t.dataset.enTitleText;
-  }
-  document.querySelectorAll('[data-lang-toggle]').forEach(b => {
-    b.textContent = ar ? 'English' : 'العربية';
-    b.lang = ar ? 'en' : 'ar';
-    b.setAttribute('aria-label', ar ? 'Read this page in English' : 'اقرأ الصفحة بالعربية');
-  });
-  // keep the language when moving between pages
-  document.querySelectorAll('a[href]:not([lang])').forEach(a => {
-    const h = a.getAttribute('href');
-    if (!h || /^(https?:|mailto:|#)/.test(h)) return;
-    const m = h.match(/^([^?#]*)(\?[^#]*)?(#.*)?$/);
-    a.setAttribute('href', m[1] + (ar ? '?lang=ar' : '') + (m[3] || ''));
-  });
-  root.classList.remove('i18n-wait');
 }
 
-let lang = readLang();
-apply(lang);
-document.querySelectorAll('[data-lang-toggle]').forEach(b => b.addEventListener('click', () => {
-  lang = lang === 'ar' ? 'en' : 'ar';
-  const u = new URL(location.href);
-  if (lang === 'ar') u.searchParams.set('lang', 'ar'); else u.searchParams.delete('lang');
-  history.replaceState(null, '', u);
-  apply(lang);
-}));
-
-// Motion on scroll, asked for in the brief: once per element, started on its first visible pixel, so
-// nothing is ever hidden before (no script, no IntersectionObserver or reduced motion: everything stands).
-//  [data-reveal="stagger"]  its children rise 28px and fade in, 90ms apart
-//  [data-reveal]            the element itself
-//  [data-reveal-img]        a picture uncovers from the bottom while it settles from 1.06
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const OUT = 'cubic-bezier(.23,1,.32,1)', INOUT = 'cubic-bezier(.77,0,.175,1)';
-const rise = (el, delay) => el.animate(
-  [{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }],
-  { duration: 760, delay, easing: OUT, fill: 'backwards' });
-function play(el) {
-  if (el.matches('[data-reveal-img]')) {
-    el.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1100, easing: INOUT, fill: 'backwards' });
-    const img = el.querySelector('img');
-    if (img) img.animate([{ transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 1400, easing: OUT, fill: 'backwards' });
-  } else if (el.dataset.reveal === 'stagger') {
-    [...el.children].forEach((c, i) => rise(c, i * 90));
-  } else {
-    rise(el, 0);
-  }
-}
-const items = [...document.querySelectorAll('[data-reveal], [data-reveal-img]')];
-if (!still && 'IntersectionObserver' in window && items.length) {
-  root.classList.add('reveal-on');
-  const io = new IntersectionObserver(entries => {
-    entries.filter(e => e.isIntersecting).forEach(e => { play(e.target); io.unobserve(e.target); });
-  }, { rootMargin: '0px', threshold: 0 });
-  // what is already on screen at load is part of the page's first paint: it stands
-  requestAnimationFrame(() => items.forEach(el => {
-    const r = el.getBoundingClientRect();
-    if (r.top < innerHeight && r.bottom > 0) return;
-    io.observe(el);
-  }));
+// ---------------------------------------------------------------- copy the address (when no mail app opens)
+for (const b of document.querySelectorAll('[data-copy]')) {
+  const said = b.getAttribute('aria-label');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); } catch { return; }
+    b.classList.add('is-done');
+    b.setAttribute('aria-label', ar ? 'نُسخ العنوان' : 'Address copied');
+    setTimeout(() => { b.classList.remove('is-done'); b.setAttribute('aria-label', said); }, 1800);
+  });
 }

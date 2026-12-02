@@ -1,0 +1,119 @@
+{
+ "pair:bug-hunter/v2-home+bug-hunter/v2-level": {
+  "file": "bug-hunter-v2-home--bug-hunter-v2-level",
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "pair:bug-hunter/game+bug-hunter/result": {
+  "file": "bug-hunter-game--bug-hunter-result",
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "pair:masar/onboarding+masar/diagnostic": {
+  "file": "masar-onboarding--masar-diagnostic",
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "pair:masar/map+masar/home-dark": {
+  "file": "masar-map--masar-home-dark",
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "pair:masar/rafeeq-dark+masar/profile-dark": {
+  "file": "masar-rafeeq-dark--masar-profile-dark",
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "pair:travel-jo/038+travel-jo/049": {
+  "file": "travel-jo-038--travel-jo-049",
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "pair:travel-jo/012+travel-jo/017": {
+  "file": "travel-jo-012--travel-jo-017",
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "pair:video:i-plus-plus+video:i-plus-plus-b": {
+  "file": "v-i-plus-plus--v-i-plus-plus-b",
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "pair:video:cpp-cheat-sheet+video:cpp-cheat-sheet-b": {
+  "file": "v-cpp-cheat-sheet--v-cpp-cheat-sheet-b",
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "pair:video:cpp-in-a-minute+video:cpp-in-a-minute-b": {
+  "file": "v-cpp-in-a-minute--v-cpp-in-a-minute-b",
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "pair:marketing/poster-light+marketing/poster-dark": {
+  "file": "marketing-poster-light--marketing-poster-dark",
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "pair:marketing/update-post+marketing/story": {
+  "file": "marketing-update-post--marketing-story",
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "pair:video:wasla-1+video:wasla-1-b": {
+  "file": "v-wasla-1--v-wasla-1-b",
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   800,
+   1600
+  ]
+ }
+}
