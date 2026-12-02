@@ -244,12 +244,22 @@ def sheets():
         else:
             n = 6 if kind == 'phones' else 3
             tw = (W - (n - 1) * gap) / n
-            ratio = min(max(source_of(k).height / source_of(k).width for k in keys), 2.25 if kind == 'phones' else 1.3)   # the tallest piece sets the row, up to a phone's shape; longer screens sit whole inside
+            ratio = min(max(source_of(k).height / source_of(k).width for k in keys), 2.25 if kind == 'phones' else 1.34)   # the tallest piece sets the row, up to a phone's shape; longer screens sit whole inside
             h = round(tw * ratio)
             sizes = [(round(tw), h, 'contain')] * len(keys)
+        linked = kind == 'posts' and sid.startswith('ieee')   # the three SIGHT posts are one linked design
+        if linked:
+            trip = source_of('ieee/triptych')
+            h = round(W * trip.height / trip.width)
         sheet = Image.new('RGBA', (W, h), (0, 0, 0, 0))
+        if linked:
+            tt = trip.resize((W, h), Image.LANCZOS).convert('RGBA')
+            mask = Image.new('L', (W, h), 0)
+            ImageDraw.Draw(mask).rounded_rectangle((0, 0, W - 1, h - 1), r, fill=255)
+            tt.putalpha(mask)
+            sheet.alpha_composite(tt)
         x = 0.0
-        for k, (tw, th, mode) in zip(keys, sizes):
+        for k, (tw, th, mode) in zip([] if linked else keys, sizes):
             im = source_of(k)
             t = tile(im, (tw, th), 0.0 if kind in ('phones', 'tablets') else 0.5, mode).convert('RGBA')
             if mode == 'contain':
@@ -272,10 +282,18 @@ def sheets():
             vh = round(vw * sizes[0][1] / sizes[0][0])
             rows_v = [keys[j:j + per_v] for j in range(0, len(keys), per_v)]
             VH = len(rows_v) * vh + (len(rows_v) - 1) * vg
+            if linked:   # the viewer shows the linked SIGHT posts as one picture too
+                VH = round(VW * trip.height / trip.width)
             v = Image.new('RGBA', (VW, VH), (0, 0, 0, 0))
-            for ri, rw in enumerate(rows_v):
+            if linked:
+                tt = trip.resize((VW, VH), Image.LANCZOS).convert('RGBA')
+                mask = Image.new('L', (VW, VH), 0)
+                ImageDraw.Draw(mask).rounded_rectangle((0, 0, VW - 1, VH - 1), 24, fill=255)
+                tt.putalpha(mask)
+                v.alpha_composite(tt)
+            for ri, rw in enumerate([] if linked else rows_v):
                 for ci, k in enumerate(rw):
-                    t = tile(source_of(k), (vw, vh), 0.0 if kind != 'posts' else 0.5, None).convert('RGBA')
+                    t = tile(source_of(k), (vw, vh), 0.5, 'contain').convert('RGBA')
                     mask = Image.new('L', (vw, vh), 0)
                     ImageDraw.Draw(mask).rounded_rectangle((0, 0, vw - 1, vh - 1), 24, fill=255)
                     t.putalpha(mask)
@@ -287,12 +305,18 @@ def sheets():
         per = 3 if kind == 'phones' else 2 if kind in ('tablets', 'posts') else 1
         cells = []
         for k, (tw0, th0, mode) in zip(keys, sizes):
-            cw = (NW - (per - 1) * ng) / per
+            cw = NW if linked else (NW - (per - 1) * ng) / per
             ch = round(cw * th0 / tw0)
             cells.append((k, round(cw), ch, mode))
-        rows_n = [cells[j:j + per] for j in range(0, len(cells), per)]
+        rows_n = [cells[j:j + 1] for j in range(len(cells))] if linked else [cells[j:j + per] for j in range(0, len(cells), per)]
         NH = sum(max(c[2] for c in rw) for rw in rows_n) + ng * (len(rows_n) - 1)
         narrow = Image.new('RGBA', (NW, NH), (0, 0, 0, 0))
+        if False:   # (kept for reference: the triptych at phone width was too small to read)
+            tt = trip.resize((NW, NH), Image.LANCZOS).convert('RGBA')
+            mask = Image.new('L', (NW, NH), 0)
+            ImageDraw.Draw(mask).rounded_rectangle((0, 0, NW - 1, NH - 1), 16, fill=255)
+            tt.putalpha(mask)
+            narrow.alpha_composite(tt)
         y = 0
         for rw in rows_n:
             x = (NW - (sum(c[1] for c in rw) + ng * (len(rw) - 1))) / 2
@@ -312,9 +336,17 @@ def sheets():
             TW, tg = 1344, 24
             cw = round((TW - 2 * tg) / 3)
             ch = round(cw * (4 / 3 if sid.startswith('ieee') else 5 / 4))
+            if linked:
+                ch = round(TW * trip.height / trip.width)
             tab = Image.new('RGBA', (TW, ch), (0, 0, 0, 0))
-            for j, k in enumerate(keys[:3]):
-                t = tile(source_of(k), (cw, ch), 0.5, None).convert('RGBA')
+            if linked:
+                tt = trip.resize((TW, ch), Image.LANCZOS).convert('RGBA')
+                mask = Image.new('L', (TW, ch), 0)
+                ImageDraw.Draw(mask).rounded_rectangle((0, 0, TW - 1, ch - 1), 20, fill=255)
+                tt.putalpha(mask)
+                tab.alpha_composite(tt)
+            for j, k in enumerate([] if linked else keys[:3]):
+                t = tile(source_of(k), (cw, ch), 0.5, 'contain').convert('RGBA')
                 mask = Image.new('L', (cw, ch), 0)
                 ImageDraw.Draw(mask).rounded_rectangle((0, 0, cw - 1, ch - 1), 20, fill=255)
                 t.putalpha(mask)
