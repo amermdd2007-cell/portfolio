@@ -427,7 +427,7 @@ function gallery(g, i, p) {
           </figure>`).join('')}
         </div>`;
     return `
-  <section class="section" id="${id}" style="--h: 1; --hm: 2" aria-labelledby="${id}-h">
+  <section class="section" id="${id}" style="--h: 1; --hm: 1" aria-labelledby="${id}-h">
     <div class="wrap">
       ${head}
       ${inner}

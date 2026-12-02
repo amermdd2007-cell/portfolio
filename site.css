@@ -360,3 +360,54 @@ main > section[data-moment="pinned-chapters"]:not(.is-live) > .wrap { height: au
 @media (max-width: 639px) { .work-card__screen { border-radius: 10px 10px 0 0; } }
 /* eight projects in the footer list: the rows sit a step closer on wide screens so the close stays one screen */
 @media (min-width: 640px) { .closing__links .footer__col ul { gap: var(--s-2); } }
+
+/* a phone in "desktop site" mode (Chrome lays the page out about 980px wide and over 2,000px tall), or any
+   screen from 640px up that is far taller than wide: a "screen" counts as at most 78% of the width, so each
+   section keeps the shape it has on a 1024x768 screen instead of a 2,000px column with its content at the top */
+@media (min-width: 640px) and (max-width: 1279px) and (max-aspect-ratio: 2/3) {
+  :root {
+    --scr: min(100svh, 78vw);
+    --ly-fit: calc(var(--scr) - var(--padt, 120px) - var(--padb, 72px) - var(--bar, 0px));
+    --pl-room: calc(var(--scr) - var(--padt) - var(--padb) - var(--bar));
+  }
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing { min-height: calc(var(--h, 1) * var(--scr)); }
+  /* the chapters are not pinned here (under 1024px), so they read as one list: one screen at least, not their scroll length */
+  main > section[data-moment="pinned-chapters"][data-moment]:not(.is-live) { min-height: var(--scr); }
+  /* the first screen is taller than one counted screen, so the picture under the words keeps its room */
+  main > :is(.hero, .section--hero) { height: auto; min-height: calc(var(--scr) * 1.3); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; }
+  main > :is(.hero, .section--hero) > .wrap { height: auto; }
+}
+
+/* ---------------------------------------------------------------- whole pictures (Amer: nothing cut)
+   every picture and video shows all of itself: the boxes keep their shape and the piece sits inside them on
+   the box's own ground, never cropped to fill it */
+/* the home hero: the collage of whole pieces sits inside the lit frame */
+.hero__art > .ly-piece--main.hero-work { left: var(--s-6); top: var(--s-6); right: var(--s-6); bottom: var(--s-6); width: auto; height: auto; }
+.hero-work img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; }
+@media (max-width: 1023px) { .hero__art > .ly-piece--main.hero-work { left: var(--s-4); top: var(--s-4); right: var(--s-4); bottom: var(--s-4); } }
+/* the home Bug Hunter block: three whole screens, scaled to the room the screen leaves */
+.bh-real { padding: var(--s-6); }
+.bh-real img { width: auto; max-width: 100%; max-height: min(520px, calc(100svh - 380px)); }
+@media (max-width: 639px) { .bh-real { padding: var(--s-4); } .bh-real img { max-height: none; width: 100%; } }
+/* the reel posters keep the reels' own 9:16 at every size */
+.statement__reel { aspect-ratio: 9 / 16 !important; }
+.statement__reel img { object-fit: contain; }
+.reels .reel__play, .reel__play { aspect-ratio: 9 / 16 !important; }
+.reel__play img, .reel video { object-fit: contain; }
+/* the work cards: the cover whole on the panel's ground */
+.work-card .panel > .frame__img { object-fit: contain; object-position: 50% 50%; padding: var(--s-4); }
+@media (max-width: 639px) { .work-card .panel > .frame__img { padding: var(--s-2); } }
+/* the phone-app cards: the whole screen stands in the panel instead of being cut by its bottom edge */
+.work-card .stage > .work-card__rise { top: var(--s-4); bottom: var(--s-4); left: 0; right: 0; display: grid; place-items: center; }
+.work-card .stage > .work-card__rise > .work-card__screen { width: auto; height: 100%; max-width: calc(100% - 2 * var(--s-4)); object-fit: contain; border-radius: 14px; }
+/* the chapter pictures (process, every project story) and the services picture: whole, on the frame's ground */
+.mo-pc__visual > img, #process .mo-pc__visual img, #story .mo-pc__visual img { object-fit: contain !important; object-position: 50% 50% !important; }
+/* a phone: the phone-app cards' screen box spans the panel like the other covers (their left edges line up) */
+@media (max-width: 639px) {
+  .work-card .stage > .work-card__rise { top: var(--s-2); bottom: var(--s-2); }
+  .work-card .stage > .work-card__rise > .work-card__screen { width: 100%; height: 100%; max-width: none; border-radius: 0; box-shadow: none; }
+}
+/* the project heroes: the whole row of screens fits inside the lit window (scaled to its height), never cut by its foot */
+.hero--centred .hero__window > .pj-shot > picture { display: block; height: 100%; min-height: 0; }
+.hero--centred .hero__window > .pj-shot .pj-shot__img { height: 100%; width: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+@media (max-width: 639px) { .hero--centred .hero__window > .pj-shot > picture { height: auto; } .hero--centred .hero__window > .pj-shot .pj-shot__img { height: auto; width: 100%; } }
