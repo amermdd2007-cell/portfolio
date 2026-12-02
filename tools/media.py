@@ -177,13 +177,17 @@ def heroes():
     for slug, (keys, (rw, rh), focus, mode) in HEROES.items():
         n = len(keys)
         tw = 400 if n == 5 else 380
-        th = round(tw * (12 / 9 if n == 5 else rh / rw))
+        srcs = [source_of(k) for k in keys]
+        # whole pieces: a logo board keeps its fixed tile (drawn contained), every screen or post its own height
+        ths = [round(tw * rh / rw) if mode == 'contain' else round(tw * min(im.height / im.width, 2.25)) for im in srcs]
+        modes = [mode if mode == 'contain' or im.height / im.width <= 2.25 else 'contain' for im in srcs]
         gap, r, drop = 48, 28, [64, 32, 0, 32, 64] if n == 5 else [40, 0, 40]
         W = n * tw + (n - 1) * gap
-        H = th + max(drop) + 80
+        H = max(h + d for h, d in zip(ths, drop)) + 80
         sheet = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         for i, k in enumerate(keys):
-            t = tile(source_of(k), (tw, th), focus, mode)
+            th = ths[i]
+            t = tile(srcs[i], (tw, th), focus, modes[i])
             x, y = i * (tw + gap), drop[i]
             shadow = Image.new('RGBA', (tw + 120, th + 120), (0, 0, 0, 0))
             ImageDraw.Draw(shadow).rounded_rectangle((60, 84, 60 + tw, 84 + th), r, fill=(10, 14, 20, 90))
@@ -198,15 +202,16 @@ def heroes():
             sheet.resize((w, h), Image.LANCZOS).save(os.path.join(OUT, 'hero', f'{slug}-{w}.webp'), 'WEBP', quality=80, method=6)
         meta_h[slug] = {'w': W, 'h': H, 'widths': [W // 2, W]}
         # the phone's hero: the middle three (or all three), larger
-        mid = keys[1:4] if n == 5 else keys
+        mid = list(range(1, 4)) if n == 5 else list(range(n))
         mw = round(tw * 1.2)
-        mh = round(th * 1.2)
+        mhs = [round(ths[j] * 1.2) for j in mid]
         mg = 36
         MW = 3 * mw + 2 * mg
-        MH = mh + 40 + 60
+        MH = max(h + (40 if i != 1 else 0) for i, h in enumerate(mhs)) + 60
         m = Image.new('RGBA', (MW, MH), (0, 0, 0, 0))
-        for i, k in enumerate(mid):
-            t = tile(source_of(k), (mw, mh), focus, mode).convert('RGBA')
+        for i, j in enumerate(mid):
+            mh = mhs[i]
+            t = tile(srcs[j], (mw, mh), focus, modes[j]).convert('RGBA')
             mask = Image.new('L', (mw, mh), 0)
             ImageDraw.Draw(mask).rounded_rectangle((0, 0, mw - 1, mh - 1), r, fill=255)
             t.putalpha(mask)
@@ -239,9 +244,9 @@ def sheets():
         else:
             n = 6 if kind == 'phones' else 3
             tw = (W - (n - 1) * gap) / n
-            ratio = (16 / 9 if row.get('store') else 19.5 / 9) if kind == 'phones' else (4 / 3 if sid.startswith('ieee') and kind == 'posts' else 5 / 4)
+            ratio = min(max(source_of(k).height / source_of(k).width for k in keys), 2.25 if kind == 'phones' else 1.3)   # the tallest piece sets the row, up to a phone's shape; longer screens sit whole inside
             h = round(tw * ratio)
-            sizes = [(round(tw), h, 'cover')] * len(keys)
+            sizes = [(round(tw), h, 'contain')] * len(keys)
         sheet = Image.new('RGBA', (W, h), (0, 0, 0, 0))
         x = 0.0
         for k, (tw, th, mode) in zip(keys, sizes):
@@ -364,15 +369,16 @@ if __name__ == '__main__':
 def home_collage():
     W, gap, r = 1400, 40, 26
     cw = (W - gap) // 2
-    A = [('ieee/post-middle', 3 / 4, 0.0), ('wasla/profile', 1.0, 0.5)]
-    B = [('bug-hunter/game', 9 / 15, 0.12), ('video:cpp-in-a-minute', 9 / 14, 0.42)]
-    H = 1720
+    A = [('ieee/post-middle', None, 0.0), ('wasla/profile', None, 0.5)]
+    B = [('bug-hunter/game', None, 0.0)]
+    H = 1640
     sheet = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     for col, items, y0 in ((0, A, 0), (1, B, 96)):
         y = y0
         for k, ratio, focus in items:
-            th = round(cw / ratio)
-            t = tile(source_of(k), (cw, th), focus, None).convert('RGBA')
+            src = source_of(k)
+            th = round(cw * src.height / src.width)   # whole: the piece keeps its own shape
+            t = tile(src, (cw, th), focus, None).convert('RGBA')
             mask = Image.new('L', (cw, th), 0)
             ImageDraw.Draw(mask).rounded_rectangle((0, 0, cw - 1, th - 1), r, fill=255)
             t.putalpha(mask)
@@ -432,11 +438,12 @@ def pairs():
 def home_bh():
     keys = ['bug-hunter/home', 'bug-hunter/game', 'bug-hunter/result']
     tw, gap, r = 760, 48, 36
-    th = round(tw * 4 / 3)
+    srcs = [source_of(k) for k in keys]
+    th = max(round(tw * im.height / im.width) for im in srcs)
     W = 3 * tw + 2 * gap
     sheet = Image.new('RGBA', (W, th), (0, 0, 0, 0))
     for i, k in enumerate(keys):
-        t = tile(source_of(k), (tw, th), 0.0, None).convert('RGBA')
+        t = tile(srcs[i], (tw, th), 0.0, 'contain').convert('RGBA')
         mask = Image.new('L', (tw, th), 0)
         ImageDraw.Draw(mask).rounded_rectangle((0, 0, tw - 1, th - 1), r, fill=255)
         t.putalpha(mask)

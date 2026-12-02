@@ -1,7 +1,7 @@
 {
  "bug-hunter-00": {
   "w": 2560,
-  "h": 838,
+  "h": 837,
   "widths": [
    1280,
    2560
@@ -10,7 +10,7 @@
   "viewer": "img/sheet/bug-hunter-00-v-2400.webp",
   "narrow": {
    "w": 1080,
-   "h": 1514,
+   "h": 1512,
    "widths": [
     540,
     1080
@@ -27,7 +27,7 @@
  },
  "bug-hunter-10": {
   "w": 2560,
-  "h": 838,
+  "h": 837,
   "widths": [
    1280,
    2560
@@ -36,7 +36,7 @@
   "viewer": "img/sheet/bug-hunter-10-v-2400.webp",
   "narrow": {
    "w": 1080,
-   "h": 1514,
+   "h": 1512,
    "widths": [
     540,
     1080
@@ -53,7 +53,7 @@
  },
  "bug-hunter-20": {
   "w": 2560,
-  "h": 1027,
+  "h": 1068,
   "widths": [
    1280,
    2560
@@ -62,7 +62,7 @@
   "viewer": "img/sheet/bug-hunter-20-v-2400.webp",
   "narrow": {
    "w": 1080,
-   "h": 1344,
+   "h": 1398,
    "widths": [
     540,
     1080
@@ -79,7 +79,7 @@
  },
  "ieee-sight-00": {
   "w": 2560,
-  "h": 1095,
+  "h": 1068,
   "widths": [
    1280,
    2560
@@ -88,7 +88,7 @@
   "viewer": "img/sheet/ieee-sight-00-v-2400.webp",
   "narrow": {
    "w": 1080,
-   "h": 1432,
+   "h": 1398,
    "widths": [
     540,
     1080
@@ -208,7 +208,7 @@
  },
  "masar-00": {
   "w": 2560,
-  "h": 838,
+  "h": 836,
   "widths": [
    1280,
    2560
@@ -217,7 +217,7 @@
   "viewer": "img/sheet/masar-00-v-2400.webp",
   "narrow": {
    "w": 1080,
-   "h": 1514,
+   "h": 1510,
    "widths": [
     540,
     1080
@@ -234,7 +234,7 @@
  },
  "pocketdeck-00": {
   "w": 2560,
-  "h": 838,
+  "h": 859,
   "widths": [
    1280,
    2560
@@ -243,7 +243,7 @@
   "viewer": "img/sheet/pocketdeck-00-v-2400.webp",
   "narrow": {
    "w": 1080,
-   "h": 1514,
+   "h": 1552,
    "widths": [
     540,
     1080
@@ -260,7 +260,7 @@
  },
  "travel-jo-00": {
   "w": 2560,
-  "h": 838,
+  "h": 870,
   "widths": [
    1280,
    2560
@@ -269,7 +269,7 @@
   "viewer": "img/sheet/travel-jo-00-v-2400.webp",
   "narrow": {
    "w": 1080,
-   "h": 1514,
+   "h": 1570,
    "widths": [
     540,
     1080
@@ -286,7 +286,7 @@
  },
  "travel-jo-10": {
   "w": 2560,
-  "h": 838,
+  "h": 870,
   "widths": [
    1280,
    2560
@@ -295,7 +295,7 @@
   "viewer": "img/sheet/travel-jo-10-v-2400.webp",
   "narrow": {
    "w": 1080,
-   "h": 1514,
+   "h": 1570,
    "widths": [
     540,
     1080

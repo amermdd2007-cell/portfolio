@@ -48,7 +48,7 @@ try {
   ws.addEventListener('message', (e) => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.rej(new Error(m.error.message)) : p.res(m.result); } });
   await send('Page.enable'); await send('Runtime.enable');
   const pages = fs.readdirSync(root).filter((f) => f.endsWith('.html'));
-  const sizes = [[1920, 1080], [1536, 730], [1440, 900], [1280, 720], [1024, 768], [820, 1180], [768, 1024], [390, 844], [360, 740], [320, 640]];
+  const sizes = [[980, 2100], [1920, 1080], [1536, 730], [1440, 900], [1280, 720], [1024, 768], [820, 1180], [768, 1024], [390, 844], [360, 740], [320, 640]];
   for (const [w, h] of sizes) {
     await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 640 });
     for (const pg of pages) for (const q of ['', '?lang=ar']) {
