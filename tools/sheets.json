@@ -232,6 +232,32 @@
    ]
   }
  },
+ "pocketdeck-00": {
+  "w": 2560,
+  "h": 838,
+  "widths": [
+   1280,
+   2560
+  ],
+  "kind": "phones",
+  "viewer": "img/sheet/pocketdeck-00-v-2400.webp",
+  "narrow": {
+   "w": 1080,
+   "h": 1514,
+   "widths": [
+    540,
+    1080
+   ]
+  },
+  "tablet": {
+   "w": 1344,
+   "h": 1154,
+   "widths": [
+    672,
+    1344
+   ]
+  }
+ },
  "travel-jo-00": {
   "w": 2560,
   "h": 838,

@@ -1,12 +1,13 @@
 // Full-page screenshots of the site at the sizes Amer checks, in English and Arabic.
-// node tools/shots.mjs <baseUrl> <outDir>      (e.g. http://localhost:8792/ "C:/Users/amerm/Desktop/Portfolio shots")
+// node tools/shots.mjs <baseUrl> <outDir> [pages]      (e.g. http://localhost:8792/ "C:/Users/amerm/Desktop/Portfolio shots")
 // Scrolls each page through once first, so lazy pictures and the moments are in place, then waits for rest.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 
-const [base = 'http://localhost:8792/', out = 'shots/final'] = process.argv.slice(2);
+const [base = 'http://localhost:8792/', out = 'shots/final', onlyArg] = process.argv.slice(2);
+const only = onlyArg ? onlyArg.split(',') : null;   // optional: a comma list of pages, e.g. index,pocketdeck
 fs.mkdirSync(out, { recursive: true });
 const chrome = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'shots-'));
@@ -18,9 +19,10 @@ const send = (method, params = {}) => new Promise((res, rej) => { const i = ++id
 const jobs = [];
 const sizes = { '390': [390, 844, true], '768': [768, 1024, true], '1440': [1440, 900, false], '1536x730': [1536, 730, false] };
 for (const [name, s] of Object.entries(sizes)) for (const lang of ['en', 'ar']) jobs.push(['index', name, s, lang]);
-for (const pg of ['bug-hunter', 'ieee-sight', 'reels', 'bug-hunter-launch', 'wasla', 'masar', 'travel-jo']) {
+for (const pg of ['bug-hunter', 'ieee-sight', 'reels', 'bug-hunter-launch', 'wasla', 'masar', 'pocketdeck', 'travel-jo']) {
   jobs.push([pg, '1440', sizes['1440'], 'en'], [pg, '390', sizes['390'], 'en'], [pg, '1440', sizes['1440'], 'ar']);
 }
+if (only) jobs.splice(0, jobs.length, ...jobs.filter((j) => only.includes(j[0])));
 try {
   let targets;
   for (let k = 0; k < 50; k++) { try { targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); break; } catch { await sleep(200); } }

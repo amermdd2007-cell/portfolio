@@ -91,6 +91,18 @@
   "kind": "phones",
   "store": false
  },
+ "pocketdeck-00": {
+  "items": [
+   "pocketdeck/monitor",
+   "pocketdeck/power",
+   "pocketdeck/deck",
+   "pocketdeck/media",
+   "pocketdeck/pad",
+   "pocketdeck/share"
+  ],
+  "kind": "phones",
+  "store": false
+ },
  "travel-jo-00": {
   "items": [
    "travel-jo/001",

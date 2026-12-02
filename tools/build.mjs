@@ -270,11 +270,13 @@ function statement() {
 
 function workGrid() {
   const list = projects.filter((p) => p.slug !== 'bug-hunter');
-  const card = (p) => `<a class="card card--row span-4 work-card" href="${p.slug}.html">
+  const card = (p, span = 4) => `<a class="card card--row span-${span} work-card" href="${p.slug}.html">
           ${T('h3', p.name, 'class="t-card"')}
           ${T('p', p.card)}
           ${T('p', p.facts[0], 'class="card__role"')}
-          <div class="panel panel--flush">${pic(p.cover, p.coverAlt, { sizes: '(min-width: 640px) 620px, 240px' })}</div>
+          ${p.cardRise
+            ? `<div class="panel panel--flush"><div class="stage"><div class="at-rise fit work-card__rise">${pic(p.cover, p.coverAlt, { cls: 'ui work-card__screen', sizes: '(min-width: 640px) 240px, 120px' })}</div></div></div>`
+            : `<div class="panel panel--flush">${pic(p.cover, p.coverAlt, { sizes: '(min-width: 640px) 620px, 240px' })}</div>`}
         </a>`;
   return `
   <section class="section g2" id="work" aria-labelledby="work-h">
@@ -285,11 +287,11 @@ function workGrid() {
           ${T('p', home.workP, 'class="span-6 start-7 muted-lead"')}
         </div>
         <div class="grid work-row">
-          ${list.slice(0, 3).map(card).join('\n          ')}
+          ${list.slice(0, 3).map((p) => card(p)).join('\n          ')}
         </div>
       </div>
-      <div class="grid work-row">
-          ${list.slice(3).map(card).join('\n          ')}
+      <div class="grid work-row${list.length === 7 ? ' work-row--4' : ''}">
+          ${list.slice(3).map((p) => card(p, list.length === 7 ? 3 : 4)).join('\n          ')}
       </div>
     </div>
   </section>`;

@@ -488,6 +488,7 @@ export const projects = [
   },
   {
     slug: 'masar',
+    cardRise: true,   // the home card shows the phone screen rising from the bottom of its panel
     name: { en: 'Masar study app', ar: 'تطبيق مسار' },
     card: { en: 'A study app from the JORDAN.NEXT() hackathon, made by a team of three.', ar: 'تطبيق مذاكرة من هاكاثون JORDAN.NEXT()، صنعه فريق من ثلاثة.' },
     cover: 'masar/rafeeq-dark',
@@ -539,6 +540,73 @@ export const projects = [
           ['masar/appearance', 'The appearance setting', 'إعداد المظهر'],
           ['masar/home-dark', 'Home in my dark colours', 'الرئيسية بألواني الداكنة'],
           ['masar/home-light', 'Home in my light colours', 'الرئيسية بألواني الفاتحة'],
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'pocketdeck',
+    cardRise: true,   // the home card shows the phone screen rising from the bottom of its panel
+    name: { en: 'PocketDeck PC control app', ar: 'تطبيق PocketDeck' },
+    card: { en: 'A Flutter app that turns my old phone into a control panel for my PC.', ar: 'تطبيق Flutter يحوّل هاتفي القديم إلى لوحة تحكم لجهاز الكمبيوتر.' },
+    cover: 'pocketdeck/monitor',
+    coverAlt: { en: 'PocketDeck’s Monitor tab: live CPU, memory and GPU charts from the PC', ar: 'تبويب المراقبة في PocketDeck: رسوم حيّة للمعالج والذاكرة وكرت الشاشة من الكمبيوتر' },
+    title: { en: 'PocketDeck: a PC control panel on an old phone, by Amer AL Dalaq', ar: 'PocketDeck: لوحة تحكم للكمبيوتر على هاتف قديم، من عامر الدلق' },
+    desc: {
+      en: 'A Flutter app and a small Python agent that Amer AL Dalaq built for his own PC: live system numbers, music and volume, Claude Code sessions, shortcut buttons, a touchpad and file sharing, over Wi-Fi or a USB cable.',
+      ar: 'تطبيق Flutter ووكيل Python صغير بناهما عامر الدلق لجهازه: أرقام النظام لحظة بلحظة، والموسيقى والصوت، وجلسات Claude Code، وأزرار الاختصارات، ولوحة لمس، ومشاركة الملفات، عبر Wi-Fi أو كابل USB.',
+    },
+    h1: { en: 'PocketDeck, a control panel for my PC', ar: 'PocketDeck، لوحة تحكم لجهازي' },
+    lead: {
+      en: 'I built PocketDeck in Flutter for my old Android phone, with a small Python agent on the PC. It shows the PC’s load live, controls music and volume, and works as a touchpad and keyboard.',
+      ar: 'بنيت PocketDeck بـ Flutter لهاتفي القديم، مع وكيل Python صغير على الكمبيوتر. يعرض حمل الجهاز لحظة بلحظة، ويتحكم بالموسيقى والصوت، ويعمل لوحةَ لمس ولوحة مفاتيح.',
+    },
+    facts: [
+      { en: 'Flutter app and a Python agent', ar: 'تطبيق Flutter ووكيل Python' },
+      { en: 'Six tabs on one old phone', ar: 'ستة تبويبات على هاتف قديم' },
+      { en: 'Wi-Fi or a USB cable', ar: 'عبر Wi-Fi أو كابل USB' },
+    ],
+    hero: 'pocketdeck/monitor',
+    heroAlt: { en: 'Five PocketDeck tabs in a row: the shortcut buttons, media, the Monitor in the middle, disk and battery, and sharing', ar: 'خمسة تبويبات من PocketDeck في صف: أزرار الاختصارات، والوسائط، والمراقبة في الوسط، والقرص والبطارية، والمشاركة' },
+    storyH: { en: 'Why I built PocketDeck, and how it works', ar: 'لماذا بنيت PocketDeck، وكيف يعمل' },
+    story: [
+      {
+        h: { en: 'The idea behind PocketDeck', ar: 'فكرة PocketDeck' },
+        p: {
+          en: 'I saw a reel of a phone used as a second screen for a PC, and I wanted more from my spare phone: the PC’s live numbers, control of the songs I play in Brave, and a link over a USB cable as well as Wi-Fi.',
+          ar: 'رأيت فيديو لهاتف يُستعمل شاشةً ثانية للكمبيوتر، وأردت من هاتفي الاحتياطي أكثر من ذلك: أرقام الجهاز لحظة بلحظة، والتحكم بالأغاني التي أشغّلها في Brave، واتصالاً بكابل USB إلى جانب Wi-Fi.',
+        },
+        img: 'pair:pocketdeck/monitor+pocketdeck/media', alt: { en: 'The Monitor tab with live CPU and memory, and the Media tab playing a song from Brave', ar: 'تبويب المراقبة مع المعالج والذاكرة لحظة بلحظة، وتبويب الوسائط يشغّل أغنية من Brave' },
+      },
+      {
+        h: { en: 'A Flutter app and a Python agent', ar: 'تطبيق Flutter ووكيل Python' },
+        p: {
+          en: 'A small agent on the PC reads the CPU, memory, GPU, network, disk and battery every second and sends them to the phone. The phone pairs once with a six-digit PIN, and every command needs that pairing.',
+          ar: 'وكيل صغير على الكمبيوتر يقرأ المعالج والذاكرة وكرت الشاشة والشبكة والقرص والبطارية كل ثانية ويرسلها إلى الهاتف. يقترن الهاتف مرة واحدة برمز من ستة أرقام، ولا يُنفَّذ أي أمر من دون هذا الاقتران.',
+        },
+        img: 'pair:pocketdeck/power+pocketdeck/deck', alt: { en: 'Disk, battery and uptime on the Monitor tab, and the deck of eight shortcut buttons', ar: 'القرص والبطارية ومدة التشغيل في تبويب المراقبة، وأزرار الاختصارات الثمانية' },
+      },
+      {
+        h: { en: 'Six PocketDeck tabs on one phone', ar: 'ستة تبويبات في PocketDeck على هاتف واحد' },
+        p: {
+          en: 'Monitor, Claude, a deck of shortcut buttons, media with the volume of each app, a touchpad with a keyboard, and sharing for files, the clipboard and links.',
+          ar: 'المراقبة، وClaude، وأزرار الاختصارات، والوسائط مع صوت كل تطبيق، ولوحة لمس مع لوحة مفاتيح، ومشاركة الملفات والحافظة والروابط.',
+        },
+        img: 'pair:pocketdeck/pad+pocketdeck/share', alt: { en: 'The touchpad with shortcut keys, and the Share tab for files, the clipboard and links', ar: 'لوحة اللمس مع مفاتيح الاختصار، وتبويب المشاركة للملفات والحافظة والروابط' },
+      },
+    ],
+    galleries: [
+      {
+        h: { en: 'Every PocketDeck tab', ar: 'كل تبويبات PocketDeck' },
+        p: { en: 'Real screens from the app while it was linked to my PC.', ar: 'شاشات حقيقية من التطبيق وهو متصل بجهازي.' },
+        kind: 'phones',
+        items: [
+          ['pocketdeck/monitor', 'Monitor: CPU, memory and GPU', 'المراقبة: المعالج والذاكرة وكرت الشاشة'],
+          ['pocketdeck/power', 'Disk, battery and uptime', 'القرص والبطارية ومدة التشغيل'],
+          ['pocketdeck/deck', 'Eight shortcut buttons', 'ثمانية أزرار اختصار'],
+          ['pocketdeck/media', 'Media and the volume of each app', 'الوسائط وصوت كل تطبيق'],
+          ['pocketdeck/pad', 'Touchpad and keyboard', 'لوحة اللمس ولوحة المفاتيح'],
+          ['pocketdeck/share', 'Files, clipboard and links', 'الملفات والحافظة والروابط'],
         ],
       },
     ],

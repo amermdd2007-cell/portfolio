@@ -479,6 +479,54 @@
    488
   ]
  },
+ "pocketdeck/monitor": {
+  "w": 1236,
+  "h": 2745,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "pocketdeck/power": {
+  "w": 1236,
+  "h": 2745,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "pocketdeck/deck": {
+  "w": 1236,
+  "h": 2745,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "pocketdeck/media": {
+  "w": 1236,
+  "h": 2745,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "pocketdeck/pad": {
+  "w": 1236,
+  "h": 2745,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "pocketdeck/share": {
+  "w": 1236,
+  "h": 2745,
+  "widths": [
+   360,
+   720
+  ]
+ },
  "travel-jo/board": {
   "w": 1600,
   "h": 3202,

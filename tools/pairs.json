@@ -115,5 +115,32 @@
    800,
    1600
   ]
+ },
+ "pair:pocketdeck/monitor+pocketdeck/media": {
+  "file": "pocketdeck-monitor--pocketdeck-media",
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "pair:pocketdeck/power+pocketdeck/deck": {
+  "file": "pocketdeck-power--pocketdeck-deck",
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "pair:pocketdeck/pad+pocketdeck/share": {
+  "file": "pocketdeck-pad--pocketdeck-share",
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   800,
+   1600
+  ]
  }
 }
