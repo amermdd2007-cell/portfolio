@@ -1,0 +1,118 @@
+{
+ "bug-hunter-00": {
+  "items": [
+   "bug-hunter/home",
+   "bug-hunter/paths",
+   "bug-hunter/language",
+   "bug-hunter/game",
+   "bug-hunter/result",
+   "bug-hunter/lesson"
+  ],
+  "kind": "phones",
+  "store": false
+ },
+ "bug-hunter-10": {
+  "items": [
+   "bug-hunter/daily",
+   "bug-hunter/boss",
+   "bug-hunter/duel",
+   "bug-hunter/profile",
+   "bug-hunter/code-golf",
+   "bug-hunter/pet"
+  ],
+  "kind": "phones",
+  "store": false
+ },
+ "bug-hunter-20": {
+  "items": [
+   "bug-hunter/ipad-home",
+   "bug-hunter/ipad-game",
+   "bug-hunter/ipad-paths"
+  ],
+  "kind": "tablets",
+  "store": false
+ },
+ "ieee-sight-00": {
+  "items": [
+   "ieee/post-left",
+   "ieee/post-middle",
+   "ieee/post-right"
+  ],
+  "kind": "posts",
+  "store": false
+ },
+ "ieee-sight-10": {
+  "items": [
+   "ieee/lockup",
+   "ieee/pfp"
+  ],
+  "kind": "logo",
+  "store": false
+ },
+ "bug-hunter-launch-00": {
+  "items": [
+   "marketing/store-home",
+   "marketing/store-paths",
+   "marketing/store-level",
+   "marketing/store-boss",
+   "marketing/store-daily",
+   "marketing/store-lab"
+  ],
+  "kind": "phones",
+  "store": true
+ },
+ "bug-hunter-launch-10": {
+  "items": [
+   "marketing/launch-post",
+   "marketing/carousel-1",
+   "marketing/carousel-3"
+  ],
+  "kind": "posts",
+  "store": true
+ },
+ "bug-hunter-launch-20": {
+  "items": [
+   "marketing/carousel-5",
+   "marketing/daily-1",
+   "marketing/daily-3"
+  ],
+  "kind": "posts",
+  "store": true
+ },
+ "masar-00": {
+  "items": [
+   "masar/rafeeq-dark",
+   "masar/rafeeq-light",
+   "masar/profile-light",
+   "masar/appearance",
+   "masar/home-dark",
+   "masar/home-light"
+  ],
+  "kind": "phones",
+  "store": false
+ },
+ "travel-jo-00": {
+  "items": [
+   "travel-jo/001",
+   "travel-jo/010",
+   "travel-jo/012",
+   "travel-jo/017",
+   "travel-jo/038",
+   "travel-jo/049"
+  ],
+  "kind": "phones",
+  "store": false
+ },
+ "travel-jo-10": {
+  "items": [
+   "travel-jo/014",
+   "travel-jo/018",
+   "travel-jo/022",
+   "travel-jo/066",
+   "travel-jo/057",
+   "travel-jo/069"
+  ],
+  "kind": "phones",
+  "store": false
+ }
+}

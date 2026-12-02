@@ -1,0 +1,287 @@
+{
+ "bug-hunter-00": {
+  "w": 2560,
+  "h": 838,
+  "widths": [
+   1280,
+   2560
+  ],
+  "kind": "phones",
+  "viewer": "img/sheet/bug-hunter-00-v-2400.webp",
+  "narrow": {
+   "w": 1080,
+   "h": 1514,
+   "widths": [
+    540,
+    1080
+   ]
+  },
+  "tablet": {
+   "w": 1344,
+   "h": 1154,
+   "widths": [
+    672,
+    1344
+   ]
+  }
+ },
+ "bug-hunter-10": {
+  "w": 2560,
+  "h": 838,
+  "widths": [
+   1280,
+   2560
+  ],
+  "kind": "phones",
+  "viewer": "img/sheet/bug-hunter-10-v-2400.webp",
+  "narrow": {
+   "w": 1080,
+   "h": 1514,
+   "widths": [
+    540,
+    1080
+   ]
+  },
+  "tablet": {
+   "w": 1344,
+   "h": 1154,
+   "widths": [
+    672,
+    1344
+   ]
+  }
+ },
+ "bug-hunter-20": {
+  "w": 2560,
+  "h": 1027,
+  "widths": [
+   1280,
+   2560
+  ],
+  "kind": "tablets",
+  "viewer": "img/sheet/bug-hunter-20-v-2400.webp",
+  "narrow": {
+   "w": 1080,
+   "h": 1344,
+   "widths": [
+    540,
+    1080
+   ]
+  },
+  "tablet": {
+   "w": 1344,
+   "h": 768,
+   "widths": [
+    672,
+    1344
+   ]
+  }
+ },
+ "ieee-sight-00": {
+  "w": 2560,
+  "h": 1095,
+  "widths": [
+   1280,
+   2560
+  ],
+  "kind": "posts",
+  "viewer": "img/sheet/ieee-sight-00-v-2400.webp",
+  "narrow": {
+   "w": 1080,
+   "h": 1432,
+   "widths": [
+    540,
+    1080
+   ]
+  },
+  "tablet": {
+   "w": 1344,
+   "h": 576,
+   "widths": [
+    672,
+    1344
+   ]
+  }
+ },
+ "ieee-sight-10": {
+  "w": 2560,
+  "h": 840,
+  "widths": [
+   1280,
+   2560
+  ],
+  "kind": "logo",
+  "narrow": {
+   "w": 1080,
+   "h": 1647,
+   "widths": [
+    540,
+    1080
+   ]
+  },
+  "tablet": {
+   "w": 1344,
+   "h": 1322,
+   "widths": [
+    672,
+    1344
+   ]
+  }
+ },
+ "bug-hunter-launch-00": {
+  "w": 2560,
+  "h": 687,
+  "widths": [
+   1280,
+   2560
+  ],
+  "kind": "phones",
+  "viewer": "img/sheet/bug-hunter-launch-00-v-2400.webp",
+  "narrow": {
+   "w": 1080,
+   "h": 1246,
+   "widths": [
+    540,
+    1080
+   ]
+  },
+  "tablet": {
+   "w": 1344,
+   "h": 1154,
+   "widths": [
+    672,
+    1344
+   ]
+  }
+ },
+ "bug-hunter-launch-10": {
+  "w": 2560,
+  "h": 1027,
+  "widths": [
+   1280,
+   2560
+  ],
+  "kind": "posts",
+  "viewer": "img/sheet/bug-hunter-launch-10-v-2400.webp",
+  "narrow": {
+   "w": 1080,
+   "h": 1344,
+   "widths": [
+    540,
+    1080
+   ]
+  },
+  "tablet": {
+   "w": 1344,
+   "h": 540,
+   "widths": [
+    672,
+    1344
+   ]
+  }
+ },
+ "bug-hunter-launch-20": {
+  "w": 2560,
+  "h": 1027,
+  "widths": [
+   1280,
+   2560
+  ],
+  "kind": "posts",
+  "viewer": "img/sheet/bug-hunter-launch-20-v-2400.webp",
+  "narrow": {
+   "w": 1080,
+   "h": 1344,
+   "widths": [
+    540,
+    1080
+   ]
+  },
+  "tablet": {
+   "w": 1344,
+   "h": 540,
+   "widths": [
+    672,
+    1344
+   ]
+  }
+ },
+ "masar-00": {
+  "w": 2560,
+  "h": 838,
+  "widths": [
+   1280,
+   2560
+  ],
+  "kind": "phones",
+  "viewer": "img/sheet/masar-00-v-2400.webp",
+  "narrow": {
+   "w": 1080,
+   "h": 1514,
+   "widths": [
+    540,
+    1080
+   ]
+  },
+  "tablet": {
+   "w": 1344,
+   "h": 1154,
+   "widths": [
+    672,
+    1344
+   ]
+  }
+ },
+ "travel-jo-00": {
+  "w": 2560,
+  "h": 838,
+  "widths": [
+   1280,
+   2560
+  ],
+  "kind": "phones",
+  "viewer": "img/sheet/travel-jo-00-v-2400.webp",
+  "narrow": {
+   "w": 1080,
+   "h": 1514,
+   "widths": [
+    540,
+    1080
+   ]
+  },
+  "tablet": {
+   "w": 1344,
+   "h": 1154,
+   "widths": [
+    672,
+    1344
+   ]
+  }
+ },
+ "travel-jo-10": {
+  "w": 2560,
+  "h": 838,
+  "widths": [
+   1280,
+   2560
+  ],
+  "kind": "phones",
+  "viewer": "img/sheet/travel-jo-10-v-2400.webp",
+  "narrow": {
+   "w": 1080,
+   "h": 1514,
+   "widths": [
+    540,
+    1080
+   ]
+  },
+  "tablet": {
+   "w": 1344,
+   "h": 1154,
+   "widths": [
+    672,
+    1344
+   ]
+  }
+ }
+}

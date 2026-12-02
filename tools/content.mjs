@@ -1,0 +1,616 @@
+// Every word on the site, English first and Arabic beside it. tools/build.mjs turns this into the pages.
+// Voice: Amer's own, first person, plain; sentences mostly 8 to 16 words; no humour in headings;
+// house words: screens, Figma, Flutter, Google Play, reel, post. Facts only from Amer and his files.
+
+export const EMAIL = 'amer.mdddd.2007@gmail.com';
+export const LINKEDIN = ''; // Amer will send the address; the link stays hidden until it is filled in
+export const PLAY = 'https://play.google.com/store/apps/details?id=com.amer.bughunter';
+export const IG_BH = 'https://www.instagram.com/bughunter_code/';
+export const IG_WASLA = 'https://www.instagram.com/wasla.j/';
+
+export const site = {
+  name: { en: 'Amer AL Dalaq', ar: 'عامر الدلق' },
+  email: { en: 'Email Amer', ar: 'راسل عامر' },
+  langOther: { en: 'العربية', ar: 'English' },
+  pause: { en: 'Pause motion', ar: 'أوقف الحركة' },
+  play: { en: 'Play motion', ar: 'شغّل الحركة' },
+  skip: { en: 'Skip to content', ar: 'تخطَّ إلى المحتوى' },
+  menu: { en: 'Menu', ar: 'القائمة' },
+  nav: [
+    { id: 'work', en: 'Work', ar: 'الأعمال' },
+    { id: 'process', en: 'Process', ar: 'الطريقة' },
+    { id: 'services', en: 'Services', ar: 'الخدمات' },
+    { id: 'about', en: 'About', ar: 'عنّي' },
+  ],
+  footerLede: {
+    en: 'I design apps, logos, posts and reels in Jordan, and build the apps in Flutter.',
+    ar: 'أصمّم التطبيقات والشعارات والمنشورات والفيديوهات القصيرة في الأردن، وأبني التطبيقات بـ Flutter.',
+  },
+  colProjects: { en: 'Projects', ar: 'المشاريع' },
+  colPages: { en: 'Pages', ar: 'الصفحات' },
+  colContact: { en: 'Contact', ar: 'التواصل' },
+  linkedin: { en: 'LinkedIn', ar: 'LinkedIn' },
+  home: { en: 'Home', ar: 'الرئيسية' },
+  closeH: { en: 'Start your app or brand with me', ar: 'ابدأ تطبيقك أو هويتك معي' },
+  closeProject: { en: 'Start a project like {name} with me', ar: 'ابدأ مشروعاً مثل {name} معي' },
+  closeShort: { en: 'Tell me what you are making. I read every message at', ar: 'أخبرني بما تريد صنعه. أقرأ كل رسالة تصل إلى' },
+  reviewLead: { en: 'Reviewing my design work? Start with these three:', ar: 'تراجع أعمالي في التصميم؟ ابدأ بهذه الثلاثة:' },
+  reviewAnd: { en: 'and', ar: 'و' },
+  fromLeft: { en: 'From the left:', ar: 'من اليسار:' },
+  openLarger: { en: 'Open {h} larger', ar: 'افتح {h} بحجم أكبر' },
+  closeLine: {
+    en: `Tell me what you are making. I read every message at ${EMAIL}.`,
+    ar: `أخبرني بما تريد صنعه. أقرأ كل رسالة تصل إلى ${EMAIL}.`,
+  },
+  nextLabel: { en: 'Next project', ar: 'المشروع التالي' },
+  allWork: { en: 'See all projects', ar: 'شاهد كل المشاريع' },
+  role: { en: 'My role', ar: 'دوري' },
+  year: { en: 'Year', ar: 'السنة' },
+};
+
+export const home = {
+  title: { en: 'Amer AL Dalaq: app and brand designer in Jordan', ar: 'عامر الدلق: مصمم تطبيقات وهويات بصرية في الأردن' },
+  desc: {
+    en: 'Amer AL Dalaq designs apps, logos, posts and reels in Jordan and builds the apps in Flutter. His coding game, Bug Hunter, is on Google Play.',
+    ar: 'عامر الدلق يصمّم التطبيقات والشعارات والمنشورات والفيديوهات القصيرة في الأردن ويبني التطبيقات بـ Flutter. لعبته البرمجية Bug Hunter منشورة على Google Play.',
+  },
+  h1: { en: 'Amer AL Dalaq, app and brand designer in Jordan', ar: 'عامر الدلق، مصمم تطبيقات وهويات بصرية في الأردن' },
+  lead: {
+    en: 'I design app screens, logos, posts and reels, then build the apps myself in Flutter. My coding game, Bug Hunter, is live on Google Play.',
+    ar: 'أصمّم شاشات التطبيقات والشعارات والمنشورات والفيديوهات القصيرة، ثم أبني التطبيقات بنفسي بـ Flutter. لعبتي البرمجية Bug Hunter منشورة على Google Play.',
+  },
+  seeWork: { en: 'See the work', ar: 'شاهد الأعمال' },
+  proof: { en: 'See the 25 phone screens of Bug Hunter 3.0', ar: 'شاهد شاشات Bug Hunter 3.0 الخمس والعشرين' },
+  heroAria: {
+    en: 'Amer’s work: the IEEE SIGHT coming-soon post, a Bug Hunter level in Arabic, the Wasla mark and the C++ in a minute reel',
+    ar: 'من أعمال عامر: منشور IEEE SIGHT «قريباً»، ومرحلة من Bug Hunter بالعربية، وعلامة وَصلة، وفيديو ⁦C++⁩ في دقيقة',
+  },
+  appH: { en: 'Bug Hunter, the coding game I built', ar: 'Bug Hunter، اللعبة البرمجية التي بنيتها' },
+  appP: {
+    en: 'Each level is real code with one bug in it: here a loop reads past the end of its array. Players type the fixed line and check it. I designed it in Figma and built it in Flutter.',
+    ar: 'كل مرحلة كود حقيقي فيه خطأ واحد: هنا حلقة تقرأ بعد نهاية مصفوفتها. يكتب اللاعب السطر مُصلَحاً ثم يتحقّق منه. صمّمتها في Figma وبنيتها بـ Flutter.',
+  },
+  appLink: { en: 'Read the Bug Hunter story', ar: 'اقرأ قصة Bug Hunter' },
+  playLink: { en: 'Get it on Google Play', ar: 'حمّلها من Google Play' },
+  appAria: {
+    en: 'Three Bug Hunter 3.0 screens in Arabic: the home screen, level 7 with the loop that reads past its array underlined, and the result after the fix',
+    ar: 'ثلاث شاشات من Bug Hunter 3.0 بالعربية: الرئيسية، والمرحلة 7 وتحت الحلقة التي تقرأ بعد نهاية المصفوفة خط، والنتيجة بعد الإصلاح',
+  },
+  statement: { en: 'One reel, 112,700 views', ar: 'فيديو واحد، 112,700 مشاهدة' },
+  statementLine: {
+    en: '“C++ in a minute” was animated in code with Remotion. Students saved it 3,616 times before their exams.',
+    ar: 'صنعت فيديو «⁦C++⁩ في دقيقة» بالكود باستخدام Remotion، وحفظه الطلاب 3,616 مرة قبل امتحاناتهم.',
+  },
+  statementLink: { en: 'Watch the reels', ar: 'شاهد الفيديوهات' },
+  workH: { en: 'Brands, posts, apps and reels', ar: 'هويات ومنشورات وتطبيقات وفيديوهات' },
+  workP: {
+    en: 'Each project page shows the problem, what I made and what changed after.',
+    ar: 'كل صفحة مشروع تعرض المشكلة، وما صنعته، وما تغيّر بعده.',
+  },
+  processH: { en: 'From the first Figma frame to Google Play', ar: 'من أول إطار في Figma حتى Google Play' },
+  process: [
+    {
+      h: { en: 'Design the product system in Figma first', ar: 'نظام المنتج في Figma أولاً' },
+      p: {
+        en: 'Colours, type and components go into Figma first. Every screen is then built from those parts, so the app stays one piece.',
+        ar: 'الألوان والخطوط والمكوّنات تدخل Figma أولاً، ثم تُبنى كل شاشة من هذه القطع فيبقى التطبيق قطعة واحدة.',
+      },
+      img: 'bug-hunter/design-system',
+      alt: { en: 'The Bug Hunter 3.0 design system board in Figma: logo, colours, type and components', ar: 'لوحة نظام تصميم Bug Hunter 3.0 في Figma: الشعار والألوان والخطوط والمكوّنات' },
+    },
+    {
+      h: { en: 'Build it in Flutter', ar: 'أبنيه بـ Flutter' },
+      p: {
+        en: 'I write the app from my own Figma file, in Arabic and English, and publish it on Google Play myself.',
+        ar: 'أكتب التطبيق من ملف Figma الخاص بي، بالعربية والإنجليزية، وأنشره على Google Play بنفسي.',
+      },
+      img: 'bug-hunter/code-flutter',
+      alt: { en: 'Flutter code for a Bug Hunter screen open in VS Code', ar: 'كود Flutter لإحدى شاشات Bug Hunter مفتوح في VS Code' },
+    },
+    {
+      h: { en: 'Launch posts and reels in the app’s brand', ar: 'منشورات وفيديوهات الإطلاق بهوية التطبيق' },
+      p: {
+        en: 'Store art, A4 posters for campus and reels for Instagram, all in the app’s own style.',
+        ar: 'صور المتجر وملصقات A4 للجامعة وفيديوهات إنستغرام، كلها بأسلوب التطبيق نفسه.',
+      },
+      img: 'marketing/launch-post',
+      alt: { en: 'The Bug Hunter launch post: the game is out, with a phone showing the home screen', ar: 'منشور إطلاق Bug Hunter: اللعبة نزلت، مع هاتف يعرض الشاشة الرئيسية' },
+    },
+  ],
+  servicesH: { en: 'Design and build services', ar: 'خدمات التصميم والبناء' },
+  servicesP: {
+    en: 'Send me a sketch, a brief or an idea, and I reply by email with what I would make.',
+    ar: 'أرسل لي رسمة أو وصفاً أو فكرة، وأردّ عليك بالبريد بما سأصنعه.',
+  },
+  services: [
+    { en: 'App and UI design', ar: 'تصميم التطبيقات والواجهات', p: { en: 'Screens and a design system in Figma, in Arabic and English.', ar: 'شاشات ونظام تصميم في Figma، بالعربية والإنجليزية.' }, icon: 'figma' },
+    { en: 'Logos and brand identity', ar: 'الشعارات والهوية البصرية', p: { en: 'A name, a mark and colours that still read at profile-picture size.', ar: 'اسم وعلامة وألوان تبقى واضحة حتى بحجم صورة الحساب.' }, icon: 'brand' },
+    { en: 'Posts and reels', ar: 'المنشورات والفيديوهات القصيرة', p: { en: 'Instagram posts, carousels and short videos animated in code with Remotion.', ar: 'منشورات إنستغرام وكاروسيل وفيديوهات قصيرة مصنوعة بالكود باستخدام Remotion.' }, icon: 'remotion' },
+    { en: 'Flutter apps', ar: 'تطبيقات Flutter', p: { en: 'From my design to a working app on Google Play.', ar: 'من تصميمي حتى تطبيق يعمل على Google Play.' }, icon: 'flutter' },
+  ],
+  servicesImg: 'wasla/logo-dark',
+  servicesAlt: { en: 'The Wasla logo, the studio name I sell my design work under', ar: 'شعار وَصلة، اسم الاستوديو الذي أبيع تحته أعمال التصميم' },
+  aboutH: { en: 'Student, designer and Flutter developer', ar: 'طالب ومصمم ومطوّر Flutter' },
+  aboutP: [
+    {
+      en: 'I started with Figma on a tourism app I designed over eight months. Then I wanted my designs to be real, so I learned Flutter and shipped Bug Hunter myself.',
+      ar: 'بدأت مع Figma بتطبيق سياحي صمّمته على مدى ثمانية أشهر. ثم أردت أن تصبح تصاميمي حقيقية، فتعلّمت Flutter ونشرت Bug Hunter بنفسي.',
+    },
+    {
+      en: 'I use AI tools, mostly Claude, to move faster on code and video. The ideas and every final decision are mine.',
+      ar: 'أستخدم أدوات الذكاء الاصطناعي، وأكثرها Claude، لأسرع في الكود والفيديو. الأفكار وكل قرار أخير مني.',
+    },
+  ],
+  aboutImg: 'travel-jo/board',
+  aboutAlt: { en: 'Five Travel JO screens from my first big Figma file: Petra, places, car rental and tour guides', ar: 'خمس شاشات من Travel JO، أول ملف كبير لي في Figma: البتراء والأماكن وتأجير السيارات والمرشدون' },
+  tools: [
+    { icon: 'figma', name: 'Figma' },
+    { icon: 'flutter', name: 'Flutter' },
+    { icon: 'react', name: 'React and Remotion' },
+    { icon: 'claude', name: 'Claude' },
+  ],
+};
+
+// The project pages, in the order the work grid shows them (Bug Hunter leads the home page on its own).
+export const projects = [
+  {
+    slug: 'bug-hunter',
+    proof: { href: 'PLAY', en: 'Get Bug Hunter on Google Play', ar: 'حمّل Bug Hunter من Google Play' },
+    name: { en: 'Bug Hunter', ar: 'Bug Hunter' },
+    card: { en: 'A coding game on Google Play, redesigned to look like a real debugger.', ar: 'لعبة برمجة على Google Play، أعدت تصميمها لتشبه أداة تصحيح حقيقية.' },
+    cover: 'bug-hunter/ipad-game',
+    coverAlt: { en: 'Bug Hunter 3.0 on an iPad: a C++ level with the bug line underlined in red', ar: 'Bug Hunter 3.0 على آيباد: مرحلة ⁦C++⁩ وتحت سطر الخطأ خط أحمر' },
+    title: { en: 'Bug Hunter: a coding game designed and built by Amer AL Dalaq', ar: 'Bug Hunter: لعبة برمجة صمّمها وبناها عامر الدلق' },
+    desc: {
+      en: 'How Amer AL Dalaq redesigned Bug Hunter 3.0 in Figma to look like a real debugger, built it in Flutter and shipped it on Google Play.',
+      ar: 'كيف أعاد عامر الدلق تصميم Bug Hunter 3.0 في Figma لتشبه أداة تصحيح حقيقية، وبناها بـ Flutter ونشرها على Google Play.',
+    },
+    h1: { en: 'Bug Hunter, a game for learning code', ar: 'Bug Hunter، لعبة لتعلّم البرمجة' },
+    lead: {
+      en: 'Players fix one bug a level in real code, in C++, Python, Java and more. I designed three versions of it and built each one in Flutter.',
+      ar: 'يصلح اللاعب خطأً واحداً في كل مرحلة داخل كود حقيقي، بلغات ⁦C++⁩ وPython وJava وغيرها. صمّمت منها ثلاث نسخ وبنيت كل واحدة بـ Flutter.',
+    },
+    facts: [
+      { en: 'Design, Flutter and the store page', ar: 'التصميم وFlutter وصفحة المتجر' },
+      { en: '25 phone and 3 tablet screens', ar: '25 شاشة هاتف و3 شاشات تابلت' },
+      { en: 'Live on Google Play since 2026', ar: 'منشورة على Google Play منذ 2026' },
+    ],
+    hero: 'bug-hunter/ipad-game',
+    heroAlt: { en: 'Five Bug Hunter 3.0 phone screens in a row: home, paths, a level with the bug underlined, the result and the profile', ar: 'خمس شاشات هاتف من Bug Hunter 3.0 في صف: الرئيسية والمسارات ومرحلة تحت خطئها خط والنتيجة والملف الشخصي' },
+    storyH: { en: 'The problem, the redesign and the launch', ar: 'المشكلة وإعادة التصميم والإطلاق' },
+    story: [
+      {
+        h: { en: 'Version 2.0 looked AI-made', ar: 'النسخة 2.0 بدت مصنوعة بالذكاء الاصطناعي' },
+        p: { en: 'Neon gradients, glowing cards and emoji everywhere. Players told me so, and some did not believe a student had built it.', ar: 'تدرّجات نيون وبطاقات متوهجة وإيموجي في كل مكان. قال لي اللاعبون ذلك، وبعضهم لم يصدّق أن طالباً بناها.' },
+        img: 'pair:bug-hunter/v2-home+bug-hunter/v2-level', alt: { en: 'Two Bug Hunter 2.0 screens, home and a level, with neon gradients and glowing cards', ar: 'شاشتان من Bug Hunter 2.0، الرئيسية ومرحلة، بتدرّجات النيون والبطاقات المتوهجة' },
+      },
+      {
+        h: { en: 'Version 3.0 copies a real debugger', ar: 'النسخة 3.0 تنقل أداة تصحيح حقيقية' },
+        p: { en: 'Line numbers, a red squiggle under the bug, breakpoint dots, 4px corners and amber only for warnings. I built the design system first.', ar: 'أرقام أسطر، وخط أحمر متعرّج تحت الخطأ، ونقاط توقّف، وزوايا 4px، والعنبري للتحذيرات فقط. بنيت نظام التصميم أولاً.' },
+        img: 'bug-hunter/design-system', alt: { en: 'The Bug Hunter 3.0 design system board', ar: 'لوحة نظام تصميم Bug Hunter 3.0' },
+      },
+      {
+        h: { en: 'Shipped as version 3.0', ar: 'نُشرت كنسخة 3.0' },
+        p: { en: 'The redesign went live on Google Play in November 2026, with new store screenshots and a banner in the same style.', ar: 'نزلت إعادة التصميم على Google Play في نوفمبر 2026، مع صور متجر جديدة ولافتة بالأسلوب نفسه.' },
+        img: 'pair:bug-hunter/game+bug-hunter/result', alt: { en: 'Two Bug Hunter 3.0 screens: a level with the bug underlined, and the result after the fix', ar: 'شاشتان من Bug Hunter 3.0: مرحلة تحت خطئها خط، والنتيجة بعد الإصلاح' },
+      },
+    ],
+    galleries: [
+      {
+        h: { en: 'Bug Hunter 3.0, screen by screen', ar: 'Bug Hunter 3.0 شاشةً شاشة' },
+        p: { en: 'The path a player takes: home, the languages, a level, the result and the lesson.', ar: 'الطريق الذي يمشيه اللاعب: الرئيسية واللغات والمرحلة والنتيجة والدرس.' },
+        kind: 'phones',
+        items: [
+          ['bug-hunter/home', 'Home: the next level open like a code editor', 'الرئيسية: المرحلة التالية مفتوحة كمحرّر كود'],
+          ['bug-hunter/paths', 'Paths: the languages as a file explorer', 'المسارات: اللغات كمستكشف ملفات'],
+          ['bug-hunter/language', 'The C++ path with its levels', 'مسار ⁦C++⁩ ومراحله'],
+          ['bug-hunter/game', 'A level: the bug line underlined in red', 'مرحلة: سطر الخطأ تحته خط أحمر'],
+          ['bug-hunter/result', 'The result screen after the fix', 'شاشة النتيجة بعد الإصلاح'],
+          ['bug-hunter/lesson', 'A short lesson before the level', 'درس قصير قبل المرحلة'],
+        ],
+      },
+      {
+        h: { en: 'Daily bugs, duels and the pet bug', ar: 'خطأ اليوم والمبارزات والحشرة الأليفة' },
+        p: { en: 'Six more of the 25 screens: the modes that bring players back each day.', ar: 'ست شاشات أخرى من الخمس والعشرين: الأوضاع التي تعيد اللاعبين كل يوم.' },
+        kind: 'phones',
+        items: [
+          ['bug-hunter/daily', 'The daily bug', 'خطأ اليوم'],
+          ['bug-hunter/boss', 'A boss fight level', 'مرحلة الزعيم'],
+          ['bug-hunter/duel', 'A live duel between two players', 'مبارزة مباشرة بين لاعبَين'],
+          ['bug-hunter/profile', 'The profile with progress per language', 'الملف الشخصي والتقدّم في كل لغة'],
+          ['bug-hunter/code-golf', 'Code golf: the shortest working answer', 'جولف الكود: أقصر إجابة تعمل'],
+          ['bug-hunter/pet', 'The pet bug that grows as you play', 'الحشرة الأليفة التي تكبر كلما لعبت'],
+        ],
+      },
+      {
+        h: { en: 'The same game on an iPad', ar: 'اللعبة نفسها على الآيباد' },
+        p: { en: 'Three tablet layouts: the editor gets the room the phone cannot give it.', ar: 'ثلاثة تصاميم للتابلت: المحرّر يأخذ المساحة التي لا يعطيها الهاتف.' },
+        kind: 'tablets',
+        items: [
+          ['bug-hunter/ipad-home', 'Home on an iPad', 'الرئيسية على الآيباد'],
+          ['bug-hunter/ipad-game', 'A level on an iPad', 'مرحلة على الآيباد'],
+          ['bug-hunter/ipad-paths', 'Paths on an iPad', 'المسارات على الآيباد'],
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ieee-sight',
+    theme: 'sight',
+    name: { en: 'IEEE SIGHT PU', ar: 'IEEE SIGHT PU' },
+    card: { en: 'Linked coming-soon posts and a logo lockup for IEEE SIGHT at Philadelphia University.', ar: 'منشورات «قريباً» مترابطة وشعار مركّب لـ IEEE SIGHT في جامعة فيلادلفيا.' },
+    cover: 'ieee/post-middle',
+    coverAlt: { en: 'The middle IEEE SIGHT post: the branch logo on top and “Is coming soon.”', ar: 'منشور IEEE SIGHT الأوسط: شعار الفرع في الأعلى وعبارة «قريباً»' },
+    title: { en: 'IEEE SIGHT PU: launch posts and logo by Amer AL Dalaq', ar: 'IEEE SIGHT PU: منشورات الإطلاق والشعار من تصميم عامر الدلق' },
+    desc: {
+      en: 'Three linked coming-soon posts, a logo lockup and a profile picture for IEEE SIGHT at Philadelphia University, designed by Amer AL Dalaq.',
+      ar: 'ثلاثة منشورات «قريباً» مترابطة وشعار مركّب وصورة حساب لـ IEEE SIGHT في جامعة فيلادلفيا، من تصميم عامر الدلق.',
+    },
+    h1: { en: 'Launch posts for IEEE SIGHT PU', ar: 'منشورات إطلاق IEEE SIGHT في فيلادلفيا' },
+    lead: {
+      en: 'The student branch is starting SIGHT, its humanitarian technology group. I designed three linked coming-soon posts, the logo lockup and the profile picture.',
+      ar: 'يبدأ فرع الطلاب مجموعة SIGHT للتكنولوجيا الإنسانية. صمّمت ثلاثة منشورات «قريباً» مترابطة، والشعار المركّب، وصورة الحساب.',
+    },
+    facts: [
+      { en: 'Posts, logo lockup, profile picture', ar: 'المنشورات والشعار المركّب وصورة الحساب' },
+      { en: 'Three posts at 1080 × 1440', ar: 'ثلاثة منشورات بمقاس 1080 × 1440' },
+      { en: 'Montserrat and IBM Plex Sans Arabic', ar: 'خطّا Montserrat وIBM Plex Sans Arabic' },
+    ],
+    hero: 'ieee/post-middle',
+    heroAlt: { en: 'The three IEEE SIGHT posts side by side: Tech for humanity, SIGHT is coming soon with the branch logo on top, and Ready to build tech that helps', ar: 'منشورات IEEE SIGHT الثلاثة جنباً إلى جنب: التكنولوجيا من أجل الإنسانية، وSIGHT قريباً مع شعار الفرع في الأعلى، وجاهز لبناء تكنولوجيا تساعد' },
+    storyH: { en: 'From a global logo to a branch launch', ar: 'من شعار عالمي إلى إطلاق فرع' },
+    story: [
+      {
+        h: { en: 'A launch look for SIGHT at PU', ar: 'شكل لإطلاق SIGHT في فيلادلفيا' },
+        p: { en: 'SIGHT had a global logo but nothing for Philadelphia University. The launch had to read as one story on the profile.', ar: 'كان لـ SIGHT شعار عالمي ولا شيء يخص جامعة فيلادلفيا، وكان على الإطلاق أن يُقرأ كقصة واحدة في الحساب.' },
+        img: 'ieee/lockup', alt: { en: 'The SIGHT logo lockup with the crimson Philadelphia University ribbon', ar: 'شعار SIGHT المركّب مع شريط جامعة فيلادلفيا القرمزي' },
+      },
+      {
+        h: { en: 'Three posts, one ring', ar: 'ثلاثة منشورات وحلقة واحدة' },
+        p: { en: 'The ring from the SIGHT logo runs across all three posts. Crimson from the university ribbon marks the outer edges.', ar: 'تمتد حلقة شعار SIGHT عبر المنشورات الثلاثة، والقرمزي المأخوذ من شريط الجامعة يحدّد الأطراف الخارجية.' },
+        img: 'ieee/triptych', alt: { en: 'The three posts joined into one wide picture, the ring running across them', ar: 'المنشورات الثلاثة متصلة في صورة عريضة واحدة والحلقة تمتد عبرها' },
+      },
+      {
+        h: { en: 'Changed after the team’s notes', ar: 'عدّلتها بعد ملاحظات الفريق' },
+        p: { en: 'They asked for the branch logo on top, edges that hold on the grid and the ribbon cut like other branches’. The posts became 3:4, so nothing is cropped.', ar: 'طلبوا شعار الفرع في الأعلى، وأطرافاً ثابتة في الشبكة، وشريطاً بقصّة الفروع الأخرى. صارت المنشورات 3:4 فلا يُقصّ منها شيء.' },
+        img: 'ieee/grid', alt: { en: 'The posts on the Instagram profile grid, shown whole', ar: 'المنشورات في شبكة حساب إنستغرام كاملة دون قص' },
+      },
+    ],
+    galleries: [
+      {
+        h: { en: 'The three posts, in posting order', ar: 'المنشورات الثلاثة بترتيب النشر' },
+        p: { en: 'The right one goes up first, so the profile shows them left to right in the end.', ar: 'يُنشر الأيمن أولاً، فيظهرون في الحساب بالترتيب الصحيح في النهاية.' },
+        kind: 'posts',
+        items: [
+          ['ieee/post-left', 'Left post: Tech for humanity', 'المنشور الأيسر: التكنولوجيا من أجل الإنسانية'],
+          ['ieee/post-middle', 'Middle post: SIGHT is coming soon', 'المنشور الأوسط: SIGHT قريباً'],
+          ['ieee/post-right', 'Right post: Ready to build tech that helps?', 'المنشور الأيمن: جاهز لبناء تكنولوجيا تساعد؟'],
+        ],
+      },
+      {
+        h: { en: 'The SIGHT PU logo and profile picture', ar: 'شعار SIGHT PU وصورة الحساب' },
+        p: { en: 'The ribbon copies the corner cuts of the other branches’ ribbons, in the university’s crimson, #CC1A42.', ar: 'يأخذ الشريط قصّة زوايا شرائط الفروع الأخرى، بقرمزي الجامعة #CC1A42.' },
+        kind: 'logo',
+        items: [
+          ['ieee/lockup', 'The SIGHT PU logo lockup on white', 'شعار SIGHT PU المركّب على الأبيض'],
+          ['ieee/pfp', 'The round Instagram profile picture', 'صورة حساب إنستغرام الدائرية'],
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'reels',
+    proof: { href: 'IG_BH', en: 'See @bughunter_code on Instagram', ar: 'شاهد ⁦@bughunter_code⁩ على إنستغرام' },
+    name: { en: 'Reels for @bughunter_code', ar: 'فيديوهات ⁦@bughunter_code⁩' },
+    card: { en: 'Short videos for programming students, animated in code with Remotion.', ar: 'فيديوهات قصيرة لطلاب البرمجة، مصنوعة بالكود باستخدام Remotion.' },
+    cover: 'video:exam-bugs',
+    coverAlt: { en: 'A frame from the reel about three bugs that cost exam marks', ar: 'لقطة من فيديو الأخطاء الثلاثة التي تكلّف علامات الامتحان' },
+    title: { en: 'Reels for @bughunter_code by Amer AL Dalaq', ar: 'فيديوهات ⁦@bughunter_code⁩ من صنع عامر الدلق' },
+    desc: {
+      en: 'Short animated videos for programming students, animated in code with Remotion. One reached 112,700 views and 3,616 saves.',
+      ar: 'فيديوهات قصيرة متحركة لطلاب البرمجة، مصنوعة بالكود باستخدام Remotion. أحدها وصل إلى 112,700 مشاهدة و3,616 حفظاً.',
+    },
+    h1: { en: 'Reels for programming students', ar: 'فيديوهات قصيرة لطلاب البرمجة' },
+    lead: {
+      en: 'Short videos for the Bug Hunter Instagram page, animated in code with Remotion: one idea a scene, captions word by word and an Arabic voice-over.',
+      ar: 'فيديوهات قصيرة لصفحة Bug Hunter على إنستغرام، مصنوعة بالكود باستخدام Remotion: فكرة واحدة في كل مشهد، وترجمة كلمة بكلمة، وتعليق صوتي بالعربية.',
+    },
+    facts: [
+      { en: 'Idea, script, motion and posting', ar: 'الفكرة والنص والحركة والنشر' },
+      { en: 'More than 20 reels published', ar: 'أكثر من 20 فيديو منشوراً' },
+      { en: 'Made with Remotion and React', ar: 'مصنوعة بـ Remotion وReact' },
+    ],
+    hero: 'video:cpp-in-a-minute',
+    heroAlt: { en: 'Five reel frames in a row, C++ in a minute in the middle', ar: 'خمس لقطات من الفيديوهات في صف، وفي وسطها ⁦C++⁩ في دقيقة' },
+    storyH: { en: 'From 250 views to 112,700', ar: 'من 250 مشاهدة إلى 112,700' },
+    story: [
+      {
+        h: { en: 'Quiz reels reached few people', ar: 'فيديوهات الاختبارات وصلت إلى قلّة' },
+        p: { en: 'My first quiz reels reached 250 to 600 people and brought almost no followers.', ar: 'وصلت أول فيديوهات الاختبارات إلى 250 حتى 600 شخص، ولم تجلب متابعين تقريباً.' },
+        img: 'pair:video:i-plus-plus+video:i-plus-plus-b', alt: { en: 'Two frames from the i++ and ++i quiz reel', ar: 'لقطتان من فيديو اختبار i++ و++i' },
+      },
+      {
+        h: { en: 'Reels students save before exams', ar: 'فيديوهات يحفظها الطلاب قبل الامتحان' },
+        p: { en: 'I read the numbers after every post. Fast summaries before exams were saved and shared; definitions were not. A cheat sheet reached 40,100 views.', ar: 'قرأت الأرقام بعد كل منشور. الملخّصات السريعة قبل الامتحانات حُفظت وشوركت، والتعريفات لم تُحفظ. ملخّص واحد وصل إلى 40,100 مشاهدة.' },
+        img: 'pair:video:cpp-cheat-sheet+video:cpp-cheat-sheet-b', alt: { en: 'Two frames from the C++ cheat sheet reel', ar: 'لقطتان من فيديو ملخّص ⁦C++⁩' },
+      },
+      {
+        h: { en: '112,700 views on one reel', ar: '112,700 مشاهدة لفيديو واحد' },
+        p: { en: '“C++ in a minute” reached 112,700 views, 3,616 saves and 2,557 shares. The page grew from 564 to 1,873 followers in a day and a half.', ar: 'وصل «⁦C++⁩ في دقيقة» إلى 112,700 مشاهدة و3,616 حفظاً و2,557 مشاركة، ونمت الصفحة من 564 إلى 1,873 متابعاً في يوم ونصف.' },
+        img: 'pair:video:cpp-in-a-minute+video:cpp-in-a-minute-b', alt: { en: 'Two frames from C++ in a minute', ar: 'لقطتان من ⁦C++⁩ في دقيقة' },
+      },
+    ],
+    galleries: [
+      {
+        h: { en: 'Six reels to watch', ar: 'ستة فيديوهات للمشاهدة' },
+        p: { en: 'Press a reel to play it with sound. Each one loads only when you press it.', ar: 'اضغط على الفيديو لتشغيله بالصوت. لا يُحمَّل أي فيديو قبل أن تضغط عليه.' },
+        kind: 'reels',
+        items: [
+          ['cpp-in-a-minute', 'C++ in a minute', '⁦C++⁩ في دقيقة'],
+          ['cpp-cheat-sheet', 'C++ cheat sheet', 'ملخّص ⁦C++⁩'],
+          ['exam-bugs', 'Three bugs that cost exam marks', 'ثلاثة أخطاء تكلّف علامات الامتحان'],
+          ['python-in-a-minute', 'Python in a minute', 'Python في دقيقة'],
+          ['i-plus-plus', 'i++ or ++i', 'i++ أم ++i'],
+          ['three-am', 'Coding at 3 a.m.', 'البرمجة في الثالثة فجراً'],
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'bug-hunter-launch',
+    proof: { href: 'PLAY', en: 'See the store page on Google Play', ar: 'شاهد صفحة المتجر على Google Play' },
+    name: { en: 'Bug Hunter launch', ar: 'إطلاق Bug Hunter' },
+    card: { en: 'The Google Play page, A4 posters and Instagram posts for the game’s launch.', ar: 'صفحة Google Play وملصقات A4 ومنشورات إنستغرام لإطلاق اللعبة.' },
+    cover: 'marketing/poster-dark',
+    coverAlt: { en: 'The dark A4 Bug Hunter poster with a QR code to Google Play', ar: 'ملصق Bug Hunter الداكن بمقاس A4 مع رمز QR إلى Google Play' },
+    title: { en: 'Bug Hunter launch: store page, posters and posts by Amer AL Dalaq', ar: 'إطلاق Bug Hunter: صفحة المتجر والملصقات والمنشورات من تصميم عامر الدلق' },
+    desc: {
+      en: 'The Google Play store art, A4 campus posters, Instagram posts, stories and the launch post Amer AL Dalaq designed for Bug Hunter.',
+      ar: 'صور متجر Google Play وملصقات A4 للجامعة ومنشورات إنستغرام وقصصه ومنشور الإطلاق التي صمّمها عامر الدلق للعبة Bug Hunter.',
+    },
+    h1: { en: 'Store page and posts for Bug Hunter', ar: 'صفحة المتجر والمنشورات لـ Bug Hunter' },
+    lead: {
+      en: 'Everything around the game had to look like the game: the Google Play page, A4 posters for campus, Instagram posts and stories, and the launch post.',
+      ar: 'كل ما حول اللعبة كان يجب أن يشبهها: صفحة Google Play، وملصقات A4 للجامعة، ومنشورات إنستغرام وقصصه، ومنشور الإطلاق.',
+    },
+    facts: [
+      { en: 'Every piece, from store art to stories', ar: 'كل قطعة، من صور المتجر حتى القصص' },
+      { en: 'More than 50 Instagram posts', ar: 'أكثر من 50 منشوراً على إنستغرام' },
+      { en: 'Arabic and English store pages', ar: 'صفحتا متجر بالعربية والإنجليزية' },
+    ],
+    hero: 'marketing/poster-dark',
+    heroAlt: { en: 'Store screenshots, the two A4 posters and the launch post in a row', ar: 'صور المتجر وملصقا A4 ومنشور الإطلاق في صف' },
+    storyH: { en: 'Bug Hunter’s launch with no ad budget', ar: 'إطلاق Bug Hunter بلا ميزانية إعلانات' },
+    story: [
+      {
+        h: { en: 'Campus posters for Bug Hunter', ar: 'ملصقات Bug Hunter في الجامعة' },
+        p: { en: 'There was no money for ads. Students had to meet Bug Hunter on campus, in the store and on Instagram.', ar: 'لم يكن هناك مال للإعلانات، فكان على الطلاب أن يلتقوا Bug Hunter في الجامعة وفي المتجر وعلى إنستغرام.' },
+        img: 'pair:marketing/poster-light+marketing/poster-dark', alt: { en: 'The two A4 posters for campus, light and dark, each with a QR code to Google Play', ar: 'ملصقا A4 للجامعة، الفاتح والداكن، وعلى كل منهما رمز QR إلى Google Play' },
+      },
+      {
+        h: { en: 'One style for the store and posts', ar: 'أسلوب واحد للمتجر والمنشورات' },
+        p: { en: 'Store screenshots, posters and posts use the app’s own look: dark code panels, amber buttons and the bug mascot.', ar: 'صور المتجر والملصقات والمنشورات تستخدم شكل التطبيق نفسه: لوحات كود داكنة وأزرار عنبرية وتميمة الحشرة.' },
+        img: 'marketing/feature-en', alt: { en: 'The Google Play banner: bug_hunter, learn to code by fixing bugs', ar: 'لافتة Google Play: bug_hunter، تعلّم البرمجة بإصلاح الأخطاء' },
+      },
+      {
+        h: { en: 'A post and a story for each update', ar: 'منشور وقصة لكل تحديث' },
+        p: { en: 'Daily coding quizzes, carousels that explain the game, and a post and a story for each update, like 3.1.1.', ar: 'اختبارات برمجة يومية، وكاروسيل يشرح اللعبة، ومنشور وقصة لكل تحديث مثل 3.1.1.' },
+        img: 'pair:marketing/update-post+marketing/story', alt: { en: 'The post and the story announcing update 3.1.1', ar: 'المنشور والقصة اللذان أعلنا تحديث 3.1.1' },
+      },
+    ],
+    galleries: [
+      {
+        h: { en: 'The Google Play page', ar: 'صفحة Google Play' },
+        p: { en: 'Six of the eight store screenshots, each with one line on what the screen does.', ar: 'ست من صور المتجر الثماني، لكل صورة سطر واحد عمّا تفعله الشاشة.' },
+        kind: 'phones',
+        items: [
+          ['marketing/store-home', 'Store screenshot: home', 'صورة المتجر: الرئيسية'],
+          ['marketing/store-paths', 'Store screenshot: paths', 'صورة المتجر: المسارات'],
+          ['marketing/store-level', 'Store screenshot: a level', 'صورة المتجر: مرحلة'],
+          ['marketing/store-boss', 'Store screenshot: the boss fight', 'صورة المتجر: مرحلة الزعيم'],
+          ['marketing/store-daily', 'Store screenshot: the daily bug', 'صورة المتجر: خطأ اليوم'],
+          ['marketing/store-lab', 'Store screenshot: the code lab', 'صورة المتجر: مختبر الكود'],
+        ],
+      },
+      {
+        h: { en: 'Instagram launch post and carousel', ar: 'منشور الإطلاق والكاروسيل على إنستغرام' },
+        p: { en: 'The post that said the game is out, and the first slides that explain it.', ar: 'المنشور الذي أعلن نزول اللعبة، وأولى الشرائح التي تشرحها.' },
+        kind: 'posts',
+        items: [
+          ['marketing/launch-post', 'The launch post: the game is out', 'منشور الإطلاق: اللعبة نزلت'],
+          ['marketing/carousel-1', 'Carousel, slide 1: learn to code while you play', 'كاروسيل، الشريحة 1: تعلّم البرمجة وأنت تلعب'],
+          ['marketing/carousel-3', 'Carousel, slide 3: 13 zones and 330 levels', 'كاروسيل، الشريحة 3: 13 منطقة و330 مرحلة'],
+        ],
+      },
+      {
+        h: { en: 'Daily Instagram posts for the game', ar: 'منشورات إنستغرام يومية للعبة' },
+        p: { en: 'A slide on the code lab, a daily C++ quiz and a post about the grand master certificate.', ar: 'شريحة عن مختبر الكود، واختبار ⁦C++⁩ يومي، ومنشور عن شهادة المعلّم الأكبر.' },
+        kind: 'posts',
+        items: [
+          ['marketing/carousel-5', 'Carousel, slide 5: lessons and a code lab', 'كاروسيل، الشريحة 5: دروس ومختبر للكود'],
+          ['marketing/daily-1', 'Daily quiz: a C++ bool', 'اختبار يومي: قيمة bool في ⁦C++⁩'],
+          ['marketing/daily-3', 'Daily post: the grand master certificate', 'منشور يومي: شهادة المعلّم الأكبر'],
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'wasla',
+    proof: { href: 'IG_WASLA', en: 'See @wasla.j on Instagram', ar: 'شاهد ⁦@wasla.j⁩ على إنستغرام' },
+    name: { en: 'Wasla brand identity', ar: 'هوية وَصلة' },
+    card: { en: 'Name, logo and colours for my design and app studio.', ar: 'الاسم والشعار والألوان لاستوديو التصميم والتطبيقات الخاص بي.' },
+    cover: 'wasla/profile',
+    coverAlt: { en: 'The Wasla mark in lime on ink: a hollow dot joined by a curve to a full dot', ar: 'علامة وَصلة بالليموني على الحبر: نقطة مفرغة يصلها منحنى بنقطة ممتلئة' },
+    title: { en: 'Wasla: brand identity for a design and app studio, by Amer AL Dalaq', ar: 'وَصلة: هوية بصرية لاستوديو تصميم وتطبيقات، من تصميم عامر الدلق' },
+    desc: {
+      en: 'Name, mark, colours and type for Wasla, the studio Amer AL Dalaq sells design, apps and websites through.',
+      ar: 'الاسم والعلامة والألوان والخطوط لوَصلة، الاستوديو الذي يبيع عامر الدلق من خلاله التصميم والتطبيقات والمواقع.',
+    },
+    h1: { en: 'Wasla, a brand for my design studio', ar: 'وَصلة، هوية لاستوديو التصميم الخاص بي' },
+    lead: {
+      en: 'One name and one mark for selling design, apps and websites in Arabic and English. Wasla means “a link”: from the idea to a product that works.',
+      ar: 'اسم واحد وعلامة واحدة لبيع التصميم والتطبيقات والمواقع بالعربية والإنجليزية. وَصلة تعني الرابط: من الفكرة إلى منتج يعمل.',
+    },
+    facts: [
+      { en: 'Name, logo, colours and the first reel', ar: 'الاسم والشعار والألوان وأول فيديو' },
+      { en: 'Instagram @wasla.j', ar: 'إنستغرام ⁦@wasla.j⁩' },
+      { en: 'Arabic and English', ar: 'بالعربية والإنجليزية' },
+    ],
+    hero: 'wasla/profile',
+    heroAlt: { en: 'The Wasla logo on paper, the profile picture and the logo on ink', ar: 'شعار وَصلة على الورق، وصورة الحساب، والشعار على الحبر' },
+    storyH: { en: 'The name, the mark and the first reel', ar: 'الاسم والعلامة وأول فيديو' },
+    story: [
+      {
+        h: { en: 'A name in two languages', ar: 'اسم بلغتين' },
+        p: { en: 'I needed a name clients can say in Arabic and English, and a mark that still reads at profile-picture size.', ar: 'احتجت اسماً يلفظه العملاء بالعربية والإنجليزية، وعلامة تبقى واضحة بحجم صورة الحساب.' },
+        img: 'wasla/logo-dark', alt: { en: 'The Wasla logo on ink', ar: 'شعار وَصلة على الحبر' },
+      },
+      {
+        h: { en: 'A mark of two dots and a curve', ar: 'علامة من نقطتين ومنحنى' },
+        p: { en: 'A hollow dot, the idea, joined by one curve to a full dot, the finished product. Ink #0E1116, paper #F4F2EC and one lime, #C8F560.', ar: 'نقطة مفرغة هي الفكرة، يصلها منحنى واحد بنقطة ممتلئة هي المنتج الجاهز. الحبر #0E1116، والورق #F4F2EC، وليموني واحد #C8F560.' },
+        img: 'wasla/logo-light', alt: { en: 'The Wasla logo on paper', ar: 'شعار وَصلة على الورق' },
+      },
+      {
+        h: { en: 'The first Wasla reel', ar: 'أول فيديو لوَصلة' },
+        p: { en: 'A short video in the same colours opened the @wasla.j page and says what the studio makes.', ar: 'فيديو قصير بالألوان نفسها افتتح صفحة ⁦@wasla.j⁩ ويقول ما يصنعه الاستوديو.' },
+        img: 'pair:video:wasla-1+video:wasla-1-b', alt: { en: 'Two frames from the first Wasla reel', ar: 'لقطتان من أول فيديو لوَصلة' },
+      },
+    ],
+    galleries: [
+      {
+        h: { en: 'The Wasla reel', ar: 'فيديو وَصلة' },
+        p: { en: 'Press it to play with sound: “Got an idea?”, in the brand’s colours.', ar: 'اضغط عليه لتشغيله بالصوت: «عندك فكرة؟» بألوان الهوية.' },
+        kind: 'reels',
+        items: [['wasla-1', 'Got an idea?', 'عندك فكرة؟']],
+        side: { img: 'wasla/logo-light', alt: { en: 'The Wasla logo on paper, in the reel’s colours', ar: 'شعار وَصلة على الورق، بألوان الفيديو نفسها' } },
+      },
+    ],
+  },
+  {
+    slug: 'masar',
+    name: { en: 'Masar study app', ar: 'تطبيق مسار' },
+    card: { en: 'A study app from the JORDAN.NEXT() hackathon, made by a team of three.', ar: 'تطبيق مذاكرة من هاكاثون JORDAN.NEXT()، صنعه فريق من ثلاثة.' },
+    cover: 'masar/rafeeq-dark',
+    coverAlt: { en: 'Rafeeq, the mentor, welcoming a student in dark mode', ar: 'رفيق، المرشد، يرحّب بالطالب في الوضع الداكن' },
+    title: { en: 'Masar: a study app from the JORDAN.NEXT() hackathon, with Amer AL Dalaq', ar: 'مسار: تطبيق مذاكرة من هاكاثون JORDAN.NEXT() بمشاركة عامر الدلق' },
+    desc: {
+      en: 'A team of three built Masar, a study app for university students. Amer AL Dalaq made its colour system, dark mode, mentor welcome and profile screens.',
+      ar: 'بنى فريق من ثلاثة طلاب تطبيق مسار للمذاكرة الجامعية. صمّم عامر الدلق نظام ألوانه والوضع الداكن وشاشة ترحيب المرشد والملف الشخصي.',
+    },
+    h1: { en: 'Masar, a study app for exams', ar: 'مسار، تطبيق مذاكرة للامتحانات' },
+    lead: {
+      en: 'Built with two teammates at the JORDAN.NEXT() hackathon, Education track. A short test maps what a student knows, and a daily plan targets what past exams ask most.',
+      ar: 'بنيته مع زميلين في هاكاثون JORDAN.NEXT() ضمن مسار التعليم. اختبار قصير يحدّد ما يعرفه الطالب، وخطة يومية تركّز على أكثر ما تسأل عنه الامتحانات السابقة.',
+    },
+    facts: [
+      { en: 'Colours, dark mode, mentor and profile screens', ar: 'الألوان والوضع الداكن وشاشتا المرشد والملف الشخصي' },
+      { en: 'Team of three students', ar: 'فريق من ثلاثة طلاب' },
+      { en: 'Built in Flutter at a hackathon', ar: 'مبني بـ Flutter في هاكاثون' },
+    ],
+    hero: 'masar/rafeeq-dark',
+    heroAlt: { en: 'Five Masar screens in a row, Rafeeq’s welcome in dark mode in the middle', ar: 'خمس شاشات من مسار في صف، وفي وسطها ترحيب رفيق في الوضع الداكن' },
+    storyH: { en: 'The problem Masar solves, and my part', ar: 'المشكلة التي يحلّها مسار، ودوري فيه' },
+    story: [
+      {
+        h: { en: 'Students revise without a study plan', ar: 'الطلاب يراجعون بلا خطة مذاكرة' },
+        p: { en: 'They revise every topic the same way, without knowing which ones their exam really asks about.', ar: 'يراجعون كل موضوع بالطريقة نفسها، دون أن يعرفوا أيّها يسأل عنه امتحانهم فعلاً.' },
+        img: 'pair:masar/onboarding+masar/diagnostic', alt: { en: 'Masar’s first questions and the diagnostic test with instant feedback', ar: 'أسئلة مسار الأولى والاختبار التشخيصي مع تقييم فوري' },
+      },
+      {
+        h: { en: 'A study plan from real past exams', ar: 'خطة مذاكرة من امتحانات سابقة حقيقية' },
+        p: { en: 'A readiness score per topic, a plan weighted by real past papers, and Rafeeq, a mentor who explains after two wrong answers.', ar: 'نسبة جاهزية لكل موضوع، وخطة مبنية على امتحانات سابقة حقيقية، ورفيق، مرشد يشرح بعد إجابتين خاطئتين.' },
+        img: 'pair:masar/map+masar/home-dark', alt: { en: 'The concept map with readiness per topic, and today’s plan on the home screen', ar: 'خريطة المفاهيم مع الجاهزية لكل موضوع، وخطة اليوم في الشاشة الرئيسية' },
+      },
+      {
+        h: { en: 'My screens in the Masar app', ar: 'شاشاتي في تطبيق مسار' },
+        p: { en: 'The colour system, navy #24477B and teal #44BFB7, with a full dark mode; Rafeeq’s welcome screen; and the profile with its stats.', ar: 'نظام الألوان، الكحلي #24477B والتركوازي #44BFB7، مع وضع داكن كامل؛ وشاشة ترحيب رفيق؛ والملف الشخصي بإحصاءاته.' },
+        img: 'pair:masar/rafeeq-dark+masar/profile-dark', alt: { en: 'My two screens in dark mode: Rafeeq’s welcome and the profile with stats', ar: 'شاشتاي في الوضع الداكن: ترحيب رفيق والملف الشخصي بإحصاءاته' },
+      },
+    ],
+    galleries: [
+      {
+        h: { en: 'My screens, in dark and light', ar: 'شاشاتي، بالوضعين الداكن والفاتح' },
+        p: { en: 'Each screen I made, in both modes of the colour system.', ar: 'كل شاشة صمّمتها، بوضعي نظام الألوان.' },
+        kind: 'phones',
+        items: [
+          ['masar/rafeeq-dark', 'Rafeeq’s welcome, dark', 'ترحيب رفيق، داكن'],
+          ['masar/rafeeq-light', 'Rafeeq’s welcome, light', 'ترحيب رفيق، فاتح'],
+          ['masar/profile-light', 'The profile, light', 'الملف الشخصي، فاتح'],
+          ['masar/appearance', 'The appearance setting', 'إعداد المظهر'],
+          ['masar/home-dark', 'Home in my dark colours', 'الرئيسية بألواني الداكنة'],
+          ['masar/home-light', 'Home in my light colours', 'الرئيسية بألواني الفاتحة'],
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'travel-jo',
+    name: { en: 'Travel JO tourism app', ar: 'تطبيق Travel JO' },
+    card: { en: 'My first big Figma project: a tourism app in Arabic, English and French.', ar: 'أول مشروع كبير لي في Figma: تطبيق سياحي بالعربية والإنجليزية والفرنسية.' },
+    cover: 'travel-jo/001',
+    coverAlt: { en: 'Travel JO’s welcome screen over Petra', ar: 'شاشة ترحيب Travel JO فوق البتراء' },
+    title: { en: 'Travel JO: a tourism app for Jordan, designed by Amer AL Dalaq', ar: 'Travel JO: تطبيق سياحي للأردن من تصميم عامر الدلق' },
+    desc: {
+      en: 'A learning project in Figma: a tourism app for Jordan in Arabic, English and French, with places, car rental, tour guides and payment.',
+      ar: 'مشروع تعلّم في Figma: تطبيق سياحي للأردن بالعربية والإنجليزية والفرنسية، فيه الأماكن وتأجير السيارات والمرشدون والدفع.',
+    },
+    h1: { en: 'Travel JO, a tourism app for Jordan', ar: 'Travel JO، تطبيق سياحي للأردن' },
+    lead: {
+      en: 'My first big Figma file, designed over eight months: places like Petra and Wadi Mujib, car rental, tour guides and payment, in three languages.',
+      ar: 'أول ملف كبير لي في Figma، صمّمته على مدى ثمانية أشهر: أماكن مثل البتراء ووادي الموجب، وتأجير السيارات، والمرشدون، والدفع، بثلاث لغات.',
+    },
+    facts: [
+      { en: 'Every screen, alone', ar: 'كل الشاشات، وحدي' },
+      { en: 'About eight months', ar: 'نحو ثمانية أشهر' },
+      { en: '221 frames in one file', ar: '221 إطاراً في ملف واحد' },
+    ],
+    hero: 'travel-jo/001',
+    heroAlt: { en: 'Five Travel JO screens in a row: the welcome over Petra, Petra in Arabic, places in virtual reality, a car rental office and tour guides', ar: 'خمس شاشات من Travel JO في صف: الترحيب فوق البتراء، والبتراء بالعربية، والأماكن بالواقع الافتراضي، ومكتب تأجير سيارات، والمرشدون' },
+    storyH: { en: 'The problem the Travel JO app solves', ar: 'المشكلة التي يحلّها تطبيق Travel JO' },
+    story: [
+      {
+        h: { en: 'Planning a Jordan trip on several sites', ar: 'التخطيط لرحلة إلى الأردن عبر مواقع عدة' },
+        p: { en: 'A visitor reads about a place on one site, rents a car on another and looks for a guide on a third.', ar: 'يقرأ الزائر عن المكان في موقع، ويستأجر سيارة من موقع آخر، ويبحث عن مرشد في موقع ثالث.' },
+        img: 'pair:travel-jo/038+travel-jo/049', alt: { en: 'Places in Jordan to see in virtual reality, and a list of tour guides', ar: 'أماكن في الأردن للمشاهدة بالواقع الافتراضي، وقائمة المرشدين السياحيين' },
+      },
+      {
+        h: { en: 'One app in three languages', ar: 'تطبيق واحد بثلاث لغات' },
+        p: { en: 'Each place with its story and photographs, rental offices with their cars, guides, saved trips and payment.', ar: 'كل مكان بقصته وصوره، ومكاتب التأجير بسياراتها، والمرشدون، والرحلات المحفوظة، والدفع.' },
+        img: 'pair:travel-jo/012+travel-jo/017', alt: { en: 'The Petra page in Arabic and in French', ar: 'صفحة البتراء بالعربية وبالفرنسية' },
+      },
+      {
+        h: { en: 'What this tourism app taught me', ar: 'ما علّمني إياه هذا التطبيق السياحي' },
+        p: { en: 'It is an early style, teal and busy. It taught me frames, components, three-language layouts and why the design system comes first.', ar: 'أسلوبه مبكر، تركوازي ومزدحم. علّمني الإطارات والمكوّنات وتخطيط ثلاث لغات، ولماذا يأتي نظام التصميم أولاً.' },
+        img: 'travel-jo/board', alt: { en: 'The whole Travel JO board in Figma', ar: 'لوحة Travel JO كاملة في Figma' },
+      },
+    ],
+    galleries: [
+      {
+        h: { en: 'Places and languages in the app', ar: 'الأماكن واللغات في التطبيق' },
+        p: { en: 'Six of the 221 frames: the welcome, Petra in Arabic and French, and the places.', ar: 'ستة من 221 إطاراً: الترحيب، والبتراء بالعربية والفرنسية، والأماكن.' },
+        kind: 'phones',
+        items: [
+          ['travel-jo/001', 'The welcome screen over Petra', 'شاشة الترحيب فوق البتراء'],
+          ['travel-jo/010', 'Sign up', 'إنشاء حساب'],
+          ['travel-jo/012', 'The Petra page in Arabic', 'صفحة البتراء بالعربية'],
+          ['travel-jo/017', 'The Petra page in French', 'صفحة البتراء بالفرنسية'],
+          ['travel-jo/038', 'Places to see in virtual reality', 'أماكن للمشاهدة بالواقع الافتراضي'],
+          ['travel-jo/049', 'Tour guides', 'المرشدون السياحيون'],
+        ],
+      },
+      {
+        h: { en: 'Car rental, guides and payment in the app', ar: 'تأجير السيارات والمرشدون والدفع في التطبيق' },
+        p: { en: 'Six more: rental offices, guides in Arabic, payment and the profile in French.', ar: 'ستة أخرى: مكاتب التأجير، والمرشدون بالعربية، والدفع، والملف الشخصي بالفرنسية.' },
+        kind: 'phones',
+        items: [
+          ['travel-jo/014', 'A car rental office with its cars', 'مكتب تأجير سيارات وسياراته'],
+          ['travel-jo/018', 'Another rental office in Amman', 'مكتب تأجير آخر في عمّان'],
+          ['travel-jo/022', 'A rental office page in Arabic', 'صفحة مكتب تأجير بالعربية'],
+          ['travel-jo/066', 'Tour guides in Arabic', 'المرشدون السياحيون بالعربية'],
+          ['travel-jo/057', 'Choosing a payment method', 'اختيار طريقة الدفع'],
+          ['travel-jo/069', 'The profile and settings in French', 'الملف الشخصي والإعدادات بالفرنسية'],
+        ],
+      },
+    ],
+  },
+];
