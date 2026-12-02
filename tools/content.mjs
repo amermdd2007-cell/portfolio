@@ -49,12 +49,12 @@ export const site = {
 };
 
 export const home = {
-  title: { en: 'Amer AL Dalaq: app and brand designer in Jordan', ar: 'عامر الدلق: مصمم تطبيقات وهويات بصرية في الأردن' },
+  title: { en: 'Amer AL Dalaq: app and brand designer', ar: 'عامر الدلق: مصمم تطبيقات وهويات بصرية' },
   desc: {
     en: 'Amer AL Dalaq designs apps, logos, posts and reels in Jordan and builds the apps in Flutter. His coding game, Bug Hunter, is on Google Play.',
     ar: 'عامر الدلق يصمّم التطبيقات والشعارات والمنشورات والفيديوهات القصيرة في الأردن ويبني التطبيقات بـ Flutter. لعبته البرمجية Bug Hunter منشورة على Google Play.',
   },
-  h1: { en: 'Amer AL Dalaq, app and brand designer in Jordan', ar: 'عامر الدلق، مصمم تطبيقات وهويات بصرية في الأردن' },
+  h1: { en: 'Amer AL Dalaq, app and brand designer', ar: 'عامر الدلق، مصمم تطبيقات وهويات بصرية' },
   lead: {
     en: 'I design app screens, logos, posts and reels, then build the apps myself in Flutter. My coding game, Bug Hunter, is live on Google Play.',
     ar: 'أصمّم شاشات التطبيقات والشعارات والمنشورات والفيديوهات القصيرة، ثم أبني التطبيقات بنفسي بـ Flutter. لعبتي البرمجية Bug Hunter منشورة على Google Play.',
