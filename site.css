@@ -347,3 +347,16 @@ main > section[data-moment="pinned-chapters"]:not(.is-live) > .wrap { height: au
   .close-mail .mail-pair > a { font-size: 16px; overflow-wrap: normal; white-space: nowrap; }
 }
 @media (max-width: 639px) { .footer__review { margin-top: var(--s-5); } }
+
+/* the second work row holds four cards (PocketDeck joined): a quarter each on wide screens, two by two on tablets */
+@media (min-width: 1024px) { .grid.work-row--4 > .card.work-card { grid-column: span 3 !important; } .work-row--4 .work-card .panel { --p-h: 200px; } }
+@media (min-width: 640px) and (max-width: 1023px) { .grid.work-row--4 > .card.work-card { grid-column: span 6 !important; } }
+
+/* home work cards for phone apps (Masar, PocketDeck): the screen rises out of the panel's bottom edge on the
+   lit ground, where the brand and photo cards run their picture to the edges */
+.work-card__rise { --ax: 18%; --ay: 28px; --fit-max: 230px; --ax-sm: 0px; --ay-sm: 14px; }
+.work-card__screen { display: block; width: 100%; height: auto; border-radius: 16px 16px 0 0;
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--p-ink) 8%, transparent), 0 18px 40px -12px rgb(20 24 28 / 0.35); }
+@media (max-width: 639px) { .work-card__screen { border-radius: 10px 10px 0 0; } }
+/* eight projects in the footer list: the rows sit a step closer on wide screens so the close stays one screen */
+@media (min-width: 640px) { .closing__links .footer__col ul { gap: var(--s-2); } }

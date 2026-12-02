@@ -83,6 +83,10 @@ ITEMS = [
         ('diagnostic', '04 *'), ('map', '05 *'), ('home-dark', '06 *'), ('home-light', '07 *'),
         ('rafeeq-dark', '08 *'), ('rafeeq-light', '09 *'), ('profile-dark', '10 *'),
         ('appearance', '11 *'), ('profile-light', '12 *'), ('onboarding', '02 *')]],
+    # PocketDeck: real screens from the app linked to Amer's PC (no Claude tab, Amer's choice)
+    *[('pocketdeck', n, r('11 PocketDeck', f), PHONE, None) for n, f in [
+        ('monitor', '01 *'), ('power', '02 *'), ('deck', '04 *'),
+        ('media', '05 *'), ('pad', '06 *'), ('share', '07 *')]],
     # Travel JO
     ('travel-jo', 'board', one(os.path.join(OLD, 'travel-jo', 'board.jpg')), WIDE, None),
     ('travel-jo', 'sheet', r('10 TRAVEL JO*', '01 Overview sheet 1.jpg'), WIDE, None),
@@ -137,6 +141,7 @@ HEROES = {
     'bug-hunter-launch': (['marketing/store-home', 'marketing/poster-dark', 'marketing/launch-post', 'marketing/poster-light', 'marketing/store-boss'], (9, 15), 0.0, None),
     'wasla': (['wasla/logo-light', 'wasla/profile', 'wasla/logo-dark'], (3, 4), 0.5, 'contain'),
     'masar': (['masar/onboarding', 'masar/home-dark', 'masar/rafeeq-dark', 'masar/profile-dark', 'masar/home-light'], (9, 15), 0.0, None),
+    'pocketdeck': (['pocketdeck/deck', 'pocketdeck/media', 'pocketdeck/monitor', 'pocketdeck/power', 'pocketdeck/share'], (9, 15), 0.0, None),
     'travel-jo': (['travel-jo/001', 'travel-jo/012', 'travel-jo/038', 'travel-jo/014', 'travel-jo/049'], (9, 15), 0.0, None),
 }
 
@@ -386,6 +391,7 @@ PAIRS = [
     ('video:i-plus-plus', 'video:i-plus-plus-b'), ('video:cpp-cheat-sheet', 'video:cpp-cheat-sheet-b'), ('video:cpp-in-a-minute', 'video:cpp-in-a-minute-b'),
     ('marketing/poster-light', 'marketing/poster-dark'), ('marketing/update-post', 'marketing/story'),
     ('video:wasla-1', 'video:wasla-1-b'),
+    ('pocketdeck/monitor', 'pocketdeck/media'), ('pocketdeck/power', 'pocketdeck/deck'), ('pocketdeck/pad', 'pocketdeck/share'),
 ]
 
 
