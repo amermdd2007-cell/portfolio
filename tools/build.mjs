@@ -376,7 +376,7 @@ function heroProject(p) {
         <p class="hero__proof" data-ar="${att(factsAr)}">${facts}</p>
       </div>
       <div class="hero__window pj-window pj-window--${p.slug}" role="img" ${A(p.heroAlt)}>
-        <div class="ly-piece pj-shot pj-shot--${h.widths[0] > 1000 ? 'five' : 'three'}" aria-hidden="true">${img}</div>
+        <div class="ly-piece pj-shot pj-shot--${h.widths[0] > 1000 ? 'five' : 'three'}" aria-hidden="true">${p.heroVideo ? `<video class="pj-video" data-hero-video muted loop playsinline preload="none" poster="video/${p.heroVideo}.webp" width="1600" height="1000" aria-hidden="true"><source src="video/${p.heroVideo}.webm" type="video/webm"><source src="video/${p.heroVideo}.mp4" type="video/mp4"></video>` : img}</div>
       </div>
     </div></div>
   </section>`;

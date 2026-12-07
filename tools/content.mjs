@@ -439,7 +439,8 @@ export const projects = [
   },
   {
     slug: 'workplace',
-    theme: 'workplace',   // the platform's own colours and type, like the IEEE SIGHT page
+    theme: 'workplace',
+    heroVideo: 'workplace-ticket',   // a 22-second clip of one ticket, start to report, from the Virtual Workplace session   // the platform's own colours and type, like the IEEE SIGHT page
     cardRise: true,   // the home card shows the whole screen standing in its panel
     name: { en: 'Virtual Workplace simulation', ar: 'محاكاة Virtual Workplace' },
     card: { en: 'A job simulation where BTEC students work at a made-up company.', ar: 'محاكاة وظيفة يعمل فيها طلاب BTEC في شركة افتراضية.' },

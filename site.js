@@ -56,6 +56,22 @@ for (const btn of document.querySelectorAll('[data-reel]')) {
   });
 }
 
+// ---------------------------------------------------------------- the hero clip (Virtual Workplace)
+// muted and looping, it plays only while on screen; the motion switch and reduced motion hold it on its poster
+const clips = [...document.querySelectorAll('video[data-hero-video]')];
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function syncClips() {
+  for (const v of clips) {
+    const go = v.dataset.inView === '1' && !root.hasAttribute('data-motion-paused') && !reduceMotion.matches;
+    if (go) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+  }
+}
+if (clips.length) {
+  const io = new IntersectionObserver((es) => { for (const e of es) e.target.dataset.inView = e.isIntersecting ? '1' : '0'; syncClips(); }, { threshold: 0.25 });
+  clips.forEach((v) => io.observe(v));
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', syncClips);
+}
+
 // ---------------------------------------------------------------- the motion switch (WCAG 2.2.2)
 const KEY = 'amer-motion-paused';
 const label = { en: ['Pause motion', 'Play motion'], ar: ['أوقف الحركة', 'شغّل الحركة'] };
@@ -72,6 +88,7 @@ function setPaused(on, save = true) {
     t.setAttribute('aria-label', (ar ? label.ar : label.en)[on ? 1 : 0]);
   }
   holdLoops(on);
+  syncClips();
   if (save) { try { sessionStorage.setItem(KEY, on ? '1' : '0'); } catch { /* private mode: this page only */ } }
 }
 for (const t of document.querySelectorAll('[data-motion-toggle]')) {

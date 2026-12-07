@@ -465,3 +465,15 @@ html[data-theme-page="workplace"] .hero--centred h1 { font-size: clamp(34px, 4vw
 .built__cap { margin-top: var(--s-2); font-size: 14px; line-height: 1.5; color: var(--p-muted); }
 .built__name { display: block; font-weight: 600; color: #172b65; }
 html:not([data-theme-page="workplace"]) .built__name { color: var(--p-ink); }
+
+/* the hero clip: the whole 16:10 recording inside the lit window, like the pictures */
+.hero--centred .hero__window > .pj-shot > .pj-video { display: block; height: 100%; width: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px; background: #f5f8fc;
+  box-shadow: 0 1px 0 rgb(20 33 61 / 0.06), 0 22px 48px -18px rgb(20 33 61 / 0.35); }
+@media (max-width: 639px) { .hero--centred .hero__window > .pj-shot > .pj-video { height: auto; width: 100%; border-radius: 10px; } }
+.hero--centred .hero__window > .pj-shot:has(> .pj-video) { grid-template-rows: minmax(0, 1fr); }
+@media (max-width: 639px) { .hero--centred .hero__window > .pj-shot:has(> .pj-video) { grid-template-rows: auto; } }
+/* the Virtual Workplace hero: the title on two lines and the lead wider, so the clip under them gets the room */
+@media (min-width: 1024px) {
+  html[data-theme-page="workplace"] .hero--centred h1 { max-width: 22ch; margin-inline: auto; }
+  html[data-theme-page="workplace"] .hero--centred .hero__lead { max-width: 64ch; margin-inline: auto; }
+}
