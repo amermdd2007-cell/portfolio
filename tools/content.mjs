@@ -7,6 +7,8 @@ export const LINKEDIN = ''; // Amer will send the address; the link stays hidden
 export const PLAY = 'https://play.google.com/store/apps/details?id=com.amer.bughunter';
 export const IG_BH = 'https://www.instagram.com/bughunter_code/';
 export const IG_WASLA = 'https://www.instagram.com/wasla.j/';
+export const VWS = 'https://workplace-sim-alpha.vercel.app';
+export const VWS_VIDEO = 'https://workplace-sim-alpha.vercel.app/demo-video.mp4';
 
 export const site = {
   name: { en: 'Amer AL Dalaq', ar: 'عامر الدلق' },
@@ -37,6 +39,7 @@ export const site = {
   reviewLead: { en: 'Reviewing my design work? Start with these three:', ar: 'تراجع أعمالي في التصميم؟ ابدأ بهذه الثلاثة:' },
   reviewAnd: { en: 'and', ar: 'و' },
   fromLeft: { en: 'From the left:', ar: 'من اليسار:' },
+  fromTop: { en: 'From the top:', ar: 'من الأعلى:' },
   openLarger: { en: 'Open {h} larger', ar: 'افتح {h} بحجم أكبر' },
   closeLine: {
     en: `Tell me what you are making. I read every message at ${EMAIL}.`,
@@ -430,6 +433,73 @@ export const projects = [
           ['marketing/carousel-5', 'Carousel, slide 5: lessons and a code lab', 'كاروسيل، الشريحة 5: دروس ومختبر للكود'],
           ['marketing/daily-1', 'Daily quiz: a C++ bool', 'اختبار يومي: قيمة bool في ⁦C++⁩'],
           ['marketing/daily-3', 'Daily post: the grand master certificate', 'منشور يومي: شهادة المعلّم الأكبر'],
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'workplace',
+    cardRise: true,   // the home card shows the whole screen standing in its panel
+    name: { en: 'Virtual Workplace simulation', ar: 'محاكاة Virtual Workplace' },
+    card: { en: 'A job simulation where BTEC students work at a made-up company.', ar: 'محاكاة وظيفة يعمل فيها طلاب BTEC في شركة افتراضية.' },
+    cover: 'workplace/helpdesk',
+    coverAlt: { en: 'The Help Desk lab of Virtual Workplace: a ticket queue, a desk with a black-screen PC and the chat with the employee', ar: 'مختبر الدعم الفني في Virtual Workplace: قائمة التذاكر، ومكتب عليه حاسوب بشاشة سوداء، والمحادثة مع الموظفة' },
+    title: { en: 'Virtual Workplace: a job simulation for BTEC students, by Amer AL Dalaq', ar: 'Virtual Workplace: محاكاة وظيفة لطلاب BTEC، من عامر الدلق' },
+    desc: {
+      en: 'A web app where BTEC students work as employees at a made-up company: IT support tickets, invoices, investment and more across nine labs, with customers to talk to, decisions with consequences and a performance report at the end. Teachers follow a live dashboard. Arabic and English, built with Next.js and Supabase.',
+      ar: 'تطبيق ويب يعمل فيه طلاب BTEC موظفين في شركة افتراضية: تذاكر الدعم الفني والفواتير والاستثمار وغيرها في تسعة مختبرات، مع زبائن يتحدثون معهم وقرارات لها عواقب وتقرير أداء في النهاية. ويتابع المعلم لوحة مباشرة. بالعربية والإنجليزية، ومبني بـ Next.js و Supabase.',
+    },
+    h1: { en: 'Virtual Workplace, a job simulation for BTEC students', ar: 'Virtual Workplace، محاكاة وظيفة لطلاب BTEC' },
+    lead: {
+      en: 'Students work as employees at a made-up company: they solve tickets and tasks, talk to customers, and every decision has a result. At the end they get a performance report.',
+      ar: 'يعمل الطالب موظفاً في شركة افتراضية: يحلّ التذاكر والمهام، ويتحدث مع الزبائن، ولكل قرار نتيجة. وفي النهاية يحصل على تقرير أداء.',
+    },
+    facts: [
+      { en: 'Nine labs, in Arabic and English', ar: 'تسعة مختبرات، بالعربية والإنجليزية' },
+      { en: 'Built with Next.js and Supabase', ar: 'مبني بـ Next.js و Supabase' },
+      { en: 'Entered in a competition on 7 December 2026', ar: 'قُدّم لمسابقة في 7 كانون الأول 2026' },
+    ],
+    hero: 'workplace/helpdesk',
+    heroAlt: { en: 'The Help Desk lab: a ticket queue, the finance officer’s desk with a black-screen PC, and the chat with her', ar: 'مختبر الدعم الفني: قائمة التذاكر، ومكتب موظفة المالية وحاسوبها بشاشة سوداء، والمحادثة معها' },
+    proofs: [
+      { href: 'VWS', en: 'Open the live simulation', ar: 'افتح المحاكاة' },
+      { href: 'VWS_VIDEO', en: 'Watch the demo video', ar: 'شاهد فيديو العرض' },
+    ],
+    storyH: { en: 'The problem Virtual Workplace solves', ar: 'المشكلة التي تحلّها Virtual Workplace' },
+    story: [
+      {
+        h: { en: 'BTEC students read about jobs instead of doing them', ar: 'طلاب BTEC يقرؤون عن الوظائف بدل أن يمارسوها' },
+        p: {
+          en: 'Coursework explains what an IT technician or a business analyst does, but a slide cannot give them a real ticket, a worried customer or a deadline.',
+          ar: 'تشرح المقررات ما يفعله فني الدعم أو محلل الأعمال، لكن الشريحة لا تعطيهم تذكرة حقيقية ولا زبوناً قلقاً ولا موعداً نهائياً.',
+        },
+        img: 'workplace/home', alt: { en: 'The Virtual Workplace home page: “Don’t just learn about the job. Do the job.”', ar: 'الصفحة الرئيسية لـ Virtual Workplace: «لا تتعلم عن الوظيفة فقط، بل مارسها»' },
+      },
+      {
+        h: { en: 'Nine Virtual Workplace labs with real tasks', ar: 'تسعة مختبرات في Virtual Workplace بمهام حقيقية' },
+        p: {
+          en: 'The student joins a company as an IT support technician or a junior business analyst, works through tickets, invoices and investment tasks, and talks to customers. Every action has a consequence.',
+          ar: 'ينضم الطالب إلى شركة بوظيفة فني دعم أو محلل أعمال مبتدئ، ويعمل على التذاكر والفواتير ومهام الاستثمار، ويتحدث مع الزبائن. ولكل خطوة نتيجة.',
+        },
+        img: 'workplace/analyst', alt: { en: 'The business analyst lab: writing the October results summary for the board', ar: 'مختبر محلل الأعمال: كتابة ملخص نتائج تشرين الأول لمجلس الإدارة' },
+      },
+      {
+        h: { en: 'A performance report for every BTEC student', ar: 'تقرير أداء لكل طالب BTEC' },
+        p: {
+          en: 'At the end the student gets a score out of 100, skill bars and a skill profile. Teachers follow the class on a live dashboard. I entered the project in a competition on 7 December 2026.',
+          ar: 'في النهاية يحصل الطالب على علامة من 100، وأشرطة للمهارات، وملف مهارات. ويتابع المعلم الصف على لوحة مباشرة. وقدّمت المشروع لمسابقة في 7 كانون الأول 2026.',
+        },
+        img: 'workplace/report', alt: { en: 'A monthly performance review: the score, five skill bars and the skill profile', ar: 'مراجعة أداء شهرية: العلامة، وخمسة أشرطة للمهارات، وملف المهارات' },
+      },
+    ],
+    galleries: [
+      {
+        h: { en: 'Two Virtual Workplace labs', ar: 'مختبران من Virtual Workplace' },
+        p: { en: 'Frames from the demo video: the Help Desk lab, then the business analyst task.', ar: 'لقطات من فيديو العرض: مختبر الدعم الفني، ثم مهمة محلل الأعمال.' },
+        kind: 'desktop',
+        items: [
+          ['workplace/helpdesk', 'The Help Desk lab', 'مختبر الدعم الفني'],
+          ['workplace/analyst', 'The business analyst task', 'مهمة محلل الأعمال'],
         ],
       },
     ],

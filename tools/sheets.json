@@ -206,6 +206,42 @@
    ]
   }
  },
+ "workplace-00": {
+  "w": 2560,
+  "h": 1037,
+  "widths": [
+   1280,
+   2560
+  ],
+  "kind": "desktop",
+  "viewer": "img/sheet/workplace-00-v-2400.webp",
+  "narrow": {
+   "w": 1080,
+   "h": 532,
+   "widths": [
+    540,
+    1080
+   ]
+  }
+ },
+ "workplace-01": {
+  "w": 2560,
+  "h": 1037,
+  "widths": [
+   1280,
+   2560
+  ],
+  "kind": "desktop",
+  "viewer": "img/sheet/workplace-01-v-2400.webp",
+  "narrow": {
+   "w": 1080,
+   "h": 527,
+   "widths": [
+    540,
+    1080
+   ]
+  }
+ },
  "masar-00": {
   "w": 2560,
   "h": 836,

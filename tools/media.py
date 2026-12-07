@@ -87,6 +87,9 @@ ITEMS = [
     *[('pocketdeck', n, r('11 PocketDeck', f), PHONE, None) for n, f in [
         ('monitor', '01 *'), ('power', '02 *'), ('deck', '04 *'),
         ('media', '05 *'), ('pad', '06 *'), ('share', '07 *')]],
+    # Virtual Workplace: frames of the demo video (black bars cut) and the home page
+    *[('workplace', n, r('12 Virtual Workplace', f), WIDE, None) for n, f in [
+        ('helpdesk', '01 *'), ('analyst', '02 *'), ('report', '03 *'), ('home', '04 *')]],
     # Travel JO
     ('travel-jo', 'board', one(os.path.join(OLD, 'travel-jo', 'board.jpg')), WIDE, None),
     ('travel-jo', 'sheet', r('10 TRAVEL JO*', '01 Overview sheet 1.jpg'), WIDE, None),
@@ -142,6 +145,7 @@ HEROES = {
     'wasla': (['wasla/logo-light', 'wasla/profile', 'wasla/logo-dark'], (3, 4), 0.5, 'contain'),
     'masar': (['masar/onboarding', 'masar/home-dark', 'masar/rafeeq-dark', 'masar/profile-dark', 'masar/home-light'], (9, 15), 0.0, None),
     'pocketdeck': (['pocketdeck/deck', 'pocketdeck/media', 'pocketdeck/monitor', 'pocketdeck/power', 'pocketdeck/share'], (9, 15), 0.0, None),
+    'workplace': (['workplace/helpdesk'], (16, 9), 0.0, None),
     'travel-jo': (['travel-jo/001', 'travel-jo/012', 'travel-jo/038', 'travel-jo/014', 'travel-jo/049'], (9, 15), 0.0, None),
 }
 
@@ -176,6 +180,21 @@ def heroes():
     os.makedirs(os.path.join(OUT, 'hero'), exist_ok=True)
     for slug, (keys, (rw, rh), focus, mode) in HEROES.items():
         n = len(keys)
+        if n == 1:
+            src = source_of(keys[0])
+            sw = 1800; sh_ = round(sw * src.height / src.width); pad = 60
+            W, H = sw + 2 * pad, sh_ + 2 * pad
+            sheet = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+            shadow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(shadow).rounded_rectangle((pad, pad + 24, pad + sw, pad + sh_), 28, fill=(10, 14, 20, 80))
+            sheet.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(26)))
+            piece = src.resize((sw, sh_), Image.LANCZOS).convert('RGBA')
+            mask = Image.new('L', (sw, sh_), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, sw - 1, sh_ - 1), 28, fill=255); piece.putalpha(mask)
+            sheet.alpha_composite(piece, (pad, pad))
+            for w in (W // 2, W):
+                sheet.resize((w, round(H * w / W)), Image.LANCZOS).save(os.path.join(OUT, 'hero', f'{slug}-{w}.webp'), 'WEBP', quality=80, method=6)
+            meta_h[slug] = {'w': W, 'h': H, 'widths': [W // 2, W]}
+            continue
         tw = 400 if n == 5 else 380
         srcs = [source_of(k) for k in keys]
         # whole pieces: a logo board keeps its fixed tile (drawn contained), every screen or post its own height
@@ -242,15 +261,41 @@ def sheets():
             h = 840
             sizes = [(W - gap - h, h, 'contain'), (h, h, 'contain')]
         else:
-            n = 6 if kind == 'phones' else 3
+            n = 6 if kind == 'phones' else 1 if kind == 'desktop' else 3
             tw = (W - (n - 1) * gap) / n
-            ratio = min(max(source_of(k).height / source_of(k).width for k in keys), 2.25 if kind == 'phones' else 1.34)   # the tallest piece sets the row, up to a phone's shape; longer screens sit whole inside
+            ratio = min(max(source_of(k).height / source_of(k).width for k in keys), 2.25 if kind == 'phones' else 1.34 if kind != 'desktop' else 1.0)   # the tallest piece sets the row, up to a phone's shape; longer screens sit whole inside
             h = round(tw * ratio)
             sizes = [(round(tw), h, 'contain')] * len(keys)
         linked = kind == 'posts' and sid.startswith('ieee')   # the three SIGHT posts are one linked design
         if linked:
             trip = source_of('ieee/triptych')
             h = round(W * trip.height / trip.width)
+        if kind == 'desktop':
+            # a wide screenshot: the row is 0.405 of its width, so a heading and the screenshot share one laptop screen;
+            # the screenshot sits whole and centred in it (rounded), the sides stay clear
+            h = round(W * 0.405)
+            src = source_of(keys[0])
+            k_ = min(W / src.width, h / src.height)
+            sw, sh_ = round(src.width * k_), round(src.height * k_)
+            sheet = Image.new('RGBA', (W, h), (0, 0, 0, 0))
+            piece = src.resize((sw, sh_), Image.LANCZOS).convert('RGBA')
+            mask = Image.new('L', (sw, sh_), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, sw - 1, sh_ - 1), r, fill=255); piece.putalpha(mask)
+            sheet.alpha_composite(piece, ((W - sw) // 2, (h - sh_) // 2))
+            for w in (W // 2, W):
+                sheet.resize((w, round(h * w / W)), Image.LANCZOS).save(os.path.join(OUT, 'sheet', f'{sid}-{w}.webp'), 'WEBP', quality=80, method=6)
+            meta_s[sid] = {'w': W, 'h': h, 'widths': [W // 2, W], 'kind': kind}
+            # the viewer: the screenshot alone at full size
+            VW = 2400; vh = round(VW * src.height / src.width)
+            src.resize((VW, vh), Image.LANCZOS).save(os.path.join(OUT, 'sheet', f'{sid}-v-{VW}.webp'), 'WEBP', quality=82, method=6)
+            meta_s[sid]['viewer'] = f'img/sheet/{sid}-v-{VW}.webp'
+            # the phone: the screenshot at the phone row's full width
+            NW = 1080; NH = round(NW * src.height / src.width)
+            nar = src.resize((NW, NH), Image.LANCZOS).convert('RGBA')
+            mask = Image.new('L', (NW, NH), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, NW - 1, NH - 1), 16, fill=255); nar.putalpha(mask)
+            for w in (NW // 2, NW):
+                nar.resize((w, round(NH * w / NW)), Image.LANCZOS).save(os.path.join(OUT, 'sheet', f'{sid}-n-{w}.webp'), 'WEBP', quality=80, method=6)
+            meta_s[sid]['narrow'] = {'w': NW, 'h': NH, 'widths': [NW // 2, NW]}
+            continue
         sheet = Image.new('RGBA', (W, h), (0, 0, 0, 0))
         if linked:
             tt = trip.resize((W, h), Image.LANCZOS).convert('RGBA')

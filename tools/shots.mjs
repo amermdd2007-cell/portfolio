@@ -20,7 +20,7 @@ const jobs = [];
 const sizes = { 'desk-mode': [980, 2100, false], '390': [390, 844, true], '768': [768, 1024, true], '1440': [1440, 900, false], '1536x730': [1536, 730, false] };
 for (const [name, s] of Object.entries(sizes)) for (const lang of ['en', 'ar']) jobs.push(['index', name, s, lang]);
 const deskOnly = process.argv[5] === 'desk-mode';   // optional 4th argument: only the phone-in-desktop-mode size
-for (const pg of ['bug-hunter', 'ieee-sight', 'reels', 'bug-hunter-launch', 'wasla', 'masar', 'pocketdeck', 'travel-jo']) {
+for (const pg of ['bug-hunter', 'ieee-sight', 'reels', 'bug-hunter-launch', 'workplace', 'wasla', 'masar', 'pocketdeck', 'travel-jo']) {
   jobs.push([pg, '1440', sizes['1440'], 'en'], [pg, '390', sizes['390'], 'en'], [pg, '1440', sizes['1440'], 'ar'], [pg, 'desk-mode', sizes['desk-mode'], 'en']);
 }
 if (only) jobs.splice(0, jobs.length, ...jobs.filter((j) => only.includes(j[0])));

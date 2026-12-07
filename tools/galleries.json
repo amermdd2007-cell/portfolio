@@ -79,6 +79,20 @@
   "kind": "posts",
   "store": true
  },
+ "workplace-00": {
+  "items": [
+   "workplace/helpdesk"
+  ],
+  "kind": "desktop",
+  "store": false
+ },
+ "workplace-01": {
+  "items": [
+   "workplace/analyst"
+  ],
+  "kind": "desktop",
+  "store": false
+ },
  "masar-00": {
   "items": [
    "masar/rafeeq-dark",

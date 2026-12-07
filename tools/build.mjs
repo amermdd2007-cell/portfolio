@@ -8,8 +8,8 @@
 // (Amer bans random gradients, and every quiet ground the deal offers is a gradient field);
 // moments: liquid-type on the home statement, pinned-chapters on the home process and on every project story.
 import fs from 'node:fs';
-import { site, home, projects, EMAIL, LINKEDIN, PLAY, IG_BH, IG_WASLA } from './content.mjs';
-const LINKS = { PLAY, IG_BH, IG_WASLA };
+import { site, home, projects, EMAIL, LINKEDIN, PLAY, IG_BH, IG_WASLA, VWS, VWS_VIDEO } from './content.mjs';
+const LINKS = { PLAY, IG_BH, IG_WASLA, VWS, VWS_VIDEO };
 
 const media = JSON.parse(fs.readFileSync('tools/media.json', 'utf8'));
 const heroes = JSON.parse(fs.readFileSync('tools/heroes.json', 'utf8'));
@@ -287,11 +287,11 @@ function workGrid() {
           ${T('p', home.workP, 'class="span-6 start-7 muted-lead"')}
         </div>
         <div class="grid work-row">
-          ${list.slice(0, 3).map((p) => card(p)).join('\n          ')}
+          ${list.slice(0, list.length === 8 ? 4 : 3).map((p) => card(p, list.length === 8 ? 3 : 4)).join('\n          ')}
         </div>
       </div>
-      <div class="grid work-row${list.length === 7 ? ' work-row--4' : ''}">
-          ${list.slice(3).map((p) => card(p, list.length === 7 ? 3 : 4)).join('\n          ')}
+      <div class="grid work-row${list.length >= 7 ? ' work-row--4' : ''}">
+          ${list.slice(list.length === 8 ? 4 : 3).map((p) => card(p, list.length >= 7 ? 3 : 4)).join('\n          ')}
       </div>
     </div>
   </section>`;
@@ -391,9 +391,9 @@ function sheet(slug, n, items, heading) {
 
 function gallery(g, i, p) {
   const id = i === 0 ? 'gallery' : `gallery-${i + 1}`;
-  const proof = i === 0 && p.proof ? `<a class="link" href="${LINKS[p.proof.href]}" rel="noopener"><span data-ar="${att(p.proof.ar)}">${esc(p.proof.en)}</span>${arrow}</a>` : '';
+  const proof = i === 0 ? (p.proofs || (p.proof ? [p.proof] : [])).map((x) => `<a class="link" href="${LINKS[x.href]}" rel="noopener"><span data-ar="${att(x.ar)}">${esc(x.en)}</span>${arrow}</a>`).join(' ') : '';
   const short = (t) => t.split(':')[0].replace(/^(A|The) /, (m) => m.toLowerCase());
-  const order = g.kind !== 'reels' && g.items.length > 1 ? { en: `${site.fromLeft.en} ${g.items.map(([, en]) => short(en)).join(', ')}.`, ar: `${site.fromLeft.ar} ${g.items.map(([, , ar]) => ar.split(':')[0]).join('، ')}.` } : null;
+  const order = g.kind !== 'reels' && g.items.length > 1 ? { en: `${(g.kind === 'desktop' ? site.fromTop : site.fromLeft).en} ${g.items.map(([, en]) => short(en)).join(', ')}.`, ar: `${(g.kind === 'desktop' ? site.fromTop : site.fromLeft).ar} ${g.items.map(([, , ar]) => ar.split(':')[0]).join('، ')}.` } : null;
   const head = `<div class="grid head-row">${T('h2', g.h, `id="${id}-h" class="span-5"`)}<div class="span-6 start-7 stack-4">${T('p', g.p, 'class="muted-lead"')}${order ? T('p', order, 'class="gallery__order"') : ''}${proof}</div></div>`;
   if (g.kind === 'reels' && g.items.length === 1) {
     const [v, en, ar] = g.items[0];
@@ -434,10 +434,10 @@ function gallery(g, i, p) {
     </div>
   </section>`;
   }
-  const per = g.kind === 'phones' ? 6 : g.kind === 'logo' ? 2 : 3;
+  const per = g.kind === 'phones' ? 6 : g.kind === 'logo' ? 2 : g.kind === 'desktop' ? 1 : 3;
   const rows = [];
   for (let k = 0; k < g.items.length; k += per) rows.push(g.items.slice(k, k + per));
-  const kindOf = { phones: 'phones', tablets: 'tablets', posts: 'posts', logo: 'logo' }[g.kind];
+  const kindOf = { phones: 'phones', tablets: 'tablets', posts: 'posts', logo: 'logo', desktop: 'desktop' }[g.kind];
   rows.forEach((r, n) => { galleryRows[`${p.slug}-${i}${n}`] = null; });
   const pics = rows.map((r, n) => { const out = sheet(p.slug, `${i}${n}`, r, g.h); sheetKinds[`${p.slug}-${i}${n}`] = { kind: kindOf, store: p.slug === 'bug-hunter-launch' }; return out; });
   if (rows.length > 1) {
