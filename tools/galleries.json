@@ -81,14 +81,14 @@
  },
  "workplace-00": {
   "items": [
-   "workplace/helpdesk"
+   "workplace/lab-ar"
   ],
   "kind": "desktop",
   "store": false
  },
  "workplace-01": {
   "items": [
-   "workplace/analyst"
+   "workplace/report-ar"
   ],
   "kind": "desktop",
   "store": false

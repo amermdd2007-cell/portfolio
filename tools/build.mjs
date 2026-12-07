@@ -62,12 +62,21 @@ const SIGHT = `
   --p-accent: #b3163a; --p-accent-ink: #ffffff; --p-action: #b3163a; --p-action-ink: #ffffff;
   --p-inv-bg: #002454; --p-inv-surface: #0b3166; --p-inv-ink: #ffffff; --p-inv-muted: #b9c4d6;
   --p-inv-accent: #ffffff; --p-inv-accent-ink: #002454; --p-inv-action: #ffffff; --p-inv-action-ink: #002454;`;
+// Virtual Workplace keeps the platform's own look: its surface, navy and brand blue
+const WORKPLACE = `
+  --p-bg: #f5f8fc; --p-surface: #eaf0f8; --p-ink: #14213d; --p-muted: #3d4860;
+  --p-accent: #1f66b5; --p-accent-ink: #ffffff; --p-action: #1f66b5; --p-action-ink: #ffffff;
+  --p-inv-bg: #172b65; --p-inv-surface: #22397a; --p-inv-ink: #ffffff; --p-inv-muted: #c3cde3;
+  --p-inv-accent: #54c6e8; --p-inv-accent-ink: #0f1d47; --p-inv-action: #ffffff; --p-inv-action-ink: #172b65;`;
+const THEMES = { sight: { pal: SIGHT, bg: '#fbf6f1', ground: 'sand', font: '"Montserrat"', fonts: '&family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600;700' },
+  workplace: { pal: WORKPLACE, bg: '#f5f8fc', ground: 'sky', font: '"Inter"', fonts: '&family=Inter:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700' } };
 
 function head({ title, desc, path, theme, fragments = [], moments = [], hero }) {
-  const pal = theme === 'sight' ? SIGHT : PALETTE;
-  const bg = theme === 'sight' ? '#fbf6f1' : '#a6b3bc';
+  const th = THEMES[theme];
+  const pal = th ? th.pal : PALETTE;
+  const bg = th ? th.bg : '#a6b3bc';
   return `<!doctype html>
-<html lang="en" data-type="software" data-radius="soft" data-ground="${theme === 'sight' ? 'sand' : 'sage'}" data-buttons="tonal" data-motion${theme ? ` data-theme-page="${theme}"` : ''}>
+<html lang="en" data-type="software" data-radius="soft" data-ground="${th ? th.ground : 'sage'}" data-buttons="tonal" data-motion${theme ? ` data-theme-page="${theme}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -87,7 +96,7 @@ function head({ title, desc, path, theme, fragments = [], moments = [], hero }) 
 <script>(function(){var q=new URLSearchParams(location.search).get('lang');if(q==='ar'){var r=document.documentElement;r.lang='ar';r.dir='rtl';r.classList.add('i18n-wait');setTimeout(function(){if(r.getAttribute('data-i18n')!=='ar'){r.lang='en';r.dir='ltr'}r.classList.remove('i18n-wait')},1500)}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500${theme === 'sight' ? '&family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600;700' : ''}&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500${th ? th.fonts : ''}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -96,8 +105,8 @@ function head({ title, desc, path, theme, fragments = [], moments = [], hero }) 
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {${pal}
-  --font-display: ${theme === 'sight' ? '"Montserrat"' : '"Geist"'}, system-ui, sans-serif;
-  --font-text: ${theme === 'sight' ? '"Montserrat"' : '"Geist"'}, system-ui, sans-serif;
+  --font-display: ${th ? th.font : '"Geist"'}, system-ui, sans-serif;
+  --font-text: ${th ? th.font : '"Geist"'}, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500;
   --display-tracking: -0.035em;
@@ -462,6 +471,24 @@ function gallery(g, i, p) {
 }
 const sheetKinds = {};
 
+// ---------------------------------------------------------------- how it is built: the stack as plain rows beside real code
+function builtSection(p) {
+  const b = p.built;
+  if (!b) return '';
+  const rows = b.stack.map((r) => `<li>${T('strong', r.h, 'class="built__name"')}${T('p', r.p, 'class="built__line"')}</li>`).join('');
+  const shots = b.code.map(([k, en, ar, cen, car]) => `<figure class="built__code">${pic(k, { en, ar }, { sizes: '(min-width: 1024px) 720px, 92vw', cls: 'built__img' })}${cen ? T('figcaption', { en: cen, ar: car }, 'class="built__cap"') : ''}</figure>`).join('');
+  return `
+  <section class="section built" id="built" style="--h: ${b.code.length > 1 ? 2 : 1}; --hm: 2" aria-labelledby="built-h">
+    <div class="wrap">
+      <div class="grid head-row">${T('h2', b.h, 'id="built-h" class="span-5"')}${T('p', b.p, 'class="span-6 start-7 muted-lead"')}</div>
+      <div class="grid built__grid">
+        <ul class="built__stack ${shots ? 'span-5' : 'span-12'}" role="list">${rows}</ul>
+        ${shots ? `<div class="built__shots span-6 start-7">${shots}</div>` : ''}
+      </div>
+    </div>
+  </section>`;
+}
+
 function buildProject(p, next) {
   const body = `<body class="pj pj--${p.slug}">
 ${nav({ onHome: false })}
@@ -469,6 +496,7 @@ ${nav({ onHome: false })}
 ${heroProject(p)}
 ${chapters({ id: 'story', h: p.storyH, steps: p.story })}
 ${p.galleries.map((g, i) => gallery(g, i, p)).join('\n')}
+${builtSection(p)}
 </main>
 ${footer({ onHome: false, next, current: p })}
 <nav class="actionbar" ${A({ en: 'Quick actions', ar: 'إجراءات سريعة' })}><a class="btn btn--primary" href="${MAIL}" data-ar="${att(site.email.ar)}">${esc(site.email.en)}</a></nav>

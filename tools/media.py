@@ -89,7 +89,9 @@ ITEMS = [
         ('media', '05 *'), ('pad', '06 *'), ('share', '07 *')]],
     # Virtual Workplace: frames of the demo video (black bars cut) and the home page
     *[('workplace', n, r('12 Virtual Workplace', f), WIDE, None) for n, f in [
-        ('helpdesk', '01 *'), ('analyst', '02 *'), ('report', '03 *'), ('home', '04 *')]],
+        ('helpdesk', '01 *'), ('analyst', '02 *'), ('report', '03 *'), ('home', '04 *'),
+        ('lab-en', '05 *'), ('lab-ar', '06 *'), ('teacher', '07 *'), ('report-ar', '08 *'),
+        ('code-scenario', '11 *'), ('code-engine', '12 *'), ('code-scoring', '13 *'), ('code-clock', '14 *'), ('code-scene', '15 *')]],
     # Travel JO
     ('travel-jo', 'board', one(os.path.join(OLD, 'travel-jo', 'board.jpg')), WIDE, None),
     ('travel-jo', 'sheet', r('10 TRAVEL JO*', '01 Overview sheet 1.jpg'), WIDE, None),
@@ -145,7 +147,7 @@ HEROES = {
     'wasla': (['wasla/logo-light', 'wasla/profile', 'wasla/logo-dark'], (3, 4), 0.5, 'contain'),
     'masar': (['masar/onboarding', 'masar/home-dark', 'masar/rafeeq-dark', 'masar/profile-dark', 'masar/home-light'], (9, 15), 0.0, None),
     'pocketdeck': (['pocketdeck/deck', 'pocketdeck/media', 'pocketdeck/monitor', 'pocketdeck/power', 'pocketdeck/share'], (9, 15), 0.0, None),
-    'workplace': (['workplace/helpdesk'], (16, 9), 0.0, None),
+    'workplace': (['workplace/lab-en'], (16, 10), 0.0, None),
     'travel-jo': (['travel-jo/001', 'travel-jo/012', 'travel-jo/038', 'travel-jo/014', 'travel-jo/049'], (9, 15), 0.0, None),
 }
 

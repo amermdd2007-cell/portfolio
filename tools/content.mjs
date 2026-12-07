@@ -439,10 +439,11 @@ export const projects = [
   },
   {
     slug: 'workplace',
+    theme: 'workplace',   // the platform's own colours and type, like the IEEE SIGHT page
     cardRise: true,   // the home card shows the whole screen standing in its panel
     name: { en: 'Virtual Workplace simulation', ar: 'محاكاة Virtual Workplace' },
     card: { en: 'A job simulation where BTEC students work at a made-up company.', ar: 'محاكاة وظيفة يعمل فيها طلاب BTEC في شركة افتراضية.' },
-    cover: 'workplace/helpdesk',
+    cover: 'workplace/lab-en',
     coverAlt: { en: 'The Help Desk lab of Virtual Workplace: a ticket queue, a desk with a black-screen PC and the chat with the employee', ar: 'مختبر الدعم الفني في Virtual Workplace: قائمة التذاكر، ومكتب عليه حاسوب بشاشة سوداء، والمحادثة مع الموظفة' },
     title: { en: 'Virtual Workplace: a job simulation for BTEC students, by Amer AL Dalaq', ar: 'Virtual Workplace: محاكاة وظيفة لطلاب BTEC، من عامر الدلق' },
     desc: {
@@ -459,47 +460,74 @@ export const projects = [
       { en: 'Built with Next.js and Supabase', ar: 'مبني بـ Next.js و Supabase' },
       { en: 'Entered in a competition on 7 December 2026', ar: 'قُدّم لمسابقة في 7 كانون الأول 2026' },
     ],
-    hero: 'workplace/helpdesk',
-    heroAlt: { en: 'The Help Desk lab: a ticket queue, the finance officer’s desk with a black-screen PC, and the chat with her', ar: 'مختبر الدعم الفني: قائمة التذاكر، ومكتب موظفة المالية وحاسوبها بشاشة سوداء، والمحادثة معها' },
+    hero: 'workplace/lab-en',
+    heroAlt: { en: 'The Help Desk lab: the ticket queue, the back of the finance officer’s PC with its cables, the chat with her and the evidence found', ar: 'مختبر الدعم الفني: قائمة التذاكر، والجهة الخلفية لحاسوب موظفة المالية بكوابلها، والمحادثة معها، والأدلة التي وُجدت' },
     proofs: [
       { href: 'VWS', en: 'Open the live simulation', ar: 'افتح المحاكاة' },
       { href: 'VWS_VIDEO', en: 'Watch the demo video', ar: 'شاهد فيديو العرض' },
     ],
-    storyH: { en: 'The problem Virtual Workplace solves', ar: 'المشكلة التي تحلّها Virtual Workplace' },
+    built: {
+      h: { en: 'How I built Virtual Workplace', ar: 'كيف بنيت Virtual Workplace' },
+      p: { en: 'One Next.js app for students, teachers and the admin, a simulation engine in plain TypeScript, and Supabase behind the accounts and the live dashboard.', ar: 'تطبيق Next.js واحد للطلاب والمعلمين والمسؤول، ومحرك محاكاة بـ TypeScript خالص، وSupabase خلف الحسابات واللوحة المباشرة.' },
+      stack: [
+        { h: { en: 'Each task is data and a scene', ar: 'كل مهمة بيانات ومشهد' }, p: { en: 'Nine tasks with 114 student actions. In a scenario file one button, like Press the PC power button, has four outcomes, picked by what the student did before it.', ar: 'تسع مهام فيها 114 إجراءً للطالب. في ملف السيناريو زرّ واحد، مثل «اضغط زر تشغيل الحاسوب»، له أربع نتائج تُختار حسب ما فعله الطالب قبله.' } },
+        { h: { en: 'A simulation engine', ar: 'محرك المحاكاة' }, p: { en: 'Pure functions with no screens in them. tick() moves the clock on: every minute the customer loses some patience, a hurried message comes when it runs low, and timed events fire.', ar: 'دوال نقية بلا شاشات. الدالة ⁦tick()⁩ تقدّم الوقت: مع كل دقيقة يقلّ صبر الزبون، وتصل رسالة استعجال حين ينفد، وتقع أحداث في أوقات محددة.' } },
+        { h: { en: 'The report', ar: 'التقرير' }, p: { en: 'Each skill has a weight. Communication also counts how the customer feels at the end, and an unfinished task is capped at 60%.', ar: 'لكل مهارة وزن. والتواصل يحسب أيضاً شعور الزبون في النهاية، والمهمة غير المكتملة سقفها 60%.' } },
+        { h: { en: 'A React scene for each desk', ar: 'مشهد React لكل مكتب' }, p: { en: 'The desk is a React component. Its buttons only send an action to the engine, and the result slides in with framer-motion.', ar: 'المكتب مكوّن React. أزراره ترسل الإجراء إلى المحرك فقط، وتظهر النتيجة بحركة من framer-motion.' } },
+        { h: { en: 'Next.js 15, React 19 and TypeScript', ar: 'Next.js 15 و React 19 و TypeScript' }, p: { en: 'The student, teacher and admin pages in one app: about 7,900 lines of TypeScript, styled with Tailwind CSS 4.', ar: 'صفحات الطالب والمعلم والمسؤول في تطبيق واحد: نحو 7,900 سطر TypeScript، بتنسيق Tailwind CSS 4.' } },
+        { h: { en: 'Supabase', ar: 'Supabase' }, p: { en: 'Accounts, classes and results for three roles: student, teacher and admin. The teacher’s dashboard updates live, with no refresh.', ar: 'الحسابات والصفوف والنتائج لثلاثة أدوار: الطالب والمعلم والمسؤول. وتتحدّث لوحة المعلم مباشرة من دون إعادة تحميل.' } },
+        { h: { en: 'Arabic and English', ar: 'العربية والإنجليزية' }, p: { en: 'The interface and every task in full right-to-left Arabic, in IBM Plex Sans Arabic beside Inter.', ar: 'الواجهة وكل مهمة بعربية كاملة من اليمين إلى اليسار، بخط IBM Plex Sans Arabic إلى جانب Inter.' } },
+      ],
+      code: [
+        ['workplace/code-scenario', 'Code from scenario.ts: the Press the PC power button action and its four outcomes', 'كود من scenario.ts: إجراء الضغط على زر تشغيل الحاسوب ونتائجه الأربع'],
+        ['workplace/code-clock', 'Code from core.ts: the tick function that runs the clock and the customer’s patience', 'كود من core.ts: الدالة tick التي تدير الوقت وصبر الزبون'],
+        ['workplace/code-scoring', 'Code from scoring.ts: the buildReport function that scores each skill by its weight', 'كود من scoring.ts: الدالة buildReport التي تحسب علامة كل مهارة بوزنها'],
+        ['workplace/code-scene', 'Code from Scene.tsx: the desk scene’s buttons and the animated result', 'كود من Scene.tsx: أزرار مشهد المكتب والنتيجة المتحركة'],
+      ],
+    },
+    storyH: { en: 'The problem Virtual Workplace solves, and how it works', ar: 'المشكلة التي تحلّها Virtual Workplace، وكيف تعمل' },
     story: [
       {
         h: { en: 'BTEC students read about jobs instead of doing them', ar: 'طلاب BTEC يقرؤون عن الوظائف بدل أن يمارسوها' },
         p: {
-          en: 'Coursework explains what an IT technician or a business analyst does, but a slide cannot give them a real ticket, a worried customer or a deadline.',
-          ar: 'تشرح المقررات ما يفعله فني الدعم أو محلل الأعمال، لكن الشريحة لا تعطيهم تذكرة حقيقية ولا زبوناً قلقاً ولا موعداً نهائياً.',
+          en: 'Coursework explains what an IT technician or a business analyst does, but a slide cannot give a student a real ticket, a worried customer or a deadline. Virtual Workplace puts them in the job: they join a company, get a role and a manager, and start work.',
+          ar: 'تشرح المقررات ما يفعله فني الدعم أو محلل الأعمال، لكن الشريحة لا تعطي الطالب تذكرة حقيقية ولا زبوناً قلقاً ولا موعداً نهائياً. تضع Virtual Workplace الطالب داخل الوظيفة: ينضم إلى شركة، ويحصل على دور ومدير، ثم يبدأ العمل.',
         },
         img: 'workplace/home', alt: { en: 'The Virtual Workplace home page: “Don’t just learn about the job. Do the job.”', ar: 'الصفحة الرئيسية لـ Virtual Workplace: «لا تتعلم عن الوظيفة فقط، بل مارسها»' },
       },
       {
-        h: { en: 'Nine Virtual Workplace labs with real tasks', ar: 'تسعة مختبرات في Virtual Workplace بمهام حقيقية' },
+        h: { en: 'Six Help Desk tickets at Meridian Tech', ar: 'ست تذاكر دعم فني في Meridian Tech' },
         p: {
-          en: 'The student joins a company as an IT support technician or a junior business analyst, works through tickets, invoices and investment tasks, and talks to customers. Every action has a consequence.',
-          ar: 'ينضم الطالب إلى شركة بوظيفة فني دعم أو محلل أعمال مبتدئ، ويعمل على التذاكر والفواتير ومهام الاستثمار، ويتحدث مع الزبائن. ولكل خطوة نتيجة.',
+          en: 'In IT Support the student works the ticket queue: a dead PC, no internet, a locked account, a printer, a slow PC and a phishing email. They look behind the desk, ask the user questions and pick a fix. The clock runs while they work, so the customer loses patience, and a wrong move costs time.',
+          ar: 'في مسار الدعم الفني يعمل الطالب على قائمة التذاكر: حاسوب لا يعمل، وانقطاع الإنترنت، وحساب مقفل، وطابعة، وحاسوب بطيء، وبريد تصيّد. يفحص المكتب، ويسأل الموظف، ويختار الحل. والوقت يمضي أثناء العمل، فيفقد الزبون صبره، والخطوة الخاطئة تكلّف وقتاً.',
+        },
+        img: 'workplace/lab-en', alt: { en: 'The Help Desk lab: the student pulled the desk out and looks at the back of the PC while the finance officer waits in the chat', ar: 'مختبر الدعم الفني: سحب الطالب المكتب وينظر إلى خلف الحاسوب بينما تنتظر موظفة المالية في المحادثة' },
+      },
+      {
+        h: { en: 'Three Virtual Workplace business tasks', ar: 'ثلاث مهام أعمال في Virtual Workplace' },
+        p: {
+          en: 'In Business, at Crescent Retail, the student is a junior analyst with a working spreadsheet: the monthly results for the board, an invoice check and an investment decision. They open the documents, find the evidence and write the summary their manager asked for.',
+          ar: 'في مسار الأعمال، في Crescent Retail، يعمل الطالب محلل أعمال مبتدئاً مع جدول بيانات حقيقي: النتائج الشهرية لمجلس الإدارة، وتدقيق فاتورة، وقرار استثمار. يفتح المستندات، ويجد الأدلة، ويكتب الملخص الذي طلبه مديره.',
         },
         img: 'workplace/analyst', alt: { en: 'The business analyst lab: writing the October results summary for the board', ar: 'مختبر محلل الأعمال: كتابة ملخص نتائج تشرين الأول لمجلس الإدارة' },
       },
       {
         h: { en: 'A performance report for every BTEC student', ar: 'تقرير أداء لكل طالب BTEC' },
         p: {
-          en: 'At the end the student gets a score out of 100, skill bars and a skill profile. Teachers follow the class on a live dashboard. I entered the project in a competition on 7 December 2026.',
-          ar: 'في النهاية يحصل الطالب على علامة من 100، وأشرطة للمهارات، وملف مهارات. ويتابع المعلم الصف على لوحة مباشرة. وقدّمت المشروع لمسابقة في 7 كانون الأول 2026.',
+          en: 'The report is built from what the student did, not what they memorised: a score out of 100, a bar for each skill, the evidence they found and what to practise next. Teachers open classes with a join code and follow them live: the class average, the score per task and who needs support. I entered the project in a competition on 7 December 2026.',
+          ar: 'يُبنى التقرير مما فعله الطالب لا مما حفظه: علامة من 100، وشريط لكل مهارة، والأدلة التي وجدها، وما يتدرب عليه بعد ذلك. يفتح المعلمون صفوفاً برمز انضمام ويتابعونها مباشرة: معدل الصف، والعلامة في كل مهمة، ومن يحتاج إلى مساعدة. وقدّمت المشروع لمسابقة في 7 كانون الأول 2026.',
         },
-        img: 'workplace/report', alt: { en: 'A monthly performance review: the score, five skill bars and the skill profile', ar: 'مراجعة أداء شهرية: العلامة، وخمسة أشرطة للمهارات، وملف المهارات' },
+        img: 'workplace/teacher', alt: { en: 'The teacher’s dashboard: 11 students, the class average, the average score per task and the class skills', ar: 'لوحة المعلم: 11 طالباً، ومعدل الصف، ومعدل العلامة في كل مهمة، ومهارات الصف' },
       },
     ],
     galleries: [
       {
-        h: { en: 'Two Virtual Workplace labs', ar: 'مختبران من Virtual Workplace' },
-        p: { en: 'Frames from the demo video: the Help Desk lab, then the business analyst task.', ar: 'لقطات من فيديو العرض: مختبر الدعم الفني، ثم مهمة محلل الأعمال.' },
+        h: { en: 'Virtual Workplace in Arabic, right to left', ar: 'Virtual Workplace بالعربية، من اليمين إلى اليسار' },
+        p: { en: 'Every screen and every task is in Arabic too: the Help Desk lab, then a performance report of 99 out of 100.', ar: 'كل شاشة وكل مهمة بالعربية أيضاً: مختبر الدعم الفني، ثم تقرير أداء بعلامة 99 من 100.' },
         kind: 'desktop',
         items: [
-          ['workplace/helpdesk', 'The Help Desk lab', 'مختبر الدعم الفني'],
-          ['workplace/analyst', 'The business analyst task', 'مهمة محلل الأعمال'],
+          ['workplace/lab-ar', 'The Help Desk lab in Arabic', 'مختبر الدعم الفني بالعربية'],
+          ['workplace/report-ar', 'A report of 99 out of 100', 'تقرير بعلامة 99 من 100'],
         ],
       },
     ],

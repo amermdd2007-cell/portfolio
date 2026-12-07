@@ -426,8 +426,42 @@ main > section[data-moment="pinned-chapters"]:not(.is-live) > .wrap { height: au
 }
 /* a tablet: the two wide screens sit in one screen's section, not two */
 @media (min-width: 640px) and (max-width: 1023px) {
-  main > section.g2:has(.sheet--desktop) { min-height: 100svh; }
+  main > section.g2:has(.sheet--desktop) { min-height: min(100svh, 78vw); }
   main > section.g2:has(.sheet--desktop) > .wrap { grid-template-rows: auto auto; row-gap: var(--s-7); }
 }
 /* nine projects in the footer list: its rows sit closer still on wide screens so the close stays one screen */
 @media (min-width: 640px) { .closing__links .footer__col ul { gap: var(--s-1); } }
+
+/* ---------------------------------------------------------------- Virtual Workplace: the platform's own look
+   (its globals.css: navy #172B65, brand #2878D0, cyan #54C6E8, surface #F5F8FC, line #E1E8F2, ink #14213D;
+   Inter, and IBM Plex Sans Arabic in Arabic) */
+html[data-theme-page="workplace"] { --ground-bg: #e6edf7; --ground-surface: #eef3fa; --ground-ink: #14213d; --ground-muted: #3d4860; --ground-accent: #2878d0; }
+html[data-theme-page="workplace"][lang="ar"] { --font-display: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif; --font-text: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif; }
+html[data-theme-page="workplace"] :is(h1, h2) { font-weight: 700; letter-spacing: -0.025em; color: #172b65; }
+html[data-theme-page="workplace"] h3 { color: #172b65; }
+html[data-theme-page="workplace"] :is(.hero__window, .footer--statement) { background-color: #e6edf7; }
+html[data-theme-page="workplace"] .hero__window { box-shadow: inset 0 0 0 1px #e1e8f2; }
+html[data-theme-page="workplace"] .link { text-decoration-color: color-mix(in oklab, #2878d0 55%, transparent); }
+html[data-theme-page="workplace"] .link:hover { color: #1f66b5; }
+html[data-theme-page="workplace"] .mo-pc__visual { background-color: #e6edf7; }
+/* the Virtual Workplace hero title a step smaller, so the screen under it gets the room */
+html[data-theme-page="workplace"] .hero--centred h1 { font-size: clamp(34px, 4vw, 58px); }
+
+/* how it is built: the stack as plain rows (a name, one line) beside real code from the project */
+.built__grid { margin-top: var(--s-7); row-gap: var(--s-6); align-items: start; }
+.built__stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.built__stack > li { padding: var(--s-4) 0; border-top: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent); }
+.built__stack > li:last-child { border-bottom: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent); }
+.built__stack.span-12 { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-6); }
+@media (max-width: 1023px) { .built__stack.span-12 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .built__stack.span-12 { grid-template-columns: minmax(0, 1fr); } }
+.built__name { font-size: 18px; line-height: 1.3; margin: 0 0 var(--s-1); }
+.built__line { margin: 0; font-size: 15px; line-height: 1.5; color: var(--p-muted); }
+.built__shots { display: grid; gap: var(--s-5); }
+.built__code { margin: 0; border-radius: var(--r-md); overflow: hidden; background: #0f1d47; }
+.built__img { display: block; width: 100%; height: auto; }
+.built__code { background: transparent; overflow: visible; }
+.built__code > .built__img { border-radius: var(--r-md); background: #1e1e1e; }
+.built__cap { margin-top: var(--s-2); font-size: 14px; line-height: 1.5; color: var(--p-muted); }
+.built__name { display: block; font-weight: 600; color: #172b65; }
+html:not([data-theme-page="workplace"]) .built__name { color: var(--p-ink); }

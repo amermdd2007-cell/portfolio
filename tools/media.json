@@ -559,6 +559,78 @@
    1440
   ]
  },
+ "workplace/lab-en": {
+  "w": 1600,
+  "h": 1000,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "workplace/lab-ar": {
+  "w": 1600,
+  "h": 1000,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "workplace/teacher": {
+  "w": 1600,
+  "h": 1000,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "workplace/report-ar": {
+  "w": 1600,
+  "h": 1000,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "workplace/code-scenario": {
+  "w": 1600,
+  "h": 859,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "workplace/code-engine": {
+  "w": 1600,
+  "h": 1004,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "workplace/code-scoring": {
+  "w": 1600,
+  "h": 656,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "workplace/code-clock": {
+  "w": 1600,
+  "h": 656,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "workplace/code-scene": {
+  "w": 1600,
+  "h": 755,
+  "widths": [
+   800,
+   1600
+  ]
+ },
  "travel-jo/board": {
   "w": 1600,
   "h": 3202,
