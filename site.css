@@ -477,3 +477,62 @@ html:not([data-theme-page="workplace"]) .built__name { color: var(--p-ink); }
   html[data-theme-page="workplace"] .hero--centred h1 { max-width: 22ch; margin-inline: auto; }
   html[data-theme-page="workplace"] .hero--centred .hero__lead { max-width: 64ch; margin-inline: auto; }
 }
+
+/* ---------------------------------------------------------------- 2026-12 refresh: pale sage paper, olive ink, lime once
+   The work panels sit on a quiet sage a step deeper than the page; Wasla's lime #C8F560 appears only on the olive close. */
+html[data-ground="paper"] { --ground-bg: #e1e6dc; --ground-surface: #e9ede5; --ground-ink: #171a15; --ground-muted: #4a5246; --ground-accent: #2c3620; }
+/* the close on olive, with the one lime action: the studio's own look, and the strongest moment on each page */
+html:not([data-theme-page]) footer.footer--statement {
+  --bg: var(--p-inv-bg); --surface: var(--p-inv-surface); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted);
+  --accent: var(--p-inv-accent); --accent-ink: var(--p-inv-accent-ink); --card: var(--p-inv-surface);
+  --action: var(--p-inv-action); --action-ink: var(--p-inv-action-ink);
+  --p-ink: var(--p-inv-ink); --p-muted: var(--p-inv-muted);
+  background-color: var(--p-inv-bg); color: var(--p-inv-ink);
+}
+html:not([data-theme-page]) footer.footer--statement :is(a, h2, h3, p, span, li) { color: inherit; }
+html:not([data-theme-page]) footer.footer--statement :is(.footer__col h3, .footer__legal, .muted, .footer__review) { color: var(--p-inv-muted); }
+html:not([data-theme-page]) footer.footer--statement .btn--primary { background: var(--p-inv-action); color: var(--p-inv-action-ink); }
+html:not([data-theme-page]) footer.footer--statement .btn--primary span { color: inherit; }
+html:not([data-theme-page]) footer.footer--statement .btn--primary:hover { background: #d6fa82; }
+html:not([data-theme-page]) footer.footer--statement .mark { color: var(--p-inv-action); }
+html:not([data-theme-page]) footer.footer--statement .closing__links { border-color: color-mix(in oklab, var(--p-inv-ink) 14%, transparent); }
+html:not([data-theme-page]) footer.footer--statement .copy-mail { color: var(--p-inv-muted); }
+html:not([data-theme-page]) ::selection { background: #c8f560; color: #1d2414; }
+/* two proof links side by side (Wasla: the website and Instagram) keep a gap, and wrap on a phone */
+.head-row .link + .link { margin-inline-start: var(--s-5); }
+@media (max-width: 639px) { .head-row .link + .link { margin-inline-start: 0; } }
+
+/* ---------------------------------------------------------------- 2026-12 refresh: sections as tall as their content
+   Amer found the one-screen-per-section rhythm left long empty stretches. Every section but the first screen and
+   the pinned chapters (which need their scroll length) now ends with its content, padded evenly. */
+main > :is(section, .section):not(.hero, .section--hero, [data-moment="pinned-chapters"].is-live) {
+  height: auto !important; min-height: 0 !important;
+  padding-top: clamp(72px, 8vw, 120px); padding-bottom: clamp(48px, 6vw, 96px);
+}
+main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container) { height: auto; }
+main > :is(section, .section).g2 > .wrap { grid-template-rows: auto auto; row-gap: clamp(48px, 6vw, 96px); }
+footer.closing { min-height: 0 !important; }
+footer.closing > .wrap { row-gap: clamp(64px, 8vw, 112px); }
+
+/* the home grid: IEEE SIGHT PU and Wasla as two big cards, then the other projects three a row */
+.grid.work-row--big > .card.work-card { grid-column: span 6 !important; }
+.work-card--big .panel { --p-h: 380px; }
+.work-card--big .t-card { font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.02em; }
+.work-card--big > p:not(.card__role) { font-size: 17px; max-width: 46ch; }
+.grid.work-row--3 > .card.work-card { grid-column: span 4 !important; }
+.work-row--3 .work-card .panel { --p-h: 220px; }
+@media (min-width: 1024px) and (max-width: 1279px) { .work-card--big .panel { --p-h: 300px; } }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .grid.work-row--big > .card.work-card { grid-column: 1 / -1 !important; }
+  .work-card--big .panel { --p-h: 340px; }
+  .grid.work-row--3 > .card.work-card { grid-column: span 6 !important; }
+}
+@media (max-width: 639px) {
+  .grid.work-row--big > .card.work-card, .grid.work-row--3 > .card.work-card { grid-column: 1 / -1 !important; }
+  /* on a phone the big cards stand as picture-over-words, not the small side-by-side row */
+  .work-row--big > .work-card--big { display: flex; flex-direction: column; padding: var(--s-4); }
+  .work-row--big .work-card--big .panel { order: -1; --p-h: 220px; height: 220px; width: 100%; align-self: stretch; margin: 0 0 var(--s-3); }
+  .work-row--big .work-card--big .card__role { display: block; }
+}
+/* the work panels stay flat too: no light wash behind the covers */
+.work-card .panel { background-image: none !important; }

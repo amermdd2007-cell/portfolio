@@ -93,6 +93,29 @@
   "kind": "desktop",
   "store": false
  },
+ "wasla-00": {
+  "items": [
+   "wasla/site-hero"
+  ],
+  "kind": "desktop",
+  "store": false
+ },
+ "wasla-10": {
+  "items": [
+   "wasla/site-services"
+  ],
+  "kind": "desktop",
+  "store": false
+ },
+ "wasla-20": {
+  "items": [
+   "wasla/site-phone-hero",
+   "wasla/site-phone-services",
+   "wasla/site-phone-idea"
+  ],
+  "kind": "phones",
+  "store": false
+ },
  "masar-00": {
   "items": [
    "masar/rafeeq-dark",

@@ -7,6 +7,7 @@ export const LINKEDIN = ''; // Amer will send the address; the link stays hidden
 export const PLAY = 'https://play.google.com/store/apps/details?id=com.amer.bughunter';
 export const IG_BH = 'https://www.instagram.com/bughunter_code/';
 export const IG_WASLA = 'https://www.instagram.com/wasla.j/';
+export const WASLA_SITE = 'https://amermdd2007-cell.github.io/wasla/';
 export const VWS = 'https://workplace-sim-alpha.vercel.app';
 export const VWS_VIDEO = 'https://workplace-sim-alpha.vercel.app/demo-video.mp4';
 
@@ -536,28 +537,34 @@ export const projects = [
   {
     slug: 'wasla',
     proof: { href: 'IG_WASLA', en: 'See @wasla.j on Instagram', ar: 'شاهد ⁦@wasla.j⁩ على إنستغرام' },
-    name: { en: 'Wasla brand identity', ar: 'هوية وَصلة' },
-    card: { en: 'Name, logo and colours for my design and app studio.', ar: 'الاسم والشعار والألوان لاستوديو التصميم والتطبيقات الخاص بي.' },
+    proofs: [
+      { href: 'WASLA_SITE', en: 'Open the Wasla website', ar: 'افتح موقع وَصلة' },
+      { href: 'IG_WASLA', en: 'See @wasla.j on Instagram', ar: 'شاهد ⁦@wasla.j⁩ على إنستغرام' },
+    ],
+    name: { en: 'Wasla brand and website', ar: 'هوية وموقع وَصلة' },
+    card: { en: 'Name, logo, colours and the online store for my design and app studio.', ar: 'الاسم والشعار والألوان والمتجر الإلكتروني لاستوديو التصميم والتطبيقات الخاص بي.' },
     cover: 'wasla/profile',
+    bigCover: 'wasla/site-hero',
+    bigCoverAlt: { en: 'The Wasla website: “From the idea to a product that works”, with a service, its price and an add-to-cart button', ar: 'موقع وَصلة: «من الفكرة إلى منتج شغّال»، مع خدمة وسعرها وزر الإضافة إلى السلة' },
     coverAlt: { en: 'The Wasla mark in lime on ink: a hollow dot joined by a curve to a full dot', ar: 'علامة وَصلة بالليموني على الحبر: نقطة مفرغة يصلها منحنى بنقطة ممتلئة' },
-    title: { en: 'Wasla: brand identity for a design and app studio, by Amer AL Dalaq', ar: 'وَصلة: هوية بصرية لاستوديو تصميم وتطبيقات، من تصميم عامر الدلق' },
+    title: { en: 'Wasla: brand and website for a design and app studio, by Amer AL Dalaq', ar: 'وَصلة: هوية وموقع لاستوديو تصميم وتطبيقات، من عامر الدلق' },
     desc: {
-      en: 'Name, mark, colours and type for Wasla, the studio Amer AL Dalaq sells design, apps and websites through.',
-      ar: 'الاسم والعلامة والألوان والخطوط لوَصلة، الاستوديو الذي يبيع عامر الدلق من خلاله التصميم والتطبيقات والمواقع.',
+      en: 'Name, mark, colours and the online store of Wasla, the studio Amer AL Dalaq sells design, apps and websites through.',
+      ar: 'الاسم والعلامة والألوان والمتجر الإلكتروني لوَصلة، الاستوديو الذي يبيع عامر الدلق من خلاله التصميم والتطبيقات والمواقع.',
     },
-    h1: { en: 'Wasla, a brand for my design studio', ar: 'وَصلة، هوية لاستوديو التصميم الخاص بي' },
+    h1: { en: 'Wasla, my studio’s brand and store', ar: 'وَصلة، هوية الاستوديو الخاص بي ومتجره' },
     lead: {
-      en: 'One name and one mark for selling design, apps and websites in Arabic and English. Wasla means “a link”: from the idea to a product that works.',
-      ar: 'اسم واحد وعلامة واحدة لبيع التصميم والتطبيقات والمواقع بالعربية والإنجليزية. وَصلة تعني الرابط: من الفكرة إلى منتج يعمل.',
+      en: 'One name and one mark for selling design, apps and websites, and a live store where clients pick a service and order it. Wasla means “a link”: from the idea to a product that works.',
+      ar: 'اسم واحد وعلامة واحدة لبيع التصميم والتطبيقات والمواقع، ومتجر يعمل يختار منه العميل الخدمة ويطلبها. وَصلة تعني الرابط: من الفكرة إلى منتج يعمل.',
     },
     facts: [
-      { en: 'Name, logo, colours and the first reel', ar: 'الاسم والشعار والألوان وأول فيديو' },
+      { en: 'Name, logo, colours, reel and website', ar: 'الاسم والشعار والألوان والفيديو والموقع' },
+      { en: 'Live website, in Arabic', ar: 'موقع يعمل، بالعربية' },
       { en: 'Instagram @wasla.j', ar: 'إنستغرام ⁦@wasla.j⁩' },
-      { en: 'Arabic and English', ar: 'بالعربية والإنجليزية' },
     ],
     hero: 'wasla/profile',
     heroAlt: { en: 'The Wasla logo on paper, the profile picture and the logo on ink', ar: 'شعار وَصلة على الورق، وصورة الحساب، والشعار على الحبر' },
-    storyH: { en: 'The name, the mark and the first reel', ar: 'الاسم والعلامة وأول فيديو' },
+    storyH: { en: 'The name, the mark, the reel and the store', ar: 'الاسم والعلامة والفيديو والمتجر' },
     story: [
       {
         h: { en: 'A name in two languages', ar: 'اسم بلغتين' },
@@ -574,8 +581,39 @@ export const projects = [
         p: { en: 'A short video in the same colours opened the @wasla.j page and says what the studio makes.', ar: 'فيديو قصير بالألوان نفسها افتتح صفحة ⁦@wasla.j⁩ ويقول ما يصنعه الاستوديو.' },
         img: 'pair:video:wasla-1+video:wasla-1-b', alt: { en: 'Two frames from the first Wasla reel', ar: 'لقطتان من أول فيديو لوَصلة' },
       },
+      {
+        h: { en: 'A store that takes orders', ar: 'متجر يستقبل الطلبات' },
+        p: { en: 'Clients pick a service, see its price and time, and add it to a cart. The order reaches me as a WhatsApp message.', ar: 'يختار العميل الخدمة ويرى سعرها ومدتها ويضيفها إلى السلة. يصلني الطلب رسالة على واتساب.' },
+        img: 'wasla/site-hero', alt: { en: 'The Wasla website: “From the idea to a product that works”, with a service, its price and an add-to-cart button', ar: 'موقع وَصلة: «من الفكرة إلى منتج شغّال»، مع خدمة وسعرها وزر الإضافة إلى السلة' },
+      },
     ],
     galleries: [
+      {
+        h: { en: 'The Wasla website', ar: 'موقع وَصلة' },
+        p: { en: 'I designed it in the brand’s ink, paper and lime and built it in HTML, CSS and JavaScript. It is in Arabic, right to left, with a dark mode.', ar: 'صمّمته بألوان الهوية، الحبر والورق والليموني، وبنيته بـ HTML وCSS وJavaScript. بالعربية من اليمين إلى اليسار، وفيه وضع داكن.' },
+        kind: 'desktop',
+        items: [
+          ['wasla/site-hero', 'The first screen: pick what you want to build', 'الشاشة الأولى: اختر ما تريد بناءه'],
+        ],
+      },
+      {
+        h: { en: 'Every service, with a price and a time', ar: 'كل خدمة بسعرها ومدتها' },
+        p: { en: 'Websites, apps, design and systems, each with a starting price in dinars and how long it takes. Then four steps from the first message to delivery.', ar: 'مواقع وتطبيقات وتصميم وأنظمة، لكل منها سعر يبدأ بالدينار ومدة تنفيذ. ثم أربع خطوات من أول رسالة إلى التسليم.' },
+        kind: 'desktop',
+        items: [
+          ['wasla/site-services', 'All the services, with prices and times', 'كل الخدمات بأسعارها ومددها'],
+        ],
+      },
+      {
+        h: { en: 'Wasla on a phone', ar: 'وَصلة على الهاتف' },
+        p: { en: 'Most clients open it from Instagram on a phone, so every part fits one hand.', ar: 'أغلب العملاء يفتحونه من إنستغرام على الهاتف، فكل جزء منه مريح بيد واحدة.' },
+        kind: 'phones',
+        items: [
+          ['wasla/site-phone-hero', 'The first screen', 'الشاشة الأولى'],
+          ['wasla/site-phone-services', 'The services list', 'قائمة الخدمات'],
+          ['wasla/site-phone-idea', 'A custom project and the questions', 'مشروع خاص والأسئلة'],
+        ],
+      },
       {
         h: { en: 'The Wasla reel', ar: 'فيديو وَصلة' },
         p: { en: 'Press it to play with sound: “Got an idea?”, in the brand’s colours.', ar: 'اضغط عليه لتشغيله بالصوت: «عندك فكرة؟» بألوان الهوية.' },

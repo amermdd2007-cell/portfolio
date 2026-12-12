@@ -345,5 +345,67 @@
     1344
    ]
   }
+ },
+ "wasla-00": {
+  "w": 2560,
+  "h": 1037,
+  "widths": [
+   1280,
+   2560
+  ],
+  "kind": "desktop",
+  "viewer": "img/sheet/wasla-00-v-2400.webp",
+  "narrow": {
+   "w": 1080,
+   "h": 675,
+   "widths": [
+    540,
+    1080
+   ]
+  }
+ },
+ "wasla-10": {
+  "w": 2560,
+  "h": 1037,
+  "widths": [
+   1280,
+   2560
+  ],
+  "kind": "desktop",
+  "viewer": "img/sheet/wasla-10-v-2400.webp",
+  "narrow": {
+   "w": 1080,
+   "h": 675,
+   "widths": [
+    540,
+    1080
+   ]
+  }
+ },
+ "wasla-20": {
+  "w": 2560,
+  "h": 837,
+  "widths": [
+   1280,
+   2560
+  ],
+  "kind": "phones",
+  "viewer": "img/sheet/wasla-20-v-2400.webp",
+  "narrow": {
+   "w": 1080,
+   "h": 744,
+   "widths": [
+    540,
+    1080
+   ]
+  },
+  "tablet": {
+   "w": 1344,
+   "h": 565,
+   "widths": [
+    672,
+    1344
+   ]
+  }
  }
 }

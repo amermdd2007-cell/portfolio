@@ -786,5 +786,56 @@
    400,
    800
   ]
+ },
+ "wasla/site-hero": {
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   800,
+   1600,
+   2560
+  ]
+ },
+ "wasla/site-services": {
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   800,
+   1600,
+   2560
+  ]
+ },
+ "wasla/site-process": {
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   800,
+   1600,
+   2560
+  ]
+ },
+ "wasla/site-phone-hero": {
+  "w": 720,
+  "h": 1558,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "wasla/site-phone-services": {
+  "w": 720,
+  "h": 1558,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "wasla/site-phone-idea": {
+  "w": 720,
+  "h": 1558,
+  "widths": [
+   360,
+   720
+  ]
  }
 }

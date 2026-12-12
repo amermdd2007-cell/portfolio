@@ -8,8 +8,8 @@
 // (Amer bans random gradients, and every quiet ground the deal offers is a gradient field);
 // moments: liquid-type on the home statement, pinned-chapters on the home process and on every project story.
 import fs from 'node:fs';
-import { site, home, projects, EMAIL, LINKEDIN, PLAY, IG_BH, IG_WASLA, VWS, VWS_VIDEO } from './content.mjs';
-const LINKS = { PLAY, IG_BH, IG_WASLA, VWS, VWS_VIDEO };
+import { site, home, projects, EMAIL, LINKEDIN, PLAY, IG_BH, IG_WASLA, WASLA_SITE, VWS, VWS_VIDEO } from './content.mjs';
+const LINKS = { PLAY, IG_BH, IG_WASLA, WASLA_SITE, VWS, VWS_VIDEO };
 
 const media = JSON.parse(fs.readFileSync('tools/media.json', 'utf8'));
 const heroes = JSON.parse(fs.readFileSync('tools/heroes.json', 'utf8'));
@@ -51,11 +51,13 @@ function pic(key, alt, { sizes = '100vw', cls = 'frame__img', eager = false, now
 }
 
 // ---------------------------------------------------------------- shared parts
+// frontend-design pass (2026-12-12): a pale sage paper, near-black olive ink, the deep olive the site always used for its
+// one action, and Wasla's lime only on that olive (the closing footer). Not cream and not black-and-acid-green.
 const PALETTE = `
-  --p-bg: #a6b3bc; --p-surface: #b2bdc5; --p-ink: #1c1c1c; --p-muted: #38424a;
-  --p-accent: #2c3620; --p-accent-ink: #e3e2da; --p-action: #2c3620; --p-action-ink: #e3e2da;
-  --p-inv-bg: #2c3620; --p-inv-surface: #39422d; --p-inv-ink: #ffffff; --p-inv-muted: #a8ada3;
-  --p-inv-accent: #ffffff; --p-inv-accent-ink: #2c3620; --p-inv-action: #ffffff; --p-inv-action-ink: #2c3620;`;
+  --p-bg: #eef0eb; --p-surface: #e4e8e0; --p-ink: #171a15; --p-muted: #4a5246;
+  --p-accent: #2c3620; --p-accent-ink: #f2f4ee; --p-action: #2c3620; --p-action-ink: #f2f4ee;
+  --p-inv-bg: #2c3620; --p-inv-surface: #38432b; --p-inv-ink: #f2f4ee; --p-inv-muted: #b4bcaa;
+  --p-inv-accent: #c8f560; --p-inv-accent-ink: #1d2414; --p-inv-action: #c8f560; --p-inv-action-ink: #1d2414;`;
 // IEEE SIGHT PU keeps its own identity: paper, SIGHT navy, the university's crimson
 const SIGHT = `
   --p-bg: #fbf6f1; --p-surface: #f3ebe3; --p-ink: #002454; --p-muted: #3d4d66;
@@ -74,9 +76,9 @@ const THEMES = { sight: { pal: SIGHT, bg: '#fbf6f1', ground: 'sand', font: '"Mon
 function head({ title, desc, path, theme, fragments = [], moments = [], hero }) {
   const th = THEMES[theme];
   const pal = th ? th.pal : PALETTE;
-  const bg = th ? th.bg : '#a6b3bc';
+  const bg = th ? th.bg : '#eef0eb';
   return `<!doctype html>
-<html lang="en" data-type="software" data-radius="soft" data-ground="${th ? th.ground : 'sage'}" data-buttons="tonal" data-motion${theme ? ` data-theme-page="${theme}"` : ''}>
+<html lang="en" data-type="software" data-radius="soft" data-ground="${th ? th.ground : 'paper'}" data-buttons="tonal" data-motion${theme ? ` data-theme-page="${theme}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -278,15 +280,23 @@ function statement() {
 }
 
 function workGrid() {
+  // the two projects after Bug Hunter (which has its own section above) open the grid as big cards; the rest follow three a row
+  const FEATURED = ['ieee-sight', 'wasla'];
   const list = projects.filter((p) => p.slug !== 'bug-hunter');
-  const card = (p, span = 4) => `<a class="card card--row span-${span} work-card" href="${p.slug}.html">
+  const big = FEATURED.map((s) => list.find((p) => p.slug === s)).filter(Boolean);
+  const rest = list.filter((p) => !FEATURED.includes(p.slug));
+  const card = (p, span = 4, isBig = false) => {
+    const cover = isBig && p.bigCover ? p.bigCover : p.cover;
+    const coverAlt = isBig && p.bigCover ? p.bigCoverAlt : p.coverAlt;
+    return `<a class="card card--row span-${span} work-card${isBig ? ' work-card--big' : ''}" href="${p.slug}.html">
           ${T('h3', p.name, 'class="t-card"')}
           ${T('p', p.card)}
           ${T('p', p.facts[0], 'class="card__role"')}
-          ${p.cardRise
-            ? `<div class="panel panel--flush"><div class="stage"><div class="at-rise fit work-card__rise">${pic(p.cover, p.coverAlt, { cls: 'ui work-card__screen', sizes: '(min-width: 640px) 240px, 120px' })}</div></div></div>`
-            : `<div class="panel panel--flush">${pic(p.cover, p.coverAlt, { sizes: '(min-width: 640px) 620px, 240px' })}</div>`}
+          ${p.cardRise && !isBig
+            ? `<div class="panel panel--flush"><div class="stage"><div class="at-rise fit work-card__rise">${pic(cover, coverAlt, { cls: 'ui work-card__screen', sizes: '(min-width: 640px) 240px, 120px' })}</div></div></div>`
+            : `<div class="panel panel--flush">${pic(cover, coverAlt, { sizes: isBig ? '(min-width: 1024px) 628px, (min-width: 640px) 88vw, 240px' : '(min-width: 640px) 620px, 240px' })}</div>`}
         </a>`;
+  };
   return `
   <section class="section g2" id="work" aria-labelledby="work-h">
     <div class="wrap">
@@ -295,12 +305,12 @@ function workGrid() {
           ${T('h2', home.workH, 'id="work-h" class="span-5"')}
           ${T('p', home.workP, 'class="span-6 start-7 muted-lead"')}
         </div>
-        <div class="grid work-row">
-          ${list.slice(0, list.length === 8 ? 4 : 3).map((p) => card(p, list.length === 8 ? 3 : 4)).join('\n          ')}
+        <div class="grid work-row work-row--big">
+          ${big.map((p) => card(p, 6, true)).join('\n          ')}
         </div>
       </div>
-      <div class="grid work-row${list.length >= 7 ? ' work-row--4' : ''}">
-          ${list.slice(list.length === 8 ? 4 : 3).map((p) => card(p, list.length >= 7 ? 3 : 4)).join('\n          ')}
+      <div class="grid work-row work-row--3">
+          ${rest.map((p) => card(p, 4)).join('\n          ')}
       </div>
     </div>
   </section>`;
@@ -361,8 +371,8 @@ ${scripts}`;
 // ---------------------------------------------------------------- a project page
 function heroProject(p) {
   const action = p.galleries[0].kind === 'reels' ? { en: 'Watch the reels', ar: 'شاهد الفيديوهات' } : p.galleries[0].kind === 'posts' ? { en: 'See the posts', ar: 'شاهد المنشورات' } : { en: 'See the screens', ar: 'شاهد الشاشات' };
-  const facts = p.facts.map((f) => esc(f.en)).join(' · ');
-  const factsAr = p.facts.map((f) => f.ar).join(' · ');
+  const facts = p.facts.map((f) => esc(f.en) + '.').join(' ');
+  const factsAr = p.facts.map((f) => f.ar + '.').join(' ');
   const h = heroes[p.slug];
   const pm = h.m;
   const img = `<picture>${pm ? `<source media="(max-width: 639px)" srcset="img/hero/${p.slug}-m-${pm.widths[0]}.webp ${pm.widths[0]}w, img/hero/${p.slug}-m-${pm.widths[1]}.webp ${pm.widths[1]}w" sizes="92vw" width="${pm.w}" height="${pm.h}">` : ''}<img class="pj-shot__img" src="img/hero/${p.slug}-${h.widths[1]}.webp" srcset="img/hero/${p.slug}-${h.widths[0]}.webp ${h.widths[0]}w, img/hero/${p.slug}-${h.widths[1]}.webp ${h.widths[1]}w" sizes="(min-width: 1280px) ${h.widths[0]}px, 92vw" width="${h.w}" height="${h.h}" alt="" fetchpriority="high" decoding="async" data-source="client" data-subject="${att(p.heroAlt.en)}"></picture>`;

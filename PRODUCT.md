@@ -35,7 +35,7 @@ Visitors arrive from a link in an application, an Instagram bio or a message, of
 - English by default; Arabic through a toggle, right-to-left done properly. The language lives only in the URL (`?lang=ar`), never in localStorage.
 - Must work at 390 (phone), 768 (tablet), 1440 and 1536x730 (laptop), in both languages: working phone menu, no horizontal scroll, no text out of its box, light images.
 - Motion is welcome and should be strong and his own, but smooth, fast and light; a visible button pauses motion, and reduced-motion is respected.
-- Projects: Bug Hunter, Bug Hunter marketing (its own page), Reels for @bughunter_code, Wasla brand, Masar (hackathon app), Travel JO, IEEE SIGHT PU. Bug Hunter 2.0 and the iPad layouts live inside the Bug Hunter page.
+- Projects: Bug Hunter, Bug Hunter marketing (its own page), Reels for @bughunter_code, Wasla brand and website (the live store at https://amermdd2007-cell.github.io/wasla/), Masar (hackathon app), Travel JO, IEEE SIGHT PU. Bug Hunter 2.0 and the iPad layouts live inside the Bug Hunter page.
 - Each project tells the problem, the solution and the result.
 - Sections: work, about, services, contact.
 
@@ -44,6 +44,8 @@ Visitors arrive from a link in an application, an Instagram bio or a message, of
 - His name is written exactly "Amer AL Dalaq" (Arabic: عامر الدلق). His full legal name never appears anywhere, including certificates.
 - Voice: plain, first person, his own words; no generic agency lines such as "crafting digital experiences".
 - Honest about tools: he uses AI tools, mostly Claude, to move faster; the ideas and final decisions are his.
+- Colours (since 2026-12-12): pale sage paper #EEF0EB, olive-black ink #171A15, deep olive #2C3620 for the one action and the closing footer, and Wasla's lime #C8F560 only on that olive. Avoid cream with near-black and acid green: it reads as a generated page.
+- No middle-dot meta strings ('A · B · C'): facts are short sentences.
 - Must not look AI-made: no eyebrow labels, no unicode arrows, no italic serif, no cyan glow, no random gradients.
 - The IEEE SIGHT PU project page uses that identity: crimson #CC1A42 and navy #002454 (with IEEE blue #06619A and orange #E0782A), Montserrat and IBM Plex Sans Arabic.
 
