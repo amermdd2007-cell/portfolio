@@ -498,3 +498,6 @@ html:not([data-theme-page]) footer.footer--statement .mark { color: var(--p-inv-
 html:not([data-theme-page]) footer.footer--statement .closing__links { border-color: color-mix(in oklab, var(--p-inv-ink) 14%, transparent); }
 html:not([data-theme-page]) footer.footer--statement .copy-mail { color: var(--p-inv-muted); }
 html:not([data-theme-page]) ::selection { background: #c8f560; color: #0e1116; }
+/* two proof links side by side (Wasla: the website and Instagram) keep a gap, and wrap on a phone */
+.head-row .link + .link { margin-inline-start: var(--s-5); }
+@media (max-width: 639px) { .head-row .link + .link { margin-inline-start: 0; } }
