@@ -44,7 +44,8 @@ Visitors arrive from a link in an application, an Instagram bio or a message, of
 - His name is written exactly "Amer AL Dalaq" (Arabic: عامر الدلق). His full legal name never appears anywhere, including certificates.
 - Voice: plain, first person, his own words; no generic agency lines such as "crafting digital experiences".
 - Honest about tools: he uses AI tools, mostly Claude, to move faster; the ideas and final decisions are his.
-- Colours (since 2026-12-12): the site wears the Wasla palette, paper #F4F2EC, ink #0E1116 and lime #C8F560 only on ink (the closing footer and its action).
+- Colours (since 2026-12-12): pale sage paper #EEF0EB, olive-black ink #171A15, deep olive #2C3620 for the one action and the closing footer, and Wasla's lime #C8F560 only on that olive. Avoid cream with near-black and acid green: it reads as a generated page.
+- No middle-dot meta strings ('A · B · C'): facts are short sentences.
 - Must not look AI-made: no eyebrow labels, no unicode arrows, no italic serif, no cyan glow, no random gradients.
 - The IEEE SIGHT PU project page uses that identity: crimson #CC1A42 and navy #002454 (with IEEE blue #06619A and orange #E0782A), Montserrat and IBM Plex Sans Arabic.
 

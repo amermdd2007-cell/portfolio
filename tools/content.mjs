@@ -544,6 +544,8 @@ export const projects = [
     name: { en: 'Wasla brand and website', ar: 'هوية وموقع وَصلة' },
     card: { en: 'Name, logo, colours and the online store for my design and app studio.', ar: 'الاسم والشعار والألوان والمتجر الإلكتروني لاستوديو التصميم والتطبيقات الخاص بي.' },
     cover: 'wasla/profile',
+    bigCover: 'wasla/site-hero',
+    bigCoverAlt: { en: 'The Wasla website: “From the idea to a product that works”, with a service, its price and an add-to-cart button', ar: 'موقع وَصلة: «من الفكرة إلى منتج شغّال»، مع خدمة وسعرها وزر الإضافة إلى السلة' },
     coverAlt: { en: 'The Wasla mark in lime on ink: a hollow dot joined by a curve to a full dot', ar: 'علامة وَصلة بالليموني على الحبر: نقطة مفرغة يصلها منحنى بنقطة ممتلئة' },
     title: { en: 'Wasla: brand and website for a design and app studio, by Amer AL Dalaq', ar: 'وَصلة: هوية وموقع لاستوديو تصميم وتطبيقات، من عامر الدلق' },
     desc: {
