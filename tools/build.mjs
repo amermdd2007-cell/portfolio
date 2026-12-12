@@ -8,8 +8,8 @@
 // (Amer bans random gradients, and every quiet ground the deal offers is a gradient field);
 // moments: liquid-type on the home statement, pinned-chapters on the home process and on every project story.
 import fs from 'node:fs';
-import { site, home, projects, EMAIL, LINKEDIN, PLAY, IG_BH, IG_WASLA, VWS, VWS_VIDEO } from './content.mjs';
-const LINKS = { PLAY, IG_BH, IG_WASLA, VWS, VWS_VIDEO };
+import { site, home, projects, EMAIL, LINKEDIN, PLAY, IG_BH, IG_WASLA, WASLA_SITE, VWS, VWS_VIDEO } from './content.mjs';
+const LINKS = { PLAY, IG_BH, IG_WASLA, WASLA_SITE, VWS, VWS_VIDEO };
 
 const media = JSON.parse(fs.readFileSync('tools/media.json', 'utf8'));
 const heroes = JSON.parse(fs.readFileSync('tools/heroes.json', 'utf8'));
@@ -52,10 +52,10 @@ function pic(key, alt, { sizes = '100vw', cls = 'frame__img', eager = false, now
 
 // ---------------------------------------------------------------- shared parts
 const PALETTE = `
-  --p-bg: #a6b3bc; --p-surface: #b2bdc5; --p-ink: #1c1c1c; --p-muted: #38424a;
-  --p-accent: #2c3620; --p-accent-ink: #e3e2da; --p-action: #2c3620; --p-action-ink: #e3e2da;
-  --p-inv-bg: #2c3620; --p-inv-surface: #39422d; --p-inv-ink: #ffffff; --p-inv-muted: #a8ada3;
-  --p-inv-accent: #ffffff; --p-inv-accent-ink: #2c3620; --p-inv-action: #ffffff; --p-inv-action-ink: #2c3620;`;
+  --p-bg: #f4f2ec; --p-surface: #eceae3; --p-ink: #0e1116; --p-muted: #4a4f57;
+  --p-accent: #0e1116; --p-accent-ink: #f4f2ec; --p-action: #0e1116; --p-action-ink: #f4f2ec;
+  --p-inv-bg: #0e1116; --p-inv-surface: #1a1e25; --p-inv-ink: #f4f2ec; --p-inv-muted: #a3a8af;
+  --p-inv-accent: #c8f560; --p-inv-accent-ink: #0e1116; --p-inv-action: #c8f560; --p-inv-action-ink: #0e1116;`;
 // IEEE SIGHT PU keeps its own identity: paper, SIGHT navy, the university's crimson
 const SIGHT = `
   --p-bg: #fbf6f1; --p-surface: #f3ebe3; --p-ink: #002454; --p-muted: #3d4d66;
@@ -74,9 +74,9 @@ const THEMES = { sight: { pal: SIGHT, bg: '#fbf6f1', ground: 'sand', font: '"Mon
 function head({ title, desc, path, theme, fragments = [], moments = [], hero }) {
   const th = THEMES[theme];
   const pal = th ? th.pal : PALETTE;
-  const bg = th ? th.bg : '#a6b3bc';
+  const bg = th ? th.bg : '#f4f2ec';
   return `<!doctype html>
-<html lang="en" data-type="software" data-radius="soft" data-ground="${th ? th.ground : 'sage'}" data-buttons="tonal" data-motion${theme ? ` data-theme-page="${theme}"` : ''}>
+<html lang="en" data-type="software" data-radius="soft" data-ground="${th ? th.ground : 'paper'}" data-buttons="tonal" data-motion${theme ? ` data-theme-page="${theme}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

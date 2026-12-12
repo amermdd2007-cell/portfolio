@@ -477,3 +477,24 @@ html:not([data-theme-page="workplace"]) .built__name { color: var(--p-ink); }
   html[data-theme-page="workplace"] .hero--centred h1 { max-width: 22ch; margin-inline: auto; }
   html[data-theme-page="workplace"] .hero--centred .hero__lead { max-width: 64ch; margin-inline: auto; }
 }
+
+/* ---------------------------------------------------------------- 2026-12 refresh: Wasla paper and ink
+   The site takes the studio's own colours: paper #F4F2EC, ink #0E1116 and one lime, #C8F560, only on ink. */
+html[data-ground="paper"] { --ground-bg: #e6e3da; --ground-surface: #eeebe4; --ground-ink: #0e1116; --ground-muted: #4a4f57; --ground-accent: #0e1116; }
+/* the close on ink, with the one lime action: the studio's own look, and the strongest moment on each page */
+html:not([data-theme-page]) footer.footer--statement {
+  --bg: var(--p-inv-bg); --surface: var(--p-inv-surface); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted);
+  --accent: var(--p-inv-accent); --accent-ink: var(--p-inv-accent-ink); --card: var(--p-inv-surface);
+  --action: var(--p-inv-action); --action-ink: var(--p-inv-action-ink);
+  --p-ink: var(--p-inv-ink); --p-muted: var(--p-inv-muted);
+  background-color: var(--p-inv-bg); color: var(--p-inv-ink);
+}
+html:not([data-theme-page]) footer.footer--statement :is(a, h2, h3, p, span, li) { color: inherit; }
+html:not([data-theme-page]) footer.footer--statement :is(.footer__col h3, .footer__legal, .muted, .footer__review) { color: var(--p-inv-muted); }
+html:not([data-theme-page]) footer.footer--statement .btn--primary { background: var(--p-inv-action); color: var(--p-inv-action-ink); }
+html:not([data-theme-page]) footer.footer--statement .btn--primary span { color: inherit; }
+html:not([data-theme-page]) footer.footer--statement .btn--primary:hover { background: #d6fa82; }
+html:not([data-theme-page]) footer.footer--statement .mark { color: var(--p-inv-action); }
+html:not([data-theme-page]) footer.footer--statement .closing__links { border-color: color-mix(in oklab, var(--p-inv-ink) 14%, transparent); }
+html:not([data-theme-page]) footer.footer--statement .copy-mail { color: var(--p-inv-muted); }
+html:not([data-theme-page]) ::selection { background: #c8f560; color: #0e1116; }
