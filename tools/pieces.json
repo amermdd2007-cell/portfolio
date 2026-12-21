@@ -1,0 +1,1049 @@
+{
+ "bug-hunter/result": {
+  "f": "bug-hunter-result",
+  "w": 780,
+  "h": 1688,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "bug-hunter/game": {
+  "f": "bug-hunter-game",
+  "w": 780,
+  "h": 1688,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "bug-hunter/home": {
+  "f": "bug-hunter-home",
+  "w": 780,
+  "h": 1688,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "ieee/post-middle": {
+  "f": "ieee-post-middle",
+  "w": 1080,
+  "h": 1440,
+  "widths": [
+   400,
+   800,
+   1080
+  ],
+  "save": true
+ },
+ "ieee/lockup": {
+  "f": "ieee-lockup",
+  "w": 1200,
+  "h": 700,
+  "widths": [
+   640,
+   1200
+  ],
+  "save": true
+ },
+ "ieee/triptych": {
+  "f": "ieee-triptych",
+  "w": 3240,
+  "h": 1440,
+  "widths": [
+   640,
+   1280,
+   2400
+  ],
+  "save": true
+ },
+ "video:cpp-in-a-minute": {
+  "f": "reel-cpp-in-a-minute",
+  "w": 540,
+  "h": 960,
+  "widths": [
+   260,
+   520,
+   540
+  ],
+  "save": true
+ },
+ "video:cpp-cheat-sheet": {
+  "f": "reel-cpp-cheat-sheet",
+  "w": 540,
+  "h": 960,
+  "widths": [
+   260,
+   520,
+   540
+  ],
+  "save": true
+ },
+ "video:python-in-a-minute": {
+  "f": "reel-python-in-a-minute",
+  "w": 540,
+  "h": 960,
+  "widths": [
+   260,
+   520,
+   540
+  ],
+  "save": true
+ },
+ "marketing/poster-dark": {
+  "f": "marketing-poster-dark",
+  "w": 2480,
+  "h": 3508,
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "save": true
+ },
+ "marketing/launch-post": {
+  "f": "marketing-launch-post",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ],
+  "save": true
+ },
+ "workplace/lab-en": {
+  "f": "workplace-lab-en",
+  "w": 1600,
+  "h": 1000,
+  "widths": [
+   640,
+   1280,
+   1600
+  ],
+  "save": true
+ },
+ "wasla/site-hero": {
+  "f": "wasla-site-hero",
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   2400
+  ],
+  "save": true
+ },
+ "masar/onboarding": {
+  "f": "masar-onboarding",
+  "w": 488,
+  "h": 1055,
+  "widths": [
+   260,
+   488
+  ],
+  "save": true
+ },
+ "masar/rafeeq-dark": {
+  "f": "masar-rafeeq-dark",
+  "w": 488,
+  "h": 1055,
+  "widths": [
+   260,
+   488
+  ],
+  "save": true
+ },
+ "masar/home-light": {
+  "f": "masar-home-light",
+  "w": 488,
+  "h": 1055,
+  "widths": [
+   260,
+   488
+  ],
+  "save": true
+ },
+ "pocketdeck/deck": {
+  "f": "pocketdeck-deck",
+  "w": 1236,
+  "h": 2745,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "pocketdeck/monitor": {
+  "f": "pocketdeck-monitor",
+  "w": 1236,
+  "h": 2745,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "pocketdeck/media": {
+  "f": "pocketdeck-media",
+  "w": 1236,
+  "h": 2745,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "travel-jo/038": {
+  "f": "travel-jo-038",
+  "w": 197,
+  "h": 430,
+  "widths": [
+   197
+  ],
+  "save": true
+ },
+ "travel-jo/001": {
+  "f": "travel-jo-001",
+  "w": 226,
+  "h": 491,
+  "widths": [
+   226
+  ],
+  "save": true
+ },
+ "travel-jo/049": {
+  "f": "travel-jo-049",
+  "w": 198,
+  "h": 430,
+  "widths": [
+   198
+  ],
+  "save": true
+ },
+ "bug-hunter/design-system": {
+  "f": "bug-hunter-design-system",
+  "w": 2880,
+  "h": 4360,
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "save": true
+ },
+ "amer/coding": {
+  "f": "amer-coding",
+  "w": 1152,
+  "h": 720,
+  "widths": [
+   640,
+   1152
+  ]
+ },
+ "amer/table": {
+  "f": "amer-table",
+  "w": 1152,
+  "h": 720,
+  "widths": [
+   640,
+   1152
+  ]
+ },
+ "bug-hunter/paths": {
+  "f": "bug-hunter-paths",
+  "w": 780,
+  "h": 1688,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "bug-hunter/profile": {
+  "f": "bug-hunter-profile",
+  "w": 780,
+  "h": 1688,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "bug-hunter/v2-home": {
+  "f": "bug-hunter-v2-home",
+  "w": 390,
+  "h": 844,
+  "widths": [
+   260,
+   390
+  ],
+  "save": true
+ },
+ "bug-hunter/v2-level": {
+  "f": "bug-hunter-v2-level",
+  "w": 390,
+  "h": 844,
+  "widths": [
+   260,
+   390
+  ],
+  "save": true
+ },
+ "bug-hunter/boss": {
+  "f": "bug-hunter-boss",
+  "w": 780,
+  "h": 1688,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "bug-hunter/language": {
+  "f": "bug-hunter-language",
+  "w": 780,
+  "h": 1688,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "bug-hunter/lesson": {
+  "f": "bug-hunter-lesson",
+  "w": 780,
+  "h": 1688,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "bug-hunter/daily": {
+  "f": "bug-hunter-daily",
+  "w": 780,
+  "h": 1688,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "bug-hunter/duel": {
+  "f": "bug-hunter-duel",
+  "w": 780,
+  "h": 1688,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "bug-hunter/code-golf": {
+  "f": "bug-hunter-code-golf",
+  "w": 780,
+  "h": 1688,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "bug-hunter/pet": {
+  "f": "bug-hunter-pet",
+  "w": 780,
+  "h": 1688,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "bug-hunter/ipad-home": {
+  "f": "bug-hunter-ipad-home",
+  "w": 1640,
+  "h": 2360,
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "save": true
+ },
+ "bug-hunter/ipad-game": {
+  "f": "bug-hunter-ipad-game",
+  "w": 1640,
+  "h": 2360,
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "save": true
+ },
+ "bug-hunter/ipad-paths": {
+  "f": "bug-hunter-ipad-paths",
+  "w": 1640,
+  "h": 2360,
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "save": true
+ },
+ "ieee/post-left": {
+  "f": "ieee-post-left",
+  "w": 1080,
+  "h": 1440,
+  "widths": [
+   400,
+   800,
+   1080
+  ],
+  "save": true
+ },
+ "ieee/post-right": {
+  "f": "ieee-post-right",
+  "w": 1080,
+  "h": 1440,
+  "widths": [
+   400,
+   800,
+   1080
+  ],
+  "save": true
+ },
+ "ieee/grid": {
+  "f": "ieee-grid",
+  "w": 1088,
+  "h": 480,
+  "widths": [
+   640,
+   1088
+  ],
+  "save": true
+ },
+ "ieee/pfp": {
+  "f": "ieee-pfp",
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   800,
+   1080
+  ],
+  "save": true
+ },
+ "video:i-plus-plus": {
+  "f": "reel-i-plus-plus",
+  "w": 540,
+  "h": 960,
+  "widths": [
+   260,
+   520,
+   540
+  ],
+  "save": true
+ },
+ "video:i-plus-plus-b": {
+  "f": "reel-i-plus-plus-b",
+  "w": 540,
+  "h": 960,
+  "widths": [
+   260,
+   520,
+   540
+  ],
+  "save": true
+ },
+ "video:cpp-cheat-sheet-b": {
+  "f": "reel-cpp-cheat-sheet-b",
+  "w": 540,
+  "h": 960,
+  "widths": [
+   260,
+   520,
+   540
+  ],
+  "save": true
+ },
+ "video:cpp-in-a-minute-b": {
+  "f": "reel-cpp-in-a-minute-b",
+  "w": 540,
+  "h": 960,
+  "widths": [
+   260,
+   520,
+   540
+  ],
+  "save": true
+ },
+ "marketing/poster-light": {
+  "f": "marketing-poster-light",
+  "w": 2480,
+  "h": 3508,
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "save": true
+ },
+ "marketing/store-level": {
+  "f": "marketing-store-level",
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "marketing/carousel-1": {
+  "f": "marketing-carousel-1",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ],
+  "save": true
+ },
+ "marketing/update-post": {
+  "f": "marketing-update-post",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ],
+  "save": true
+ },
+ "marketing/story": {
+  "f": "marketing-story",
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "marketing/store-home": {
+  "f": "marketing-store-home",
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "marketing/store-paths": {
+  "f": "marketing-store-paths",
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "marketing/store-boss": {
+  "f": "marketing-store-boss",
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "marketing/store-daily": {
+  "f": "marketing-store-daily",
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "marketing/store-lab": {
+  "f": "marketing-store-lab",
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "marketing/carousel-3": {
+  "f": "marketing-carousel-3",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ],
+  "save": true
+ },
+ "marketing/carousel-5": {
+  "f": "marketing-carousel-5",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ],
+  "save": true
+ },
+ "marketing/daily-1": {
+  "f": "marketing-daily-1",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ],
+  "save": true
+ },
+ "marketing/daily-3": {
+  "f": "marketing-daily-3",
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   800,
+   1080
+  ],
+  "save": true
+ },
+ "workplace/home": {
+  "f": "workplace-home",
+  "w": 1440,
+  "h": 900,
+  "widths": [
+   640,
+   1280,
+   1440
+  ],
+  "save": true
+ },
+ "workplace/teacher": {
+  "f": "workplace-teacher",
+  "w": 1600,
+  "h": 1000,
+  "widths": [
+   640,
+   1280,
+   1600
+  ],
+  "save": true
+ },
+ "workplace/analyst": {
+  "f": "workplace-analyst",
+  "w": 1920,
+  "h": 937,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "save": true
+ },
+ "workplace/lab-ar": {
+  "f": "workplace-lab-ar",
+  "w": 1600,
+  "h": 1000,
+  "widths": [
+   640,
+   1280,
+   1600
+  ],
+  "save": true
+ },
+ "workplace/report-ar": {
+  "f": "workplace-report-ar",
+  "w": 1600,
+  "h": 1000,
+  "widths": [
+   640,
+   1280,
+   1600
+  ],
+  "save": true
+ },
+ "workplace/code-scenario": {
+  "f": "workplace-code-scenario",
+  "w": 1600,
+  "h": 859,
+  "widths": [
+   640,
+   1280,
+   1600
+  ],
+  "save": true
+ },
+ "workplace/code-clock": {
+  "f": "workplace-code-clock",
+  "w": 1600,
+  "h": 656,
+  "widths": [
+   640,
+   1280,
+   1600
+  ],
+  "save": true
+ },
+ "workplace/code-scoring": {
+  "f": "workplace-code-scoring",
+  "w": 1600,
+  "h": 656,
+  "widths": [
+   640,
+   1280,
+   1600
+  ],
+  "save": true
+ },
+ "workplace/code-scene": {
+  "f": "workplace-code-scene",
+  "w": 1600,
+  "h": 755,
+  "widths": [
+   640,
+   1280,
+   1600
+  ],
+  "save": true
+ },
+ "wasla/site-phone-hero": {
+  "f": "wasla-site-phone-hero",
+  "w": 720,
+  "h": 1558,
+  "widths": [
+   260,
+   520,
+   720
+  ],
+  "save": true
+ },
+ "wasla/site-phone-services": {
+  "f": "wasla-site-phone-services",
+  "w": 720,
+  "h": 1558,
+  "widths": [
+   260,
+   520,
+   720
+  ],
+  "save": true
+ },
+ "wasla/logo-dark": {
+  "f": "wasla-logo-dark",
+  "w": 1600,
+  "h": 900,
+  "widths": [
+   640,
+   1280,
+   1600
+  ],
+  "save": true
+ },
+ "wasla/logo-light": {
+  "f": "wasla-logo-light",
+  "w": 1600,
+  "h": 900,
+  "widths": [
+   640,
+   1280,
+   1600
+  ],
+  "save": true
+ },
+ "wasla/reel-1": {
+  "f": "wasla-reel-1",
+  "w": 540,
+  "h": 960,
+  "widths": [
+   260,
+   520,
+   540
+  ],
+  "save": true
+ },
+ "wasla/reel-2": {
+  "f": "wasla-reel-2",
+  "w": 540,
+  "h": 960,
+  "widths": [
+   260,
+   520,
+   540
+  ],
+  "save": true
+ },
+ "wasla/reel-3": {
+  "f": "wasla-reel-3",
+  "w": 540,
+  "h": 960,
+  "widths": [
+   260,
+   520,
+   540
+  ],
+  "save": true
+ },
+ "wasla/site-services": {
+  "f": "wasla-site-services",
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   2400
+  ],
+  "save": true
+ },
+ "wasla/site-phone-idea": {
+  "f": "wasla-site-phone-idea",
+  "w": 720,
+  "h": 1558,
+  "widths": [
+   260,
+   520,
+   720
+  ],
+  "save": true
+ },
+ "masar/home-dark": {
+  "f": "masar-home-dark",
+  "w": 488,
+  "h": 1055,
+  "widths": [
+   260,
+   488
+  ],
+  "save": true
+ },
+ "masar/profile-dark": {
+  "f": "masar-profile-dark",
+  "w": 488,
+  "h": 1055,
+  "widths": [
+   260,
+   488
+  ],
+  "save": true
+ },
+ "masar/diagnostic": {
+  "f": "masar-diagnostic",
+  "w": 488,
+  "h": 1055,
+  "widths": [
+   260,
+   488
+  ],
+  "save": true
+ },
+ "masar/map": {
+  "f": "masar-map",
+  "w": 488,
+  "h": 1055,
+  "widths": [
+   260,
+   488
+  ],
+  "save": true
+ },
+ "masar/rafeeq-light": {
+  "f": "masar-rafeeq-light",
+  "w": 488,
+  "h": 1055,
+  "widths": [
+   260,
+   488
+  ],
+  "save": true
+ },
+ "masar/profile-light": {
+  "f": "masar-profile-light",
+  "w": 488,
+  "h": 1055,
+  "widths": [
+   260,
+   488
+  ],
+  "save": true
+ },
+ "masar/appearance": {
+  "f": "masar-appearance",
+  "w": 488,
+  "h": 1055,
+  "widths": [
+   260,
+   488
+  ],
+  "save": true
+ },
+ "pocketdeck/power": {
+  "f": "pocketdeck-power",
+  "w": 1236,
+  "h": 2745,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "pocketdeck/share": {
+  "f": "pocketdeck-share",
+  "w": 1236,
+  "h": 2745,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "pocketdeck/pad": {
+  "f": "pocketdeck-pad",
+  "w": 1236,
+  "h": 2745,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "travel-jo/012": {
+  "f": "travel-jo-012",
+  "w": 206,
+  "h": 524,
+  "widths": [
+   206
+  ],
+  "save": true
+ },
+ "travel-jo/014": {
+  "f": "travel-jo-014",
+  "w": 223,
+  "h": 648,
+  "widths": [
+   223
+  ],
+  "save": true
+ },
+ "travel-jo/017": {
+  "f": "travel-jo-017",
+  "w": 206,
+  "h": 524,
+  "widths": [
+   206
+  ],
+  "save": true
+ },
+ "travel-jo/board": {
+  "f": "travel-jo-board",
+  "w": 1600,
+  "h": 3202,
+  "widths": [
+   260,
+   520,
+   780
+  ],
+  "save": true
+ },
+ "travel-jo/010": {
+  "f": "travel-jo-010",
+  "w": 226,
+  "h": 490,
+  "widths": [
+   226
+  ],
+  "save": true
+ },
+ "travel-jo/018": {
+  "f": "travel-jo-018",
+  "w": 223,
+  "h": 648,
+  "widths": [
+   223
+  ],
+  "save": true
+ },
+ "travel-jo/022": {
+  "f": "travel-jo-022",
+  "w": 223,
+  "h": 648,
+  "widths": [
+   223
+  ],
+  "save": true
+ },
+ "travel-jo/066": {
+  "f": "travel-jo-066",
+  "w": 197,
+  "h": 430,
+  "widths": [
+   197
+  ],
+  "save": true
+ },
+ "travel-jo/057": {
+  "f": "travel-jo-057",
+  "w": 197,
+  "h": 430,
+  "widths": [
+   197
+  ],
+  "save": true
+ },
+ "travel-jo/069": {
+  "f": "travel-jo-069",
+  "w": 197,
+  "h": 430,
+  "widths": [
+   197
+  ],
+  "save": true
+ }
+}

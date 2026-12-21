@@ -8,12 +8,12 @@
 // (Amer bans random gradients, and every quiet ground the deal offers is a gradient field);
 // moments: liquid-type on the home statement, pinned-chapters on the home process and on every project story.
 import fs from 'node:fs';
-import { site, home, projects, EMAIL, LINKEDIN, PLAY, IG_BH, IG_WASLA, WASLA_SITE, VWS, VWS_VIDEO } from './content.mjs';
+import { site, home, projects, labels, EMAIL, LINKEDIN, PLAY, IG_BH, IG_WASLA, WASLA_SITE, VWS, VWS_VIDEO } from './content.mjs';
 const LINKS = { PLAY, IG_BH, IG_WASLA, WASLA_SITE, VWS, VWS_VIDEO };
 
-const media = JSON.parse(fs.readFileSync('tools/media.json', 'utf8'));
-const heroes = JSON.parse(fs.readFileSync('tools/heroes.json', 'utf8'));
-const pairsMeta = fs.existsSync('tools/pairs.json') ? JSON.parse(fs.readFileSync('tools/pairs.json', 'utf8')) : {};
+// tools/pieces.py: every picture as a file of its own, and the full-size file to save
+const pieces = fs.existsSync('tools/pieces.json') ? JSON.parse(fs.readFileSync('tools/pieces.json', 'utf8')) : {};
+const listing = process.argv.includes('--keys'), used = new Set();   // --keys: only say which pictures the pages use (pieces.py asks)
 const ORIGIN = 'https://amermdd2007-cell.github.io/portfolio/';
 const MAIL = `mailto:${EMAIL}`;
 // a version on the site's own files, so a visitor who saw the first site never runs its cached site.js
@@ -30,24 +30,40 @@ const A = (o) => `aria-label="${att(o.en)}" data-ar-aria="${att(o.ar)}"`;
 const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
 
 // ---------------------------------------------------------------- pictures
-function pic(key, alt, { sizes = '100vw', cls = 'frame__img', eager = false, now = false, subject = '' } = {}) {
-  const altA = `alt="${att(alt.en)}" data-ar-alt="${att(alt.ar)}"`;
-  const load = eager ? 'fetchpriority="high"' : now ? 'loading="eager"' : 'loading="lazy"';
-  const c = cls ? ` class="${cls}"` : '';
-  if (key.startsWith('pair:')) {
-    const m = pairsMeta[key];
-    if (!m) throw new Error('no pair ' + key);
-    return `<img${c} src="img/pair/${m.file}-${m.widths[1]}.webp" srcset="img/pair/${m.file}-${m.widths[0]}.webp ${m.widths[0]}w, img/pair/${m.file}-${m.widths[1]}.webp ${m.widths[1]}w" sizes="${sizes}" width="${m.w}" height="${m.h}" ${altA} ${load} decoding="async" data-source="client" data-subject="${att(subject || alt.en)}">`;
-  }
-  if (key.startsWith('video:')) {
-    const v = key.slice(6);
-    return `<img${c} src="video/${v}.webp" width="540" height="960" ${altA} ${load} decoding="async" data-source="client" data-subject="${att(subject || alt.en)}">`;
-  }
-  const m = media[key];
-  if (!m) throw new Error('no picture ' + key);
-  const [p, n] = key.split('/');
-  const srcset = m.widths.map((w) => `img/${p}/${n}-${w}.webp ${w}w`).join(', ');
-  return `<img${c} src="img/${p}/${n}-${m.widths[m.widths.length - 1]}.webp" srcset="${srcset}" sizes="${sizes}" width="${m.w}" height="${m.h}" ${altA} ${load} decoding="async" data-source="client" data-subject="${att(subject || alt.en)}">`;
+// one picture on its own: a press opens it alone, with arrows to the others of its section and a button to save it.
+// pictures side by side stand in a .set, which gives every group on the site the same space between them.
+for (const p of projects) for (const [k, en, ar] of [...p.galleries.flatMap((g) => g.items), ...(p.built?.code || [])]) labels[k] ||= [en, ar];
+labels['amer/table'] = [home.aboutAlt.en, home.aboutAlt.ar];
+function piece(key) {
+  used.add(key);
+  const m = pieces[key];
+  if (!m && !listing) throw new Error(`no picture ${key}: run python tools/pieces.py`);
+  return m || { f: 'x', w: 1, h: 1, widths: [1] };
+}
+const named = (key) => { const l = labels[key]; if (!l) throw new Error('no words for ' + key); return { en: l[0], ar: l[1] }; };
+const ratio = (key) => { const m = piece(key); return m.w / m.h; };
+const largest = (m) => `img/p/${m.f}-${m.widths[m.widths.length - 1]}.webp`;
+function img(key, alt, sizes, now) {
+  const m = piece(key);
+  return `<img src="${largest(m)}" srcset="${m.widths.map((w) => `img/p/${m.f}-${w}.webp ${w}w`).join(', ')}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${att(alt.en)}" data-ar-alt="${att(alt.ar)}" loading="${now ? 'eager' : 'lazy'}" decoding="async" data-source="client" data-subject="${att(named(key).en)}">`;
+}
+const opens = (key) => {
+  const m = piece(key), l = named(key);
+  return `type="button" data-full="${largest(m)}" data-r="${(m.w / m.h).toFixed(4)}"${m.save ? ` data-save="download/${m.f}.jpg"` : ''} data-name="${att(l.en)}" data-ar-name="${att(l.ar)}" aria-label="${att(site.openLarger.en.replace('{h}', l.en))}" data-ar-aria="${att(site.openLarger.ar.replace('{h}', l.ar))}"`;
+};
+// the three SIGHT posts are one design: one unbroken picture, each third of it opening its own post
+const LINKED = { 'ieee/triptych': ['ieee/post-left', 'ieee/post-middle', 'ieee/post-right'] };
+function shot(key, { sizes, now = false, still = false, r = ratio(key), cls = '' }) {
+  const c = `shot${cls ? ' ' + cls : ''}`, style = `style="--r:${r.toFixed(4)}"`;
+  if (still) return `<span class="${c}" ${style}>${img(key, { en: '', ar: '' }, sizes, now)}</span>`;
+  if (LINKED[key]) return `<span class="${c} shot--linked" ${style}>${img(key, named(key), sizes, now)}${LINKED[key].map((k) => `<button class="shot__third" ${opens(k)}></button>`).join('')}</span>`;
+  return `<button class="${c}" ${style} ${opens(key)}>${img(key, named(key), sizes, now)}</button>`;
+}
+// a row of pictures: each takes width by its own shape, so they share one height and fill the row.
+// room: the row's width on a phone (vw), on a tablet or a zoomed window (vw) and on a wide screen (px)
+function shots(keys, room, opt = {}) {
+  const sum = keys.reduce((s, k) => s + ratio(k), 0);
+  return keys.map((k, i) => { const f = ratio(k) / sum; return shot(k, { ...opt, now: opt.now && i < 2, sizes: `(max-width: 639px) ${Math.ceil(room[0] * f)}vw, (max-width: 1259px) ${Math.ceil(room[1] * f)}vw, ${Math.ceil(room[2] * f)}px` }); });
 }
 
 // ---------------------------------------------------------------- shared parts
@@ -150,12 +166,7 @@ function nav({ onHome }) {
 
 function footer({ onHome, next, current }) {
   const to = (id) => (onHome ? `#${id}` : `index.html#${id}`);
-  const projLinks = projects.map((p) => `<li><a href="${p.slug}.html" data-ar="${att(p.name.ar)}">${esc(p.name.en)}</a></li>`).join('');
   const pageLinks = site.nav.map((l) => `<li><a href="${to(l.id)}" data-ar="${att(l.ar)}">${esc(l.en)}</a></li>`).join('');
-  const contact = [
-    `<li class="mail-row"><a href="${MAIL}">${esc(EMAIL)}</a><button class="copy-mail" type="button" data-copy="${EMAIL}" aria-label="Copy the email address" data-ar-aria="انسخ عنوان البريد"><svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><svg class="i-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></button></li>`,
-    LINKEDIN ? `<li><a href="${LINKEDIN}" rel="me">${esc(site.linkedin.en)}</a></li>` : '',
-  ].join('');
   const nextRow = next
     ? `<p class="closing__next"><span class="muted" data-ar="${att(site.nextLabel.ar)}">${esc(site.nextLabel.en)}</span> <a class="link" href="${next.slug}.html"><span data-ar="${att(next.name.ar)}">${esc(next.name.en)}</span>${arrow}</a></p>`
     : '';
@@ -163,27 +174,16 @@ function footer({ onHome, next, current }) {
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        ${next ? T('h2', { en: site.closeProject.en.replace('{name}', current.name.en), ar: site.closeProject.ar.replace('{name}', current.name.ar) }, 'id="close-h"') : T('h2', site.closeH, 'id="close-h"')}
+        ${T('h2', site.closeH, 'id="close-h"')}
         <p class="mail-row close-mail"><span data-ar="${att(site.closeShort.ar)}">${esc(site.closeShort.en)}</span> <span class="mail-pair"><a href="${MAIL}">${esc(EMAIL)}</a><button class="copy-mail" type="button" data-copy="${EMAIL}" aria-label="Copy the email address" data-ar-aria="انسخ عنوان البريد"><svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><svg class="i-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></button></span></p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="${MAIL}"><span data-ar="${att(site.email.ar)}">${esc(site.email.en)}</span>${arrow}</a>
+      ${nextRow}
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-3 stack-4">
-          <a class="nav__logo" href="${onHome ? '#top' : 'index.html'}"><span class="mark" data-mark="arc" aria-hidden="true"></span><span data-ar="${att(site.name.ar)}">${esc(site.name.en)}</span></a>
-          ${T('p', site.footerLede, 'class="footer__lede"')}
-          ${nextRow}
-        ${onHome ? `<p class="footer__review" data-ar="${att(site.reviewLead.ar)}">${esc(site.reviewLead.en)}</p><ul class="footer__start"><li><a class="link" href="ieee-sight.html">IEEE SIGHT PU</a></li><li><a class="link" href="bug-hunter.html">Bug Hunter</a></li><li><a class="link" href="bug-hunter-launch.html" data-ar="${att(projects.find((x) => x.slug === 'bug-hunter-launch').name.ar)}">${esc(projects.find((x) => x.slug === 'bug-hunter-launch').name.en)}</a></li></ul>` : ''}
-        </div>
-        <div class="span-3 start-5 footer__col">${T('h3', site.colProjects)}<ul>${projLinks}</ul></div>
-        <div class="span-2 start-8 footer__col">${T('h3', site.colPages)}<ul>${pageLinks}</ul></div>
-        <div class="span-3 start-10 footer__col">${T('h3', site.colContact)}<ul>${contact}</ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 <span data-ar="${att(site.name.ar)}">${esc(site.name.en)}</span></span>
-        <a class="lang-link" href="?lang=ar" lang="ar" data-lang-link>${esc(site.langOther.en)}</a>
-      </div>
+    <div class="closing__links foot">
+      <a class="nav__logo" href="${onHome ? '#top' : 'index.html'}"><span class="mark" data-mark="arc" aria-hidden="true"></span><span data-ar="${att(site.name.ar)}">${esc(site.name.en)}</span></a>
+      <ul class="foot__links">${pageLinks}${LINKEDIN ? `<li><a href="${LINKEDIN}" rel="me">${esc(site.linkedin.en)}</a></li>` : ''}<li><a class="lang-link" href="?lang=ar" lang="ar" data-lang-link>${esc(site.langOther.en)}</a></li></ul>
+      <p class="foot__legal">&copy; 2026 <span data-ar="${att(site.name.ar)}">${esc(site.name.en)}</span></p>
     </div>
   </div>
 </footer>
@@ -198,63 +198,68 @@ const scripts = `<script type="module" src="site.js?v=${V.js}"></script>
 </html>
 `;
 
-// ---------------------------------------------------------------- the pinned story (pinned-chapters)
-function chapters({ id, h, steps, sizes = '(min-width: 1024px) 628px, (min-width: 640px) 45vw, 92vw' }) {
+// ---------------------------------------------------------------- the steps of a story: picture, title, two lines, side by side
+function chapters({ id, h, steps, slug }) {
+  const two = steps.length === 4 || steps.length === 2;
   const lis = steps.map((s) => `
-          <li class="mo-pc__step">
-            ${T('h3', s.h)}
-            ${T('p', s.p)}
-            <figure class="mo-pc__visual${s.img.startsWith('pair:') ? ' is-pair' : ''}">${pic(s.img, s.alt, { cls: '', sizes })}</figure>
-          </li>`).join('');
+        <li class="step">
+          <div class="set">${s.pics[0] === 'ieee/lockup' ? shot('ieee/lockup', { r: 2.25, cls: 'shot--white', sizes: '(max-width: 639px) 92vw, 46vw' }) : shots(s.pics, two ? [92, 56, 616] : [92, 46, 395]).join('')}</div>
+          <div class="step__words">${T('h3', s.h)}${T('p', s.p)}</div>
+        </li>`).join('');
   return `
-  <section class="section" id="${id}" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="${id}-h">
-    <div class="wrap mo-pc__grid">
-      <div class="mo-pc__text">
-        ${T('h2', h, `id="${id}-h"`)}
-        <ol class="mo-pc__steps">${lis}
-        </ol>
-      </div>
-      <div class="mo-pc__visuals frame"></div>
+  <section class="section" id="${id}" aria-labelledby="${id}-h">
+    <div class="wrap">
+      ${T('h2', h, `id="${id}-h" class="steps__h"`)}
+      <ol class="steps steps--${steps.length}" role="list">${lis}
+      </ol>
     </div>
   </section>`;
 }
 
 // ---------------------------------------------------------------- the home page
+// Bug Hunter's level 07 played live: the loop reads past its array, the line is fixed, the result comes up.
+// The markup is the finished state (no script, reduced motion); site.js plays it from the bug.
 function heroHome() {
-  const h = heroes.home;
+  const L = (n, code, cls = '') => `<li${cls ? ` class="${cls}"` : ''}><i>${n}</i><code>${code}</code></li>`;
+  const k = (s) => `<span class="k">${s}</span>`, n = (s) => `<span class="n">${s}</span>`, f = (s) => `<span class="f">${s}</span>`;
+  const cells = [3, 1, 4, 1, 5].map((v, i) => `<li><i>${i}</i><b>${v}</b></li>`).join('') + '<li class="fix__past"><i>5</i><b>?</b></li>';
+  const screen = (name) => img('bug-hunter/' + name, { en: '', ar: '' }, '(max-width: 1259px) 280px, 246px', true).replace('<img ', `<img class="fix__shot fix__shot--${name}" `);
   return `
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
+  <section class="hero hero--fix" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="fix-head">
         ${T('h1', home.h1, 'id="hero-h"')}
-        ${T('p', home.lead, 'class="hero__lead"')}
-        <div class="btn-row"><a class="btn btn--primary" href="${MAIL}" data-ar="${att(site.email.ar)}">${esc(site.email.en)}</a><a class="btn btn--secondary" href="#work" data-ar="${att(home.seeWork.ar)}">${esc(home.seeWork.en)}</a></div>
-        <p class="hero__proof"><a class="link" href="bug-hunter.html#gallery"><span data-ar="${att(home.proof.ar)}">${esc(home.proof.en)}</span>${arrow}</a></p>
-      </div>
-      <div class="hero__art span-6 start-7">
-        <div class="ly-piece ly-piece--main hero-work" role="img" ${A(home.heroAria)}><img src="img/hero/home-${h.widths[1]}.webp" srcset="img/hero/home-${h.widths[0]}.webp ${h.widths[0]}w, img/hero/home-${h.widths[1]}.webp ${h.widths[1]}w" sizes="(min-width: 1024px) 700px, 92vw" width="${h.w}" height="${h.h}" alt="" fetchpriority="high" decoding="async" data-source="client" data-subject="${att(home.heroAria.en)}"></div>
-        <div class="ly-piece ly-piece--note d-card bh-card" aria-hidden="true" data-ly-steps="700" dir="ltr">
-          <div class="d-card__row"><b class="d-card__title">Bug Hunter · Level 07</b><span class="d-chip" data-step data-step-at="4">Fixed</span></div>
-          <div class="d-note__line" data-step><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="#ef6b5b" stroke-width="1.8"/><path d="M8 4.8v3.6M8 10.9v.1" stroke="#ef6b5b" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Line 11</b>: index 5 out of bounds</span></div>
-          <div class="d-note__line" data-step><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="#5fcf8d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Changed <b>i &lt;= 5</b> to <b>i &lt; 5</b></span></div>
-          <div class="d-note__line" data-step><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="#5fcf8d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Output: <b>14</b></span></div>
+        <div class="fix-head__side">
+          ${T('p', home.lead, 'class="hero__lead"')}
+          <div class="btn-row"><a class="btn btn--primary" href="${MAIL}" data-ar="${att(site.email.ar)}">${esc(site.email.en)}</a><a class="btn btn--secondary" href="#work" data-ar="${att(home.seeWork.ar)}">${esc(home.seeWork.en)}</a></div>
         </div>
       </div>
-    </div></div>
-  </section>`;
-}
-
-function appFrame() {
-  const h = heroes['home-bh'];
-  return `
-  <section class="section" id="bug-hunter" aria-labelledby="bh-h">
-    <div class="wrap">
-      <div class="grid">
-        ${T('h2', home.appH, 'id="bh-h" class="span-5"')}
-        <div class="span-6 start-7 stack-4">${T('p', home.appP, 'class="muted-lead"')}<p class="link-row"><a class="link" href="bug-hunter.html"><span data-ar="${att(home.appLink.ar)}">${esc(home.appLink.en)}</span>${arrow}</a><a class="link" href="${PLAY}" rel="noopener"><span data-ar="${att(home.playLink.ar)}">${esc(home.playLink.en)}</span>${arrow}</a></p></div>
+      <div class="hero__stage fix" data-fix>
+        <div class="fix__top">
+          ${T('p', home.appH, 'class="fix__title"')}
+          <p class="link-row"><a class="link" href="bug-hunter.html"><span data-ar="${att(home.appLink.ar)}">${esc(home.appLink.en)}</span>${arrow}</a><a class="link" href="${PLAY}" rel="noopener"><span data-ar="${att(home.playLink.ar)}">${esc(home.playLink.en)}</span>${arrow}</a></p>
+        </div>
+        <div class="fix__play" role="img" ${A(home.fixAria)}>
+          <div class="fix__code" dir="ltr">
+            <div class="fix__bar"><span>loops.cpp</span><span class="fix__level">LEVEL 07</span><span class="fix__chip" data-fix-chip>1 error</span></div>
+            <ol class="fix__lines">
+              ${L(9, `${k('int')} a[${n(5)}] = {${[3, 1, 4, 1, 5].map(n).join(', ')}};`)}
+              ${L(10, `${k('int')} total = ${n(0)};`)}
+              ${L(11, `${k('for')} (${k('int')} i = ${n(0)}; i <span class="fix__op" data-fix-op>&lt;</span> ${n(5)}; i++)`, 'fix__bug')}
+              ${L(12, '  total += a[<span>i</span>];')}
+              ${L(13, `${f('cout')} &lt;&lt; total;`)}
+            </ol>
+            <div class="fix__out"><span>output</span><b data-fix-out>14</b></div>
+          </div>
+          <div class="fix__trace" dir="ltr">
+            <div class="fix__row"><ol class="fix__cells">${cells}</ol><span class="fix__at"></span></div>
+            <div class="fix__sum"><span>total</span><b data-fix-total>14</b></div>
+            <span class="fix__check" data-ar="${att(home.fixCheck.ar)}">${esc(home.fixCheck.en)}</span>
+          </div>
+        </div>
+        <div class="fix__phone" aria-hidden="true">${screen('result')}${screen('game')}</div>
       </div>
-      <a class="bh-real m-zoom" href="bug-hunter.html#gallery" ${A(home.appAria)}><img src="img/hero/home-bh-${h.widths[1]}.webp" srcset="img/hero/home-bh-${h.widths[0]}.webp ${h.widths[0]}w, img/hero/home-bh-${h.widths[1]}.webp ${h.widths[1]}w" sizes="(min-width: 1360px) 1188px, 90vw" width="${h.w}" height="${h.h}" alt="${att(home.appAria.en)}" data-ar-alt="${att(home.appAria.ar)}" loading="lazy" decoding="async" data-source="client" data-subject="${att(home.appAria.en)}"></a>
-    </div>
+    </div></div>
   </section>`;
 }
 
@@ -271,64 +276,48 @@ function statement() {
           <a class="link statement__link" href="reels.html"><span data-ar="${att(home.statementLink.ar)}">${esc(home.statementLink.en)}</span>${arrow}</a>
         </div>
         <div class="span-6 start-7 statement__reels">
-          <a class="statement__reel m-zoom" href="reels.html" ${A({ en: 'Watch C++ in a minute', ar: 'شاهد ⁦C++⁩ في دقيقة' })}>${pic('video:cpp-in-a-minute', { en: '', ar: '' }, { cls: '', sizes: '(min-width: 1024px) 302px, 45vw' })}</a>
-          <a class="statement__reel m-zoom" href="reels.html" ${A({ en: 'Watch the C++ cheat sheet', ar: 'شاهد ملخّص ⁦C++⁩' })}>${pic('video:cpp-cheat-sheet', { en: '', ar: '' }, { cls: '', sizes: '(min-width: 1024px) 302px, 45vw' })}</a>
+          <a class="statement__reel m-zoom" href="reels.html" ${A({ en: 'Watch C++ in a minute', ar: 'شاهد ⁦C++⁩ في دقيقة' })}><video data-hero-video muted loop playsinline preload="none" poster="video/cpp-in-a-minute.webp" width="540" height="960" aria-hidden="true" tabindex="-1"><source src="video/cpp-in-a-minute.mp4" type="video/mp4"></video></a>
+          <a class="statement__reel m-zoom" href="reels.html" ${A({ en: 'Watch the C++ cheat sheet', ar: 'شاهد ملخّص ⁦C++⁩' })}><video data-hero-video muted loop playsinline preload="none" poster="video/cpp-cheat-sheet.webp" width="540" height="960" aria-hidden="true" tabindex="-1"><source src="video/cpp-cheat-sheet.mp4" type="video/mp4"></video></a>
         </div>
       </div>
     </div>
   </section>`;
 }
 
+// the picture is the card: one cover size for every project, on the project's own colour, its name and one line under it
 function workGrid() {
-  // the two projects after Bug Hunter (which has its own section above) open the grid as big cards; the rest follow three a row
-  const FEATURED = ['ieee-sight', 'wasla'];
-  const list = projects.filter((p) => p.slug !== 'bug-hunter');
-  const big = FEATURED.map((s) => list.find((p) => p.slug === s)).filter(Boolean);
-  const rest = list.filter((p) => !FEATURED.includes(p.slug));
-  const card = (p, span = 4, isBig = false) => {
-    const cover = isBig && p.bigCover ? p.bigCover : p.cover;
-    const coverAlt = isBig && p.bigCover ? p.bigCoverAlt : p.coverAlt;
-    return `<a class="card card--row span-${span} work-card${isBig ? ' work-card--big' : ''}" href="${p.slug}.html">
-          ${T('h3', p.name, 'class="t-card"')}
-          ${T('p', p.card)}
-          ${T('p', p.facts[0], 'class="card__role"')}
-          ${p.cardRise && !isBig
-            ? `<div class="panel panel--flush"><div class="stage"><div class="at-rise fit work-card__rise">${pic(cover, coverAlt, { cls: 'ui work-card__screen', sizes: '(min-width: 640px) 240px, 120px' })}</div></div></div>`
-            : `<div class="panel panel--flush">${pic(cover, coverAlt, { sizes: isBig ? '(min-width: 1024px) 628px, (min-width: 640px) 88vw, 240px' : '(min-width: 640px) 620px, 240px' })}</div>`}
-        </a>`;
+  const cover = (p) => {
+    const [a, b, c] = shots(p.cover, [92, 46, 395], { still: true });
+    return p.slug === 'ieee-sight' ? `${a}<span class="set__col">${b}${c}</span>` : a + (b || '') + (c || '');
   };
+  const card = (p) => `<li><a class="cover" href="${p.slug}.html">
+            <span class="set cover__pic${p.slug === 'ieee-sight' ? ' set--board' : ''}" role="img" ${A(p.coverAlt)}>${cover(p)}</span>
+            <span class="cover__words">${T('h3', p.name, 'class="cover__name"')}${T('p', p.card, 'class="cover__line"')}</span>
+          </a></li>`;
   return `
-  <section class="section g2" id="work" aria-labelledby="work-h">
+  <section class="section" id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="group">
-        <div class="grid head-row">
-          ${T('h2', home.workH, 'id="work-h" class="span-5"')}
-          ${T('p', home.workP, 'class="span-6 start-7 muted-lead"')}
-        </div>
-        <div class="grid work-row work-row--big">
-          ${big.map((p) => card(p, 6, true)).join('\n          ')}
-        </div>
+      <div class="grid head-row">
+        ${T('h2', home.workH, 'id="work-h" class="span-5"')}
+        ${T('p', home.workP, 'class="span-6 start-7 muted-lead"')}
       </div>
-      <div class="grid work-row work-row--3">
-          ${rest.map((p) => card(p, 4)).join('\n          ')}
-      </div>
+      <ul class="covers" role="list">
+          ${projects.map(card).join('\n          ')}
+      </ul>
     </div>
   </section>`;
 }
 
 function services() {
-  const rows = home.services.map((s) => `<li><span class="rows__name" data-ar="${att(s.ar)}">${esc(s.en)}</span>${T('p', s.p, 'class="rows__line"')}</li>`).join('');
+  const rows = home.services.map((s) => `<li>${T('h3', s, 'class="offer__name"')}${T('p', s.p, 'class="offer__line"')}</li>`).join('');
   return `
   <section class="section ground-surface" id="services" aria-labelledby="sv-h">
     <div class="wrap">
-      <div class="grid">
-        <div class="span-5">
-          ${T('h2', home.servicesH, 'id="sv-h"')}
-          ${T('p', home.servicesP, 'class="muted-lead section-lead"')}
-          <ul class="rows services-rows">${rows}</ul>
-        </div>
-        <div class="frame frame--photo span-6 start-7 services-pic">${pic(home.servicesImg, home.servicesAlt, { sizes: '(min-width: 1024px) 628px, 92vw' })}</div>
+      <div class="grid head-row">
+        ${T('h2', home.servicesH, 'id="sv-h" class="span-5"')}
+        ${T('p', home.servicesP, 'class="span-6 start-7 muted-lead"')}
       </div>
+      <ul class="offers" role="list">${rows}</ul>
     </div>
   </section>`;
 }
@@ -336,16 +325,16 @@ function services() {
 function about() {
   const tools = home.tools.map((t) => `<li><img src="assets/icons/${t.icon}.svg" alt="" width="28" height="28" loading="lazy" decoding="async" data-icon="${t.icon}">${esc(t.name)}</li>`).join('');
   return `
-  <section class="section ground-surface" id="about" aria-labelledby="ab-h">
+  <section class="section about" id="about" aria-labelledby="ab-h">
     <div class="wrap">
-      <div class="grid">
-        ${T('h2', home.aboutH, 'id="ab-h" class="span-5"')}
-        <div class="span-6 start-7 stack-4">
+      <div class="about__grid">
+        <div class="about__photo">${img('amer/table', home.aboutAlt, '(max-width: 1099px) 92vw, 680px')}</div>
+        <div class="about__text">
+          ${T('h2', home.aboutH, 'id="ab-h"')}
           ${home.aboutP.map((p) => T('p', p, 'class="about__p"')).join('\n          ')}
           <ul class="tools" ${A({ en: 'Tools I use', ar: 'الأدوات التي أستخدمها' })}>${tools}</ul>
         </div>
       </div>
-      <div class="frame frame--photo about-pic"><img class="frame__img" src="img/hero/travel-jo-${heroes['travel-jo'].widths[1]}.webp" srcset="img/hero/travel-jo-${heroes['travel-jo'].widths[0]}.webp ${heroes['travel-jo'].widths[0]}w, img/hero/travel-jo-${heroes['travel-jo'].widths[1]}.webp ${heroes['travel-jo'].widths[1]}w" sizes="(min-width: 1360px) 1280px, 94vw" width="${heroes['travel-jo'].w}" height="${heroes['travel-jo'].h}" alt="${att(home.aboutAlt.en)}" data-ar-alt="${att(home.aboutAlt.ar)}" loading="lazy" decoding="async" data-source="client" data-subject="${att(home.aboutAlt.en)}"></div>
     </div>
   </section>`;
 }
@@ -355,17 +344,16 @@ function buildHome() {
 ${nav({ onHome: true })}
 <main id="top">
 ${heroHome()}
-${appFrame()}
-${statement()}
 ${workGrid()}
-${chapters({ id: 'process', h: home.processH, steps: home.process })}
+${statement()}
+${chapters({ slug: 'home', id: 'process', h: home.processH, steps: home.process })}
 ${services()}
 ${about()}
 </main>
 ${footer({ onHome: true })}
 <nav class="actionbar" ${A({ en: 'Quick actions', ar: 'إجراءات سريعة' })}><a class="btn btn--primary" href="${MAIL}" data-ar="${att(site.email.ar)}">${esc(site.email.en)}</a></nav>
 ${scripts}`;
-  return head({ title: home.title, desc: home.desc, path: '', moments: ['liquid-type', 'pinned-chapters'] }) + body;
+  return head({ title: home.title, desc: home.desc, path: '', moments: ['liquid-type'] }) + body;
 }
 
 // ---------------------------------------------------------------- a project page
@@ -373,47 +361,30 @@ function heroProject(p) {
   const action = p.galleries[0].kind === 'reels' ? { en: 'Watch the reels', ar: 'شاهد الفيديوهات' } : p.galleries[0].kind === 'posts' ? { en: 'See the posts', ar: 'شاهد المنشورات' } : { en: 'See the screens', ar: 'شاهد الشاشات' };
   const facts = p.facts.map((f) => esc(f.en) + '.').join(' ');
   const factsAr = p.facts.map((f) => f.ar + '.').join(' ');
-  const h = heroes[p.slug];
-  const pm = h.m;
-  const img = `<picture>${pm ? `<source media="(max-width: 639px)" srcset="img/hero/${p.slug}-m-${pm.widths[0]}.webp ${pm.widths[0]}w, img/hero/${p.slug}-m-${pm.widths[1]}.webp ${pm.widths[1]}w" sizes="92vw" width="${pm.w}" height="${pm.h}">` : ''}<img class="pj-shot__img" src="img/hero/${p.slug}-${h.widths[1]}.webp" srcset="img/hero/${p.slug}-${h.widths[0]}.webp ${h.widths[0]}w, img/hero/${p.slug}-${h.widths[1]}.webp ${h.widths[1]}w" sizes="(min-width: 1280px) ${h.widths[0]}px, 92vw" width="${h.w}" height="${h.h}" alt="" fetchpriority="high" decoding="async" data-source="client" data-subject="${att(p.heroAlt.en)}"></picture>`;
+  const clip = (v, r) => `<span class="shot shot--clip" style="--r:${r}"><video data-hero-video muted loop playsinline preload="none" poster="video/${v}.webp" tabindex="-1"><source src="video/${v}.mp4" type="video/mp4"></video></span>`;
+  const stills = p.show ? shots(p.show, p.show.length === 5 ? [230, 118, 1216] : p.show.length === 3 ? [140, 130, 1248] : [120, 92, 1264], { now: true }) : [];
+  const show = p.slug === 'reels' ? ['cpp-in-a-minute', 'cpp-cheat-sheet', 'python-in-a-minute', 'i-plus-plus'].map((v) => clip(v, 0.5625)).join('')
+    : p.slug === 'workplace' ? clip(p.heroVideo, 1.6) + `<span class="set__col">${shots(p.show, [92, 92, 860]).join('')}</span>` : stills.join('');
   return `
-  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--work" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
-      <div class="hero__c">
+      <div class="fix-head">
         ${T('h1', p.h1, 'id="hero-h"')}
-        ${T('p', p.lead, 'class="hero__lead"')}
-        <div class="btn-row"><a class="btn btn--primary" href="${MAIL}" data-ar="${att(site.email.ar)}">${esc(site.email.en)}</a><a class="btn btn--secondary" href="#gallery" data-ar="${att(action.ar)}">${esc(action.en)}</a></div>
-        <p class="hero__proof" data-ar="${att(factsAr)}">${facts}</p>
+        <div class="fix-head__side">
+          ${T('p', p.lead, 'class="hero__lead"')}
+          <div class="btn-row"><a class="btn btn--primary" href="${MAIL}" data-ar="${att(site.email.ar)}">${esc(site.email.en)}</a><a class="btn btn--secondary" href="#gallery" data-ar="${att(action.ar)}">${esc(action.en)}</a></div>
+        </div>
       </div>
-      <div class="hero__window pj-window pj-window--${p.slug}" role="img" ${A(p.heroAlt)}>
-        <div class="ly-piece pj-shot pj-shot--${h.widths[0] > 1000 ? 'five' : 'three'}" aria-hidden="true">${p.heroVideo ? `<video class="pj-video" data-hero-video muted loop playsinline preload="none" poster="video/${p.heroVideo}.webp" width="1600" height="1000" aria-hidden="true"><source src="video/${p.heroVideo}.webm" type="video/webm"><source src="video/${p.heroVideo}.mp4" type="video/mp4"></video>` : img}</div>
-      </div>
+      <div class="hero__stage set show show--${p.slug}" role="group" ${A(p.heroAlt)}>${show}</div>
+      <p class="hero__proof" data-ar="${att(factsAr)}">${facts}</p>
     </div></div>
   </section>`;
-}
-
-// a gallery is one composed picture a row (tools/media.py makes img/sheet/<slug>-<n>-<w>.webp from tools/galleries.json)
-const sheets = fs.existsSync('tools/sheets.json') ? JSON.parse(fs.readFileSync('tools/sheets.json', 'utf8')) : {};
-const galleryRows = {};
-function sheet(slug, n, items, heading) {
-  const id = `${slug}-${n}`;
-  galleryRows[id] = items.map(([k]) => k);
-  const m = sheets[id];
-  const alt = { en: items.map(([, en]) => en).join('; '), ar: items.map(([, , ar]) => ar).join('؛ ') };
-  if (!m) return `<figure class="sheet"></figure>`;
-  const nm = m.narrow;
-  const tm = m.tablet;
-  const narrow = (nm ? `<source media="(max-width: 639px)" srcset="img/sheet/${id}-n-${nm.widths[0]}.webp ${nm.widths[0]}w, img/sheet/${id}-n-${nm.widths[1]}.webp ${nm.widths[1]}w" sizes="94vw" width="${nm.w}" height="${nm.h}">` : '')
-    + (tm ? `<source media="(min-width: 640px) and (max-width: 1023px)" srcset="img/sheet/${id}-t-${tm.widths[0]}.webp ${tm.widths[0]}w, img/sheet/${id}-t-${tm.widths[1]}.webp ${tm.widths[1]}w" sizes="88vw" width="${tm.w}" height="${tm.h}">` : '');
-  return `<figure class="sheet sheet--${m.kind}"><button class="sheet__open" type="button" data-view="${m.viewer || `img/sheet/${id}-${m.widths[1]}.webp`}" data-view-narrow="${nm ? `img/sheet/${id}-n-${nm.widths[1]}.webp` : ''}" aria-label="${att(site.openLarger.en.replace('{h}', heading.en))}" data-ar-aria="${att(site.openLarger.ar.replace('{h}', heading.ar))}"><span class="sheet__chip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg></span><picture>${narrow}<img src="img/sheet/${id}-${m.widths[1]}.webp" srcset="img/sheet/${id}-${m.widths[0]}.webp ${m.widths[0]}w, img/sheet/${id}-${m.widths[1]}.webp ${m.widths[1]}w" sizes="(min-width: 1360px) 1280px, 94vw" width="${m.w}" height="${m.h}" alt="${att(alt.en)}" data-ar-alt="${att(alt.ar)}" loading="lazy" decoding="async" data-source="client" data-subject="${att(alt.en)}"></picture></button></figure>`;
 }
 
 function gallery(g, i, p) {
   const id = i === 0 ? 'gallery' : `gallery-${i + 1}`;
   const proof = i === 0 ? (p.proofs || (p.proof ? [p.proof] : [])).map((x) => `<a class="link" href="${LINKS[x.href]}" rel="noopener"><span data-ar="${att(x.ar)}">${esc(x.en)}</span>${arrow}</a>`).join(' ') : '';
-  const short = (t) => t.split(':')[0].replace(/^(A|The) /, (m) => m.toLowerCase());
-  const order = g.kind !== 'reels' && g.items.length > 1 ? { en: `${(g.kind === 'desktop' ? site.fromTop : site.fromLeft).en} ${g.items.map(([, en]) => short(en)).join(', ')}.`, ar: `${(g.kind === 'desktop' ? site.fromTop : site.fromLeft).ar} ${g.items.map(([, , ar]) => ar.split(':')[0]).join('، ')}.` } : null;
-  const head = `<div class="grid head-row">${T('h2', g.h, `id="${id}-h" class="span-5"`)}<div class="span-6 start-7 stack-4">${T('p', g.p, 'class="muted-lead"')}${order ? T('p', order, 'class="gallery__order"') : ''}${proof}</div></div>`;
+  const head = `<div class="grid head-row">${T('h2', g.h, `id="${id}-h" class="span-5"`)}<div class="span-6 start-7 stack-4">${T('p', g.p, 'class="muted-lead"')}${proof}</div></div>`;
   if (g.kind === 'reels' && g.items.length === 1) {
     const [v, en, ar] = g.items[0];
     const proof = p.proof ? `<a class="link" href="${LINKS[p.proof.href]}" rel="noopener"><span data-ar="${att(p.proof.ar)}">${esc(p.proof.en)}</span>${arrow}</a>` : '';
@@ -453,40 +424,29 @@ function gallery(g, i, p) {
     </div>
   </section>`;
   }
-  const per = g.kind === 'phones' ? 6 : g.kind === 'logo' ? 2 : g.kind === 'desktop' ? 1 : 3;
-  const rows = [];
-  for (let k = 0; k < g.items.length; k += per) rows.push(g.items.slice(k, k + per));
-  const kindOf = { phones: 'phones', tablets: 'tablets', posts: 'posts', logo: 'logo', desktop: 'desktop' }[g.kind];
-  rows.forEach((r, n) => { galleryRows[`${p.slug}-${i}${n}`] = null; });
-  const pics = rows.map((r, n) => { const out = sheet(p.slug, `${i}${n}`, r, g.h); sheetKinds[`${p.slug}-${i}${n}`] = { kind: kindOf, store: p.slug === 'bug-hunter-launch' }; return out; });
-  if (rows.length > 1) {
-    return `
-  <section class="section g2" id="${id}" aria-labelledby="${id}-h">
-    <div class="wrap">
-      <div class="group">
-        ${head}
-        ${pics[0]}
-      </div>
-      ${pics[1]}
-    </div>
-  </section>`;
-  }
+  const keys = g.items.map(([k]) => k), row = (ks, room, cls = '') => `<div class="set${cls}">${shots(ks, room).join('')}</div>`;
+  const part = (ks) => `<div class="set__part">${shots(ks, [92, 70, 624]).join('')}</div>`;
+  const pics = g.kind === 'phones' && keys.length === 6 ? `<div class="set set--six">${part(keys.slice(0, 3))}${part(keys.slice(3))}</div>`   // three and three when the page is narrow or zoomed
+    : g.kind === 'phones' ? row(keys, [92, 70, 880], ' set--few')
+    : p.slug === 'ieee-sight' && g.kind === 'posts' ? row(['ieee/triptych'], [92, 92, 1280])   // the three SIGHT posts: one unbroken picture
+    : g.kind === 'tablets' || g.kind === 'posts' ? `<div class="set set--lead" style="--r:${ratio(keys[0]).toFixed(4)}">${shots(keys, [276, 180, 1248]).join('')}</div>`
+    : g.kind === 'logo' ? row(keys, [150, 92, 1280], ' set--logo')
+    : row(keys, [92 * keys.length, 92 * keys.length, 1280], ' set--stack');
   return `
   <section class="section" id="${id}" aria-labelledby="${id}-h">
     <div class="wrap">
       ${head}
-      ${pics[0]}
+      <div class="gallery">${pics}</div>
     </div>
   </section>`;
 }
-const sheetKinds = {};
 
 // ---------------------------------------------------------------- how it is built: the stack as plain rows beside real code
 function builtSection(p) {
   const b = p.built;
   if (!b) return '';
   const rows = b.stack.map((r) => `<li>${T('strong', r.h, 'class="built__name"')}${T('p', r.p, 'class="built__line"')}</li>`).join('');
-  const shots = b.code.map(([k, en, ar, cen, car]) => `<figure class="built__code">${pic(k, { en, ar }, { sizes: '(min-width: 1024px) 720px, 92vw', cls: 'built__img' })}${cen ? T('figcaption', { en: cen, ar: car }, 'class="built__cap"') : ''}</figure>`).join('');
+  const shots = b.code.map(([k, en, ar, cen, car]) => `<figure class="built__code">${shot(k, { sizes: '(min-width: 1024px) 720px, 92vw' })}${cen ? T('figcaption', { en: cen, ar: car }, 'class="built__cap"') : ''}</figure>`).join('');
   return `
   <section class="section built" id="built" style="--h: ${b.code.length > 1 ? 2 : 1}; --hm: 2" aria-labelledby="built-h">
     <div class="wrap">
@@ -504,24 +464,24 @@ function buildProject(p, next) {
 ${nav({ onHome: false })}
 <main id="top">
 ${heroProject(p)}
-${chapters({ id: 'story', h: p.storyH, steps: p.story })}
+${chapters({ slug: p.slug, id: 'story', h: p.storyH, steps: p.story })}
 ${p.galleries.map((g, i) => gallery(g, i, p)).join('\n')}
 ${builtSection(p)}
 </main>
 ${footer({ onHome: false, next, current: p })}
 <nav class="actionbar" ${A({ en: 'Quick actions', ar: 'إجراءات سريعة' })}><a class="btn btn--primary" href="${MAIL}" data-ar="${att(site.email.ar)}">${esc(site.email.en)}</a></nav>
 ${scripts}`;
-  return head({ title: p.title, desc: p.desc, path: `${p.slug}.html`, theme: p.theme, moments: ['pinned-chapters'], hero: p.slug }) + body;
+  return head({ title: p.title, desc: p.desc, path: `${p.slug}.html`, theme: p.theme, hero: p.slug }) + body;
 }
 
 // ---------------------------------------------------------------- write
-fs.writeFileSync('index.html', buildHome());
-projects.forEach((p, i) => fs.writeFileSync(`${p.slug}.html`, buildProject(p, projects[(i + 1) % projects.length])));
+const made = [['index.html', buildHome()], ...projects.map((p, i) => [`${p.slug}.html`, buildProject(p, projects[(i + 1) % projects.length])])];
+if (listing) { console.log(JSON.stringify([...used])); process.exit(0); }
+for (const [f, html] of made) fs.writeFileSync(f, html);
 // the first site lived at work/<name>.html: those addresses now forward to the new pages
 const moved = { 'bug-hunter': 'bug-hunter', reels: 'reels', wasla: 'wasla', masar: 'masar', 'travel-jo': 'travel-jo' };
 fs.mkdirSync('work', { recursive: true });
 for (const [from, to] of Object.entries(moved)) {
   fs.writeFileSync(`work/${from}.html`, `<!doctype html><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="${ORIGIN}${to}.html"><meta http-equiv="refresh" content="0; url=../${to}.html"><script>location.replace('../${to}.html'+location.search)</script><a href="../${to}.html">${to}</a>\n`);
 }
-fs.writeFileSync('tools/galleries.json', JSON.stringify(Object.fromEntries(Object.entries(galleryRows).filter(([, v]) => v).map(([k, v]) => [k, { items: v, ...sheetKinds[k] }])), null, 1));
 console.log('built index.html and', projects.length, 'project pages');

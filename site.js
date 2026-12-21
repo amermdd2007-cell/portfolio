@@ -34,6 +34,13 @@ for (const a of document.querySelectorAll('[data-lang-link]')) {
 if (ar) root.setAttribute('data-i18n', 'ar');
 root.classList.remove('i18n-wait');
 
+// ---------------------------------------------------------------- pictures: fetched ahead of the scroll
+// the first screen comes first; then every other picture, so a fast scroll never meets an empty space (not on data saver)
+if (!navigator.connection?.saveData) {
+  const ahead = () => { for (const im of document.querySelectorAll('img[loading="lazy"]')) { im.loading = 'eager'; im.decode().catch(() => {}); } };
+  if (document.readyState === 'complete') ahead(); else addEventListener('load', ahead, { once: true });
+}
+
 // ---------------------------------------------------------------- reels: the poster turns into the video on a press
 for (const btn of document.querySelectorAll('[data-reel]')) {
   btn.addEventListener('click', () => {
@@ -62,7 +69,7 @@ const clips = [...document.querySelectorAll('video[data-hero-video]')];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 function syncClips() {
   for (const v of clips) {
-    const go = v.dataset.inView === '1' && !root.hasAttribute('data-motion-paused') && !reduceMotion.matches;
+    const go = v.dataset.inView === '1' && !navigator.connection?.saveData && !root.hasAttribute('data-motion-paused') && !reduceMotion.matches;
     if (go) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
   }
 }
@@ -70,6 +77,42 @@ if (clips.length) {
   const io = new IntersectionObserver((es) => { for (const e of es) e.target.dataset.inView = e.isIntersecting ? '1' : '0'; syncClips(); }, { threshold: 0.25 });
   clips.forEach((v) => io.observe(v));
   if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', syncClips);
+}
+
+// ---------------------------------------------------------------- the first screen: Bug Hunter's level 07, played
+// the loop runs past its array, the line is fixed, Check is pressed, the total is right and the phone shows the result.
+// Plays only on screen; the motion switch and reduced motion rest it on the finished state the page is written in.
+const fix = document.querySelector('[data-fix]');
+let syncFix = () => {};
+if (fix) {
+  const $ = (n) => fix.querySelector(`[data-fix-${n}]`);
+  const op = $('op'), out = $('out'), total = $('total'), chip = $('chip');
+  const nums = [3, 1, 4, 1, 5], sums = nums.map((_, i) => nums.slice(0, i + 1).reduce((x, y) => x + y));
+  const at = (s) => { fix.dataset.at = s; };
+  const step = (i) => { fix.style.setProperty('--i', i); total.textContent = i < 5 ? sums[i] : '?'; };
+  const solved = () => { at('solved'); op.textContent = '<'; chip.textContent = 'Fixed'; out.textContent = '14'; step(4); fix.removeAttribute('data-press'); };
+  const film = [
+    [0, () => { at('run'); op.textContent = '<='; chip.textContent = '1 error'; out.textContent = '...'; step(0); }],
+    ...[1, 2, 3, 4].map((i) => [i === 1 ? 900 : 420, () => step(i)]),
+    [520, () => { step(5); at('hit'); out.textContent = 'error: index 5 out of bounds'; }],
+    [1900, () => at('edit')],
+    [1000, () => { op.textContent = '<'; }],
+    [900, () => fix.setAttribute('data-press', '')],
+    [180, () => { fix.removeAttribute('data-press'); at('rerun'); out.textContent = '...'; step(0); }],
+    ...[1, 2, 3, 4].map((i) => [320, () => step(i)]),
+    [420, solved],
+    [5200, () => {}],
+  ];
+  let k = 0, timer = 0, seen = false;
+  const tick = () => { film[k][1](); k = (k + 1) % film.length; timer = setTimeout(tick, film[k][0]); };
+  syncFix = () => {
+    const go = seen && !root.hasAttribute('data-motion-paused') && !reduceMotion.matches;
+    if (go && !timer) { k = 0; timer = setTimeout(tick, 700); }
+    if (!go && timer) { clearTimeout(timer); timer = 0; solved(); }
+  };
+  solved();
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; syncFix(); }, { threshold: 0.3 }).observe(fix);
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', syncFix);
 }
 
 // ---------------------------------------------------------------- the motion switch (WCAG 2.2.2)
@@ -89,6 +132,7 @@ function setPaused(on, save = true) {
   }
   holdLoops(on);
   syncClips();
+  syncFix();
   if (save) { try { sessionStorage.setItem(KEY, on ? '1' : '0'); } catch { /* private mode: this page only */ } }
 }
 for (const t of document.querySelectorAll('[data-motion-toggle]')) {
@@ -103,32 +147,66 @@ if (start) {
   setTimeout(wait, 300);
 }
 
-// ---------------------------------------------------------------- the viewer: a gallery row, larger, in a dialog
-// (made on the first press only, so the page itself stays header, main and footer)
-let dlg = null, big = null, from = null;
+// ---------------------------------------------------------------- the viewer: one picture alone, whole
+// arrows (keys, buttons or a swipe) go through the pictures of its own section; one button saves the picture on screen;
+// a press on the picture shows it at its real size. The dialog is made on the first press only.
+let dlg = null;
 function viewer() {
   if (dlg) return dlg;
+  const w = ar ? { close: 'إغلاق', prev: 'الصورة السابقة', next: 'الصورة التالية', save: 'تنزيل', real: 'الحجم الحقيقي', all: 'الصور' }
+    : { close: 'Close', prev: 'Previous picture', next: 'Next picture', save: 'Download', real: 'Real size', all: 'Pictures' };
   dlg = document.createElement('dialog');
   dlg.className = 'viewer';
-  dlg.innerHTML = `<button class="viewer__close" type="button" aria-label="${ar ? 'إغلاق' : 'Close'}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><img alt="">`;
+  dlg.setAttribute('aria-label', w.all);
+  dlg.innerHTML = `<div class="viewer__bar"><p class="viewer__say" aria-live="polite"><span class="viewer__count"></span><span class="viewer__name"></span></p>
+    <a class="viewer__save" download><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.5M6 9l4 4 4-4M3.5 16.5h13"/></svg><span>${w.save}</span></a>
+    <button class="viewer__btn viewer__close" type="button" aria-label="${w.close}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+    <div class="viewer__stage"><button class="viewer__pic" type="button" aria-label="${w.real}" aria-pressed="false"><img alt=""></button>
+    <button class="viewer__btn viewer__go viewer__go--prev" type="button" aria-label="${w.prev}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg></button>
+    <button class="viewer__btn viewer__go viewer__go--next" type="button" aria-label="${w.next}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4.5 13.5 10 8 15.5"/></svg></button></div>`;
   document.body.appendChild(dlg);
-  big = dlg.querySelector('img');
-  dlg.querySelector('.viewer__close').addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener('close', () => { if (from) from.focus(); });
+  const $ = (c) => dlg.querySelector('.viewer__' + c), pic = $('pic'), big = pic.querySelector('img'), stage = $('stage');
+  let all = [], at = 0;
+  const real = (on) => { dlg.classList.toggle('is-real', on); pic.setAttribute('aria-pressed', String(on)); if (on) { stage.scrollTop = 0; stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2; } };
+  const show = (n) => {
+    at = (n + all.length) % all.length;
+    const b = all[at], name = ar ? b.dataset.arName : b.dataset.name, small = b.querySelector('img');
+    real(false);
+    pic.style.setProperty('--r', b.dataset.r);
+    big.alt = name;
+    big.src = (small && small.naturalWidth && small.currentSrc) || b.dataset.full;      // the small one is already here; the large one takes its place
+    const full = new Image();
+    full.src = b.dataset.full;
+    full.decode().then(() => { if (all[at] !== b) return; big.src = full.src; pic.style.setProperty('--real', `${full.naturalWidth}px`); }).catch(() => {});
+    $('count').textContent = all.length > 1 ? `${at + 1} / ${all.length}` : '';
+    $('name').textContent = name;
+    $('save').hidden = !b.dataset.save;
+    if (b.dataset.save) { $('save').href = b.dataset.save; $('save').download = b.dataset.save.split('/').pop(); }
+    for (const c of ['go--prev', 'go--next']) $(c).hidden = all.length < 2;
+    if (all.length > 1) for (const d of [1, -1]) new Image().src = all[(at + d + all.length) % all.length].dataset.full;
+  };
+  $('go--prev').addEventListener('click', () => show(at - 1));
+  $('go--next').addEventListener('click', () => show(at + 1));
+  $('close').addEventListener('click', () => dlg.close());
+  pic.addEventListener('click', () => real(!dlg.classList.contains('is-real')));
+  stage.addEventListener('click', (e) => { if (e.target === stage) dlg.close(); });
+  dlg.addEventListener('keydown', (e) => {
+    if (all.length < 2 || dlg.classList.contains('is-real')) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show(at + ((e.key === 'ArrowRight') !== ar ? 1 : -1)); }
+  });
+  let x0 = null, y0 = 0;
+  stage.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (x0 === null || all.length < 2 || dlg.classList.contains('is-real') || (window.visualViewport?.scale || 1) > 1.05) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) show(at + ((dx < 0) !== ar ? 1 : -1));
+  }, { passive: true });
+  dlg.addEventListener('close', () => { const b = all[at]; (b && b.offsetParent ? b : dlg.from)?.focus({ preventScroll: true }); });
+  dlg.look = (b) => { dlg.from = b; all = [...b.closest('section').querySelectorAll('[data-full]')]; show(all.indexOf(b)); dlg.showModal(); $('close').focus({ preventScroll: true }); };
   return dlg;
 }
 if (typeof HTMLDialogElement === 'function') {
-  for (const b of document.querySelectorAll('[data-view]')) {
-    b.addEventListener('click', () => {
-      const d = viewer();
-      const narrow = b.dataset.viewNarrow && matchMedia('(max-width: 639px)').matches;
-      big.src = narrow ? b.dataset.viewNarrow : b.dataset.view;
-      big.alt = b.querySelector('img')?.alt || '';
-      from = b;
-      d.showModal();
-    });
-  }
+  for (const b of document.querySelectorAll('[data-full]')) b.addEventListener('click', () => viewer().look(b));
 }
 
 // ---------------------------------------------------------------- copy the address (when no mail app opens)

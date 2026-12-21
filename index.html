@@ -41,14 +41,13 @@
 }
 </style>
 
-<link rel="stylesheet" href="site.css?v=3e3e787f">
+<link rel="stylesheet" href="site.css?v=4af47dc3">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
-<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
 </head>
 <body>
 <header class="nav nav--centre">
@@ -69,33 +68,87 @@
 
 <main id="top">
 
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
+  <section class="hero hero--fix" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="fix-head">
         <h1 id="hero-h" data-ar="عامر الدلق، مصمم تطبيقات وهويات بصرية">Amer AL Dalaq, app and brand designer</h1>
-        <p class="hero__lead" data-ar="أصمّم شاشات التطبيقات والشعارات والمنشورات والفيديوهات القصيرة، ثم أبني التطبيقات بنفسي بـ Flutter. لعبتي البرمجية Bug Hunter منشورة على Google Play.">I design app screens, logos, posts and reels, then build the apps myself in Flutter. My coding game, Bug Hunter, is live on Google Play.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="mailto:amer.mdddd.2007@gmail.com" data-ar="راسل عامر">Email Amer</a><a class="btn btn--secondary" href="#work" data-ar="شاهد الأعمال">See the work</a></div>
-        <p class="hero__proof"><a class="link" href="bug-hunter.html#gallery"><span data-ar="شاهد شاشات Bug Hunter 3.0 الخمس والعشرين">See the 25 phone screens of Bug Hunter 3.0</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
-      </div>
-      <div class="hero__art span-6 start-7">
-        <div class="ly-piece ly-piece--main hero-work" role="img" aria-label="Amer’s work: the IEEE SIGHT coming-soon post, a Bug Hunter level in Arabic, the Wasla mark and the C++ in a minute reel" data-ar-aria="من أعمال عامر: منشور IEEE SIGHT «قريباً»، ومرحلة من Bug Hunter بالعربية، وعلامة وَصلة، وفيديو ⁦C++⁩ في دقيقة"><img src="img/hero/home-1400.webp" srcset="img/hero/home-700.webp 700w, img/hero/home-1400.webp 1400w" sizes="(min-width: 1024px) 700px, 92vw" width="1400" height="1640" alt="" fetchpriority="high" decoding="async" data-source="client" data-subject="Amer’s work: the IEEE SIGHT coming-soon post, a Bug Hunter level in Arabic, the Wasla mark and the C++ in a minute reel"></div>
-        <div class="ly-piece ly-piece--note d-card bh-card" aria-hidden="true" data-ly-steps="700" dir="ltr">
-          <div class="d-card__row"><b class="d-card__title">Bug Hunter · Level 07</b><span class="d-chip" data-step data-step-at="4">Fixed</span></div>
-          <div class="d-note__line" data-step><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="#ef6b5b" stroke-width="1.8"/><path d="M8 4.8v3.6M8 10.9v.1" stroke="#ef6b5b" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Line 11</b>: index 5 out of bounds</span></div>
-          <div class="d-note__line" data-step><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="#5fcf8d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Changed <b>i &lt;= 5</b> to <b>i &lt; 5</b></span></div>
-          <div class="d-note__line" data-step><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="#5fcf8d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Output: <b>14</b></span></div>
+        <div class="fix-head__side">
+          <p class="hero__lead" data-ar="أصمّم شاشات التطبيقات والشعارات والمنشورات والفيديوهات القصيرة، ثم أبني التطبيقات بنفسي بـ Flutter. لعبتي البرمجية Bug Hunter منشورة على Google Play.">I design app screens, logos, posts and reels, then build the apps myself in Flutter. My coding game, Bug Hunter, is live on Google Play.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="mailto:amer.mdddd.2007@gmail.com" data-ar="راسل عامر">Email Amer</a><a class="btn btn--secondary" href="#work" data-ar="شاهد الأعمال">See the work</a></div>
         </div>
+      </div>
+      <div class="hero__stage fix" data-fix>
+        <div class="fix__top">
+          <p class="fix__title" data-ar="Bug Hunter، اللعبة البرمجية التي بنيتها">Bug Hunter, the coding game I built</p>
+          <p class="link-row"><a class="link" href="bug-hunter.html"><span data-ar="اقرأ قصة اللعبة">Read the game’s story</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="link" href="https://play.google.com/store/apps/details?id=com.amer.bughunter" rel="noopener"><span data-ar="حمّلها من Google Play">Get it on Google Play</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
+        </div>
+        <div class="fix__play" role="img" aria-label="Level 7 of Bug Hunter playing: a C++ loop reads a[5], past the end of its five numbers. The condition changes from less-or-equal to less, the total comes out as 14 and the phone shows the level solved" data-ar-aria="المرحلة 7 من Bug Hunter وهي تُلعب: حلقة ⁦C++⁩ تقرأ ⁦a[5]⁩ بعد نهاية أرقامها الخمسة. يتغيّر الشرط من أصغر أو يساوي إلى أصغر، فيصبح المجموع 14 ويعرض الهاتف أن المرحلة حُلّت">
+          <div class="fix__code" dir="ltr">
+            <div class="fix__bar"><span>loops.cpp</span><span class="fix__level">LEVEL 07</span><span class="fix__chip" data-fix-chip>1 error</span></div>
+            <ol class="fix__lines">
+              <li><i>9</i><code><span class="k">int</span> a[<span class="n">5</span>] = {<span class="n">3</span>, <span class="n">1</span>, <span class="n">4</span>, <span class="n">1</span>, <span class="n">5</span>};</code></li>
+              <li><i>10</i><code><span class="k">int</span> total = <span class="n">0</span>;</code></li>
+              <li class="fix__bug"><i>11</i><code><span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i <span class="fix__op" data-fix-op>&lt;</span> <span class="n">5</span>; i++)</code></li>
+              <li><i>12</i><code>  total += a[<span>i</span>];</code></li>
+              <li><i>13</i><code><span class="f">cout</span> &lt;&lt; total;</code></li>
+            </ol>
+            <div class="fix__out"><span>output</span><b data-fix-out>14</b></div>
+          </div>
+          <div class="fix__trace" dir="ltr">
+            <div class="fix__row"><ol class="fix__cells"><li><i>0</i><b>3</b></li><li><i>1</i><b>1</b></li><li><i>2</i><b>4</b></li><li><i>3</i><b>1</b></li><li><i>4</i><b>5</b></li><li class="fix__past"><i>5</i><b>?</b></li></ol><span class="fix__at"></span></div>
+            <div class="fix__sum"><span>total</span><b data-fix-total>14</b></div>
+            <span class="fix__check" data-ar="تحقّق">Check</span>
+          </div>
+        </div>
+        <div class="fix__phone" aria-hidden="true"><img class="fix__shot fix__shot--result" src="img/p/bug-hunter-result-780.webp" srcset="img/p/bug-hunter-result-260.webp 260w, img/p/bug-hunter-result-520.webp 520w, img/p/bug-hunter-result-780.webp 780w" sizes="(max-width: 1259px) 280px, 246px" width="780" height="1688" alt="" data-ar-alt="" loading="eager" decoding="async" data-source="client" data-subject="The result screen after the fix"><img class="fix__shot fix__shot--game" src="img/p/bug-hunter-game-780.webp" srcset="img/p/bug-hunter-game-260.webp 260w, img/p/bug-hunter-game-520.webp 520w, img/p/bug-hunter-game-780.webp 780w" sizes="(max-width: 1259px) 280px, 246px" width="780" height="1688" alt="" data-ar-alt="" loading="eager" decoding="async" data-source="client" data-subject="A level: the bug line underlined in red"></div>
       </div>
     </div></div>
   </section>
 
-  <section class="section" id="bug-hunter" aria-labelledby="bh-h">
+  <section class="section" id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="grid">
-        <h2 id="bh-h" class="span-5" data-ar="Bug Hunter، اللعبة البرمجية التي بنيتها">Bug Hunter, the coding game I built</h2>
-        <div class="span-6 start-7 stack-4"><p class="muted-lead" data-ar="كل مرحلة كود حقيقي فيه خطأ واحد: هنا حلقة تقرأ بعد نهاية مصفوفتها. يكتب اللاعب السطر مُصلَحاً ثم يتحقّق منه. صمّمتها في Figma وبنيتها بـ Flutter.">Each level is real code with one bug in it: here a loop reads past the end of its array. Players type the fixed line and check it. I designed it in Figma and built it in Flutter.</p><p class="link-row"><a class="link" href="bug-hunter.html"><span data-ar="اقرأ قصة Bug Hunter">Read the Bug Hunter story</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="link" href="https://play.google.com/store/apps/details?id=com.amer.bughunter" rel="noopener"><span data-ar="حمّلها من Google Play">Get it on Google Play</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p></div>
+      <div class="grid head-row">
+        <h2 id="work-h" class="span-5" data-ar="هويات ومنشورات وتطبيقات وفيديوهات">Brands, posts, apps and reels</h2>
+        <p class="span-6 start-7 muted-lead" data-ar="كل صفحة مشروع تعرض المشكلة، وما صنعته، وما تغيّر بعده.">Each project page shows the problem, what I made and what changed after.</p>
       </div>
-      <a class="bh-real m-zoom" href="bug-hunter.html#gallery" aria-label="Three Bug Hunter 3.0 screens in Arabic: the home screen, level 7 with the loop that reads past its array underlined, and the result after the fix" data-ar-aria="ثلاث شاشات من Bug Hunter 3.0 بالعربية: الرئيسية، والمرحلة 7 وتحت الحلقة التي تقرأ بعد نهاية المصفوفة خط، والنتيجة بعد الإصلاح"><img src="img/hero/home-bh-2376.webp" srcset="img/hero/home-bh-1188.webp 1188w, img/hero/home-bh-2376.webp 2376w" sizes="(min-width: 1360px) 1188px, 90vw" width="2376" height="1645" alt="Three Bug Hunter 3.0 screens in Arabic: the home screen, level 7 with the loop that reads past its array underlined, and the result after the fix" data-ar-alt="ثلاث شاشات من Bug Hunter 3.0 بالعربية: الرئيسية، والمرحلة 7 وتحت الحلقة التي تقرأ بعد نهاية المصفوفة خط، والنتيجة بعد الإصلاح" loading="lazy" decoding="async" data-source="client" data-subject="Three Bug Hunter 3.0 screens in Arabic: the home screen, level 7 with the loop that reads past its array underlined, and the result after the fix"></a>
+      <ul class="covers" role="list">
+          <li><a class="cover" href="bug-hunter.html">
+            <span class="set cover__pic" role="img" aria-label="Three Bug Hunter screens: home, a level with the bug line in red, and the result after the fix" data-ar-aria="ثلاث شاشات من Bug Hunter: الرئيسية، ومرحلة سطر خطئها بالأحمر، والنتيجة بعد الإصلاح"><span class="shot" style="--r:0.4621"><img src="img/p/bug-hunter-home-780.webp" srcset="img/p/bug-hunter-home-260.webp 260w, img/p/bug-hunter-home-520.webp 520w, img/p/bug-hunter-home-780.webp 780w" sizes="(max-width: 639px) 31vw, (max-width: 1259px) 16vw, 132px" width="780" height="1688" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="Home: the next level open like a code editor"></span><span class="shot" style="--r:0.4621"><img src="img/p/bug-hunter-game-780.webp" srcset="img/p/bug-hunter-game-260.webp 260w, img/p/bug-hunter-game-520.webp 520w, img/p/bug-hunter-game-780.webp 780w" sizes="(max-width: 639px) 31vw, (max-width: 1259px) 16vw, 132px" width="780" height="1688" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="A level: the bug line underlined in red"></span><span class="shot" style="--r:0.4621"><img src="img/p/bug-hunter-result-780.webp" srcset="img/p/bug-hunter-result-260.webp 260w, img/p/bug-hunter-result-520.webp 520w, img/p/bug-hunter-result-780.webp 780w" sizes="(max-width: 639px) 31vw, (max-width: 1259px) 16vw, 132px" width="780" height="1688" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="The result screen after the fix"></span></span>
+            <span class="cover__words"><h3 class="cover__name" data-ar="Bug Hunter">Bug Hunter</h3><p class="cover__line" data-ar="لعبة برمجة على Google Play، أعدت تصميمها لتشبه أداة تصحيح حقيقية.">A coding game on Google Play, redesigned to look like a real debugger.</p></span>
+          </a></li>
+          <li><a class="cover" href="ieee-sight.html">
+            <span class="set cover__pic set--board" role="img" aria-label="The middle IEEE SIGHT post, the logo lockup and the three linked posts" data-ar-aria="منشور IEEE SIGHT الأوسط والشعار المركّب والمنشورات الثلاثة المتصلة"><span class="shot" style="--r:0.7500"><img src="img/p/ieee-post-middle-1080.webp" srcset="img/p/ieee-post-middle-400.webp 400w, img/p/ieee-post-middle-800.webp 800w, img/p/ieee-post-middle-1080.webp 1080w" sizes="(max-width: 639px) 15vw, (max-width: 1259px) 8vw, 63px" width="1080" height="1440" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="Middle post: SIGHT is coming soon"></span><span class="set__col"><span class="shot" style="--r:1.7143"><img src="img/p/ieee-lockup-1200.webp" srcset="img/p/ieee-lockup-640.webp 640w, img/p/ieee-lockup-1200.webp 1200w" sizes="(max-width: 639px) 34vw, (max-width: 1259px) 17vw, 144px" width="1200" height="700" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="The SIGHT PU logo lockup on white"></span><span class="shot" style="--r:2.2500"><img src="img/p/ieee-triptych-2400.webp" srcset="img/p/ieee-triptych-640.webp 640w, img/p/ieee-triptych-1280.webp 1280w, img/p/ieee-triptych-2400.webp 2400w" sizes="(max-width: 639px) 44vw, (max-width: 1259px) 22vw, 189px" width="3240" height="1440" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="The three posts joined into one wide picture, the ring running across them"></span></span></span>
+            <span class="cover__words"><h3 class="cover__name" data-ar="IEEE SIGHT PU">IEEE SIGHT PU</h3><p class="cover__line" data-ar="منشورات «قريباً» مترابطة وشعار مركّب لـ IEEE SIGHT في جامعة فيلادلفيا.">Linked coming-soon posts and a logo lockup for IEEE SIGHT at Philadelphia University.</p></span>
+          </a></li>
+          <li><a class="cover" href="reels.html">
+            <span class="set cover__pic" role="img" aria-label="Frames from three reels: C++ in a minute, the C++ cheat sheet and Python in a minute" data-ar-aria="لقطات من ثلاثة فيديوهات: ⁦C++⁩ في دقيقة، وملخّص ⁦C++⁩، وPython في دقيقة"><span class="shot" style="--r:0.5625"><img src="img/p/reel-cpp-in-a-minute-540.webp" srcset="img/p/reel-cpp-in-a-minute-260.webp 260w, img/p/reel-cpp-in-a-minute-520.webp 520w, img/p/reel-cpp-in-a-minute-540.webp 540w" sizes="(max-width: 639px) 31vw, (max-width: 1259px) 16vw, 132px" width="540" height="960" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="C++ in a minute: its opening"></span><span class="shot" style="--r:0.5625"><img src="img/p/reel-cpp-cheat-sheet-540.webp" srcset="img/p/reel-cpp-cheat-sheet-260.webp 260w, img/p/reel-cpp-cheat-sheet-520.webp 520w, img/p/reel-cpp-cheat-sheet-540.webp 540w" sizes="(max-width: 639px) 31vw, (max-width: 1259px) 16vw, 132px" width="540" height="960" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="The C++ cheat sheet reel: its opening"></span><span class="shot" style="--r:0.5625"><img src="img/p/reel-python-in-a-minute-540.webp" srcset="img/p/reel-python-in-a-minute-260.webp 260w, img/p/reel-python-in-a-minute-520.webp 520w, img/p/reel-python-in-a-minute-540.webp 540w" sizes="(max-width: 639px) 31vw, (max-width: 1259px) 16vw, 132px" width="540" height="960" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="Python in a minute: its opening"></span></span>
+            <span class="cover__words"><h3 class="cover__name" data-ar="فيديوهات ⁦@bughunter_code⁩">Reels for @bughunter_code</h3><p class="cover__line" data-ar="فيديوهات قصيرة لطلاب البرمجة، مصنوعة بالكود باستخدام Remotion.">Short videos for programming students, animated in code with Remotion.</p></span>
+          </a></li>
+          <li><a class="cover" href="bug-hunter-launch.html">
+            <span class="set cover__pic" role="img" aria-label="The dark A4 Bug Hunter poster and the launch post on Instagram" data-ar-aria="ملصق Bug Hunter الداكن بمقاس A4 ومنشور الإطلاق على إنستغرام"><span class="shot" style="--r:0.7070"><img src="img/p/marketing-poster-dark-1200.webp" srcset="img/p/marketing-poster-dark-400.webp 400w, img/p/marketing-poster-dark-800.webp 800w, img/p/marketing-poster-dark-1200.webp 1200w" sizes="(max-width: 639px) 44vw, (max-width: 1259px) 22vw, 186px" width="2480" height="3508" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="The dark A4 poster, with a QR code to Google Play"></span><span class="shot" style="--r:0.8000"><img src="img/p/marketing-launch-post-1080.webp" srcset="img/p/marketing-launch-post-400.webp 400w, img/p/marketing-launch-post-800.webp 800w, img/p/marketing-launch-post-1080.webp 1080w" sizes="(max-width: 639px) 49vw, (max-width: 1259px) 25vw, 210px" width="1080" height="1350" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="The launch post: the game is out"></span></span>
+            <span class="cover__words"><h3 class="cover__name" data-ar="إطلاق Bug Hunter">Bug Hunter launch</h3><p class="cover__line" data-ar="صفحة Google Play وملصقات A4 ومنشورات إنستغرام لإطلاق اللعبة.">The Google Play page, A4 posters and Instagram posts for the game’s launch.</p></span>
+          </a></li>
+          <li><a class="cover" href="workplace.html">
+            <span class="set cover__pic" role="img" aria-label="The Help Desk lab of Virtual Workplace: a ticket queue, a desk with a black-screen PC and the chat with the employee" data-ar-aria="مختبر الدعم الفني في Virtual Workplace: قائمة التذاكر، ومكتب عليه حاسوب بشاشة سوداء، والمحادثة مع الموظفة"><span class="shot" style="--r:1.6000"><img src="img/p/workplace-lab-en-1600.webp" srcset="img/p/workplace-lab-en-640.webp 640w, img/p/workplace-lab-en-1280.webp 1280w, img/p/workplace-lab-en-1600.webp 1600w" sizes="(max-width: 639px) 92vw, (max-width: 1259px) 46vw, 395px" width="1600" height="1000" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="The Help Desk lab: the back of the PC and the chat with the finance officer"></span></span>
+            <span class="cover__words"><h3 class="cover__name" data-ar="محاكاة Virtual Workplace">Virtual Workplace simulation</h3><p class="cover__line" data-ar="محاكاة وظيفة يعمل فيها طلاب BTEC في شركة افتراضية.">A job simulation where BTEC students work at a made-up company.</p></span>
+          </a></li>
+          <li><a class="cover" href="wasla.html">
+            <span class="set cover__pic" role="img" aria-label="The Wasla website: from the idea to a product that works" data-ar-aria="موقع وَصلة: من الفكرة إلى منتج شغّال"><span class="shot" style="--r:1.6000"><img src="img/p/wasla-site-hero-2400.webp" srcset="img/p/wasla-site-hero-640.webp 640w, img/p/wasla-site-hero-1280.webp 1280w, img/p/wasla-site-hero-2400.webp 2400w" sizes="(max-width: 639px) 92vw, (max-width: 1259px) 46vw, 395px" width="2560" height="1600" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="The first screen: pick what you want to build"></span></span>
+            <span class="cover__words"><h3 class="cover__name" data-ar="هوية وموقع وَصلة">Wasla brand and website</h3><p class="cover__line" data-ar="الاسم والشعار والألوان والمتجر الإلكتروني لاستوديو التصميم والتطبيقات الخاص بي.">Name, logo, colours and the online store for my design and app studio.</p></span>
+          </a></li>
+          <li><a class="cover" href="masar.html">
+            <span class="set cover__pic" role="img" aria-label="Three Masar screens: the first questions, Rafeeq the mentor in dark mode and today’s plan" data-ar-aria="ثلاث شاشات من مسار: الأسئلة الأولى، ورفيق المرشد في الوضع الداكن، وخطة اليوم"><span class="shot" style="--r:0.4626"><img src="img/p/masar-onboarding-488.webp" srcset="img/p/masar-onboarding-260.webp 260w, img/p/masar-onboarding-488.webp 488w" sizes="(max-width: 639px) 31vw, (max-width: 1259px) 16vw, 132px" width="488" height="1055" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="Masar’s first questions"></span><span class="shot" style="--r:0.4626"><img src="img/p/masar-rafeeq-dark-488.webp" srcset="img/p/masar-rafeeq-dark-260.webp 260w, img/p/masar-rafeeq-dark-488.webp 488w" sizes="(max-width: 639px) 31vw, (max-width: 1259px) 16vw, 132px" width="488" height="1055" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="Rafeeq’s welcome, dark"></span><span class="shot" style="--r:0.4626"><img src="img/p/masar-home-light-488.webp" srcset="img/p/masar-home-light-260.webp 260w, img/p/masar-home-light-488.webp 488w" sizes="(max-width: 639px) 31vw, (max-width: 1259px) 16vw, 132px" width="488" height="1055" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="Home in my light colours"></span></span>
+            <span class="cover__words"><h3 class="cover__name" data-ar="تطبيق مسار">Masar study app</h3><p class="cover__line" data-ar="تطبيق مذاكرة من هاكاثون JORDAN.NEXT()، صنعه فريق من ثلاثة.">A study app from the JORDAN.NEXT() hackathon, made by a team of three.</p></span>
+          </a></li>
+          <li><a class="cover" href="pocketdeck.html">
+            <span class="set cover__pic" role="img" aria-label="Three PocketDeck tabs: the shortcut buttons, the Monitor with live charts from the PC, and media" data-ar-aria="ثلاثة تبويبات من PocketDeck: أزرار الاختصارات، والمراقبة برسوم حيّة من الكمبيوتر، والوسائط"><span class="shot" style="--r:0.4503"><img src="img/p/pocketdeck-deck-780.webp" srcset="img/p/pocketdeck-deck-260.webp 260w, img/p/pocketdeck-deck-520.webp 520w, img/p/pocketdeck-deck-780.webp 780w" sizes="(max-width: 639px) 31vw, (max-width: 1259px) 16vw, 132px" width="1236" height="2745" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="Eight shortcut buttons"></span><span class="shot" style="--r:0.4503"><img src="img/p/pocketdeck-monitor-780.webp" srcset="img/p/pocketdeck-monitor-260.webp 260w, img/p/pocketdeck-monitor-520.webp 520w, img/p/pocketdeck-monitor-780.webp 780w" sizes="(max-width: 639px) 31vw, (max-width: 1259px) 16vw, 132px" width="1236" height="2745" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="Monitor: CPU, memory and GPU"></span><span class="shot" style="--r:0.4503"><img src="img/p/pocketdeck-media-780.webp" srcset="img/p/pocketdeck-media-260.webp 260w, img/p/pocketdeck-media-520.webp 520w, img/p/pocketdeck-media-780.webp 780w" sizes="(max-width: 639px) 31vw, (max-width: 1259px) 16vw, 132px" width="1236" height="2745" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="Media and the volume of each app"></span></span>
+            <span class="cover__words"><h3 class="cover__name" data-ar="تطبيق PocketDeck">PocketDeck PC control app</h3><p class="cover__line" data-ar="تطبيق Flutter يحوّل هاتفي القديم إلى لوحة تحكم لجهاز الكمبيوتر.">A Flutter app that turns my old phone into a control panel for my PC.</p></span>
+          </a></li>
+          <li><a class="cover" href="travel-jo.html">
+            <span class="set cover__pic" role="img" aria-label="Three Travel JO screens: places in virtual reality, the welcome over Petra and tour guides" data-ar-aria="ثلاث شاشات من Travel JO: الأماكن بالواقع الافتراضي، والترحيب فوق البتراء، والمرشدون"><span class="shot" style="--r:0.4581"><img src="img/p/travel-jo-038-197.webp" srcset="img/p/travel-jo-038-197.webp 197w" sizes="(max-width: 639px) 31vw, (max-width: 1259px) 16vw, 132px" width="197" height="430" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="Places to see in virtual reality"></span><span class="shot" style="--r:0.4603"><img src="img/p/travel-jo-001-226.webp" srcset="img/p/travel-jo-001-226.webp 226w" sizes="(max-width: 639px) 31vw, (max-width: 1259px) 16vw, 132px" width="226" height="491" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="The welcome screen over Petra"></span><span class="shot" style="--r:0.4605"><img src="img/p/travel-jo-049-198.webp" srcset="img/p/travel-jo-049-198.webp 198w" sizes="(max-width: 639px) 31vw, (max-width: 1259px) 16vw, 132px" width="198" height="430" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject="Tour guides"></span></span>
+            <span class="cover__words"><h3 class="cover__name" data-ar="تطبيق Travel JO">Travel JO tourism app</h3><p class="cover__line" data-ar="أول مشروع كبير لي في Figma: تطبيق سياحي بالعربية والإنجليزية والفرنسية.">My first big Figma project: a tourism app in Arabic, English and French.</p></span>
+          </a></li>
+      </ul>
     </div>
   </section>
 
@@ -110,126 +163,54 @@
           <a class="link statement__link" href="reels.html"><span data-ar="شاهد الفيديوهات">Watch the reels</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
         </div>
         <div class="span-6 start-7 statement__reels">
-          <a class="statement__reel m-zoom" href="reels.html" aria-label="Watch C++ in a minute" data-ar-aria="شاهد ⁦C++⁩ في دقيقة"><img src="video/cpp-in-a-minute.webp" width="540" height="960" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject=""></a>
-          <a class="statement__reel m-zoom" href="reels.html" aria-label="Watch the C++ cheat sheet" data-ar-aria="شاهد ملخّص ⁦C++⁩"><img src="video/cpp-cheat-sheet.webp" width="540" height="960" alt="" data-ar-alt="" loading="lazy" decoding="async" data-source="client" data-subject=""></a>
+          <a class="statement__reel m-zoom" href="reels.html" aria-label="Watch C++ in a minute" data-ar-aria="شاهد ⁦C++⁩ في دقيقة"><video data-hero-video muted loop playsinline preload="none" poster="video/cpp-in-a-minute.webp" width="540" height="960" aria-hidden="true" tabindex="-1"><source src="video/cpp-in-a-minute.mp4" type="video/mp4"></video></a>
+          <a class="statement__reel m-zoom" href="reels.html" aria-label="Watch the C++ cheat sheet" data-ar-aria="شاهد ملخّص ⁦C++⁩"><video data-hero-video muted loop playsinline preload="none" poster="video/cpp-cheat-sheet.webp" width="540" height="960" aria-hidden="true" tabindex="-1"><source src="video/cpp-cheat-sheet.mp4" type="video/mp4"></video></a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section g2" id="work" aria-labelledby="work-h">
+  <section class="section" id="process" aria-labelledby="process-h">
     <div class="wrap">
-      <div class="group">
-        <div class="grid head-row">
-          <h2 id="work-h" class="span-5" data-ar="هويات ومنشورات وتطبيقات وفيديوهات">Brands, posts, apps and reels</h2>
-          <p class="span-6 start-7 muted-lead" data-ar="كل صفحة مشروع تعرض المشكلة، وما صنعته، وما تغيّر بعده.">Each project page shows the problem, what I made and what changed after.</p>
-        </div>
-        <div class="grid work-row work-row--big">
-          <a class="card card--row span-6 work-card work-card--big" href="ieee-sight.html">
-          <h3 class="t-card" data-ar="IEEE SIGHT PU">IEEE SIGHT PU</h3>
-          <p data-ar="منشورات «قريباً» مترابطة وشعار مركّب لـ IEEE SIGHT في جامعة فيلادلفيا.">Linked coming-soon posts and a logo lockup for IEEE SIGHT at Philadelphia University.</p>
-          <p class="card__role" data-ar="المنشورات والشعار المركّب وصورة الحساب">Posts, logo lockup, profile picture</p>
-          <div class="panel panel--flush"><img class="frame__img" src="img/ieee/post-middle-1080.webp" srcset="img/ieee/post-middle-540.webp 540w, img/ieee/post-middle-1080.webp 1080w" sizes="(min-width: 1024px) 628px, (min-width: 640px) 88vw, 240px" width="1080" height="1440" alt="The middle IEEE SIGHT post: the branch logo on top and “Is coming soon.”" data-ar-alt="منشور IEEE SIGHT الأوسط: شعار الفرع في الأعلى وعبارة «قريباً»" loading="lazy" decoding="async" data-source="client" data-subject="The middle IEEE SIGHT post: the branch logo on top and “Is coming soon.”"></div>
-        </a>
-          <a class="card card--row span-6 work-card work-card--big" href="wasla.html">
-          <h3 class="t-card" data-ar="هوية وموقع وَصلة">Wasla brand and website</h3>
-          <p data-ar="الاسم والشعار والألوان والمتجر الإلكتروني لاستوديو التصميم والتطبيقات الخاص بي.">Name, logo, colours and the online store for my design and app studio.</p>
-          <p class="card__role" data-ar="الاسم والشعار والألوان والفيديو والموقع">Name, logo, colours, reel and website</p>
-          <div class="panel panel--flush"><img class="frame__img" src="img/wasla/site-hero-2560.webp" srcset="img/wasla/site-hero-800.webp 800w, img/wasla/site-hero-1600.webp 1600w, img/wasla/site-hero-2560.webp 2560w" sizes="(min-width: 1024px) 628px, (min-width: 640px) 88vw, 240px" width="2560" height="1600" alt="The Wasla website: “From the idea to a product that works”, with a service, its price and an add-to-cart button" data-ar-alt="موقع وَصلة: «من الفكرة إلى منتج شغّال»، مع خدمة وسعرها وزر الإضافة إلى السلة" loading="lazy" decoding="async" data-source="client" data-subject="The Wasla website: “From the idea to a product that works”, with a service, its price and an add-to-cart button"></div>
-        </a>
-        </div>
-      </div>
-      <div class="grid work-row work-row--3">
-          <a class="card card--row span-4 work-card" href="reels.html">
-          <h3 class="t-card" data-ar="فيديوهات ⁦@bughunter_code⁩">Reels for @bughunter_code</h3>
-          <p data-ar="فيديوهات قصيرة لطلاب البرمجة، مصنوعة بالكود باستخدام Remotion.">Short videos for programming students, animated in code with Remotion.</p>
-          <p class="card__role" data-ar="الفكرة والنص والحركة والنشر">Idea, script, motion and posting</p>
-          <div class="panel panel--flush"><img class="frame__img" src="video/exam-bugs.webp" width="540" height="960" alt="A frame from the reel about three bugs that cost exam marks" data-ar-alt="لقطة من فيديو الأخطاء الثلاثة التي تكلّف علامات الامتحان" loading="lazy" decoding="async" data-source="client" data-subject="A frame from the reel about three bugs that cost exam marks"></div>
-        </a>
-          <a class="card card--row span-4 work-card" href="bug-hunter-launch.html">
-          <h3 class="t-card" data-ar="إطلاق Bug Hunter">Bug Hunter launch</h3>
-          <p data-ar="صفحة Google Play وملصقات A4 ومنشورات إنستغرام لإطلاق اللعبة.">The Google Play page, A4 posters and Instagram posts for the game’s launch.</p>
-          <p class="card__role" data-ar="كل قطعة، من صور المتجر حتى القصص">Every piece, from store art to stories</p>
-          <div class="panel panel--flush"><img class="frame__img" src="img/marketing/poster-dark-1080.webp" srcset="img/marketing/poster-dark-540.webp 540w, img/marketing/poster-dark-1080.webp 1080w" sizes="(min-width: 640px) 620px, 240px" width="2480" height="3508" alt="The dark A4 Bug Hunter poster with a QR code to Google Play" data-ar-alt="ملصق Bug Hunter الداكن بمقاس A4 مع رمز QR إلى Google Play" loading="lazy" decoding="async" data-source="client" data-subject="The dark A4 Bug Hunter poster with a QR code to Google Play"></div>
-        </a>
-          <a class="card card--row span-4 work-card" href="workplace.html">
-          <h3 class="t-card" data-ar="محاكاة Virtual Workplace">Virtual Workplace simulation</h3>
-          <p data-ar="محاكاة وظيفة يعمل فيها طلاب BTEC في شركة افتراضية.">A job simulation where BTEC students work at a made-up company.</p>
-          <p class="card__role" data-ar="تسعة مختبرات، بالعربية والإنجليزية">Nine labs, in Arabic and English</p>
-          <div class="panel panel--flush"><div class="stage"><div class="at-rise fit work-card__rise"><img class="ui work-card__screen" src="img/workplace/lab-en-1600.webp" srcset="img/workplace/lab-en-800.webp 800w, img/workplace/lab-en-1600.webp 1600w" sizes="(min-width: 640px) 240px, 120px" width="1600" height="1000" alt="The Help Desk lab of Virtual Workplace: a ticket queue, a desk with a black-screen PC and the chat with the employee" data-ar-alt="مختبر الدعم الفني في Virtual Workplace: قائمة التذاكر، ومكتب عليه حاسوب بشاشة سوداء، والمحادثة مع الموظفة" loading="lazy" decoding="async" data-source="client" data-subject="The Help Desk lab of Virtual Workplace: a ticket queue, a desk with a black-screen PC and the chat with the employee"></div></div></div>
-        </a>
-          <a class="card card--row span-4 work-card" href="masar.html">
-          <h3 class="t-card" data-ar="تطبيق مسار">Masar study app</h3>
-          <p data-ar="تطبيق مذاكرة من هاكاثون JORDAN.NEXT()، صنعه فريق من ثلاثة.">A study app from the JORDAN.NEXT() hackathon, made by a team of three.</p>
-          <p class="card__role" data-ar="الألوان والوضع الداكن وشاشتا المرشد والملف الشخصي">Colours, dark mode, mentor and profile screens</p>
-          <div class="panel panel--flush"><div class="stage"><div class="at-rise fit work-card__rise"><img class="ui work-card__screen" src="img/masar/rafeeq-dark-488.webp" srcset="img/masar/rafeeq-dark-360.webp 360w, img/masar/rafeeq-dark-488.webp 488w" sizes="(min-width: 640px) 240px, 120px" width="488" height="1055" alt="Rafeeq, the mentor, welcoming a student in dark mode" data-ar-alt="رفيق، المرشد، يرحّب بالطالب في الوضع الداكن" loading="lazy" decoding="async" data-source="client" data-subject="Rafeeq, the mentor, welcoming a student in dark mode"></div></div></div>
-        </a>
-          <a class="card card--row span-4 work-card" href="pocketdeck.html">
-          <h3 class="t-card" data-ar="تطبيق PocketDeck">PocketDeck PC control app</h3>
-          <p data-ar="تطبيق Flutter يحوّل هاتفي القديم إلى لوحة تحكم لجهاز الكمبيوتر.">A Flutter app that turns my old phone into a control panel for my PC.</p>
-          <p class="card__role" data-ar="تطبيق Flutter ووكيل Python">Flutter app and a Python agent</p>
-          <div class="panel panel--flush"><div class="stage"><div class="at-rise fit work-card__rise"><img class="ui work-card__screen" src="img/pocketdeck/monitor-720.webp" srcset="img/pocketdeck/monitor-360.webp 360w, img/pocketdeck/monitor-720.webp 720w" sizes="(min-width: 640px) 240px, 120px" width="1236" height="2745" alt="PocketDeck’s Monitor tab: live CPU, memory and GPU charts from the PC" data-ar-alt="تبويب المراقبة في PocketDeck: رسوم حيّة للمعالج والذاكرة وكرت الشاشة من الكمبيوتر" loading="lazy" decoding="async" data-source="client" data-subject="PocketDeck’s Monitor tab: live CPU, memory and GPU charts from the PC"></div></div></div>
-        </a>
-          <a class="card card--row span-4 work-card" href="travel-jo.html">
-          <h3 class="t-card" data-ar="تطبيق Travel JO">Travel JO tourism app</h3>
-          <p data-ar="أول مشروع كبير لي في Figma: تطبيق سياحي بالعربية والإنجليزية والفرنسية.">My first big Figma project: a tourism app in Arabic, English and French.</p>
-          <p class="card__role" data-ar="كل الشاشات، وحدي">Every screen, alone</p>
-          <div class="panel panel--flush"><img class="frame__img" src="img/travel-jo/001-226.webp" srcset="img/travel-jo/001-226.webp 226w" sizes="(min-width: 640px) 620px, 240px" width="226" height="491" alt="Travel JO’s welcome screen over Petra" data-ar-alt="شاشة ترحيب Travel JO فوق البتراء" loading="lazy" decoding="async" data-source="client" data-subject="Travel JO’s welcome screen over Petra"></div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="process" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="process-h">
-    <div class="wrap mo-pc__grid">
-      <div class="mo-pc__text">
-        <h2 id="process-h" data-ar="من أول إطار في Figma حتى Google Play">From the first Figma frame to Google Play</h2>
-        <ol class="mo-pc__steps">
-          <li class="mo-pc__step">
-            <h3 data-ar="نظام المنتج في Figma أولاً">Design the product system in Figma first</h3>
-            <p data-ar="الألوان والخطوط والمكوّنات تدخل Figma أولاً، ثم تُبنى كل شاشة من هذه القطع فيبقى التطبيق قطعة واحدة.">Colours, type and components go into Figma first. Every screen is then built from those parts, so the app stays one piece.</p>
-            <figure class="mo-pc__visual"><img src="img/bug-hunter/design-system-1440.webp" srcset="img/bug-hunter/design-system-720.webp 720w, img/bug-hunter/design-system-1440.webp 1440w" sizes="(min-width: 1024px) 628px, (min-width: 640px) 45vw, 92vw" width="2880" height="4360" alt="The Bug Hunter 3.0 design system board in Figma: logo, colours, type and components" data-ar-alt="لوحة نظام تصميم Bug Hunter 3.0 في Figma: الشعار والألوان والخطوط والمكوّنات" loading="lazy" decoding="async" data-source="client" data-subject="The Bug Hunter 3.0 design system board in Figma: logo, colours, type and components"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3 data-ar="أبنيه بـ Flutter">Build it in Flutter</h3>
-            <p data-ar="أكتب التطبيق من ملف Figma الخاص بي، بالعربية والإنجليزية، وأنشره على Google Play بنفسي.">I write the app from my own Figma file, in Arabic and English, and publish it on Google Play myself.</p>
-            <figure class="mo-pc__visual"><img src="img/bug-hunter/code-flutter-1550.webp" srcset="img/bug-hunter/code-flutter-800.webp 800w, img/bug-hunter/code-flutter-1550.webp 1550w" sizes="(min-width: 1024px) 628px, (min-width: 640px) 45vw, 92vw" width="1550" height="734" alt="Flutter code for a Bug Hunter screen open in VS Code" data-ar-alt="كود Flutter لإحدى شاشات Bug Hunter مفتوح في VS Code" loading="lazy" decoding="async" data-source="client" data-subject="Flutter code for a Bug Hunter screen open in VS Code"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3 data-ar="منشورات وفيديوهات الإطلاق بهوية التطبيق">Launch posts and reels in the app’s brand</h3>
-            <p data-ar="صور المتجر وملصقات A4 للجامعة وفيديوهات إنستغرام، كلها بأسلوب التطبيق نفسه.">Store art, A4 posters for campus and reels for Instagram, all in the app’s own style.</p>
-            <figure class="mo-pc__visual"><img src="img/marketing/launch-post-1080.webp" srcset="img/marketing/launch-post-540.webp 540w, img/marketing/launch-post-1080.webp 1080w" sizes="(min-width: 1024px) 628px, (min-width: 640px) 45vw, 92vw" width="1080" height="1350" alt="The Bug Hunter launch post: the game is out, with a phone showing the home screen" data-ar-alt="منشور إطلاق Bug Hunter: اللعبة نزلت، مع هاتف يعرض الشاشة الرئيسية" loading="lazy" decoding="async" data-source="client" data-subject="The Bug Hunter launch post: the game is out, with a phone showing the home screen"></figure>
-          </li>
-        </ol>
-      </div>
-      <div class="mo-pc__visuals frame"></div>
+      <h2 id="process-h" class="steps__h" data-ar="من أول إطار في Figma حتى Google Play">From the first Figma frame to Google Play</h2>
+      <ol class="steps steps--3" role="list">
+        <li class="step">
+          <div class="set"><button class="shot" style="--r:0.6606" type="button" data-full="img/p/bug-hunter-design-system-1200.webp" data-r="0.6606" data-save="download/bug-hunter-design-system.jpg" data-name="The Bug Hunter 3.0 design system in Figma" data-ar-name="نظام تصميم Bug Hunter 3.0 في Figma" aria-label="Open the picture: The Bug Hunter 3.0 design system in Figma" data-ar-aria="افتح الصورة: نظام تصميم Bug Hunter 3.0 في Figma"><img src="img/p/bug-hunter-design-system-1200.webp" srcset="img/p/bug-hunter-design-system-400.webp 400w, img/p/bug-hunter-design-system-800.webp 800w, img/p/bug-hunter-design-system-1200.webp 1200w" sizes="(max-width: 639px) 39vw, (max-width: 1259px) 20vw, 165px" width="2880" height="4360" alt="The Bug Hunter 3.0 design system in Figma" data-ar-alt="نظام تصميم Bug Hunter 3.0 في Figma" loading="lazy" decoding="async" data-source="client" data-subject="The Bug Hunter 3.0 design system in Figma"></button><button class="shot" style="--r:0.4621" type="button" data-full="img/p/bug-hunter-home-780.webp" data-r="0.4621" data-save="download/bug-hunter-home.jpg" data-name="Home: the next level open like a code editor" data-ar-name="الرئيسية: المرحلة التالية مفتوحة كمحرّر كود" aria-label="Open the picture: Home: the next level open like a code editor" data-ar-aria="افتح الصورة: الرئيسية: المرحلة التالية مفتوحة كمحرّر كود"><img src="img/p/bug-hunter-home-780.webp" srcset="img/p/bug-hunter-home-260.webp 260w, img/p/bug-hunter-home-520.webp 520w, img/p/bug-hunter-home-780.webp 780w" sizes="(max-width: 639px) 27vw, (max-width: 1259px) 14vw, 116px" width="780" height="1688" alt="Home: the next level open like a code editor" data-ar-alt="الرئيسية: المرحلة التالية مفتوحة كمحرّر كود" loading="lazy" decoding="async" data-source="client" data-subject="Home: the next level open like a code editor"></button><button class="shot" style="--r:0.4621" type="button" data-full="img/p/bug-hunter-game-780.webp" data-r="0.4621" data-save="download/bug-hunter-game.jpg" data-name="A level: the bug line underlined in red" data-ar-name="مرحلة: سطر الخطأ تحته خط أحمر" aria-label="Open the picture: A level: the bug line underlined in red" data-ar-aria="افتح الصورة: مرحلة: سطر الخطأ تحته خط أحمر"><img src="img/p/bug-hunter-game-780.webp" srcset="img/p/bug-hunter-game-260.webp 260w, img/p/bug-hunter-game-520.webp 520w, img/p/bug-hunter-game-780.webp 780w" sizes="(max-width: 639px) 27vw, (max-width: 1259px) 14vw, 116px" width="780" height="1688" alt="A level: the bug line underlined in red" data-ar-alt="مرحلة: سطر الخطأ تحته خط أحمر" loading="lazy" decoding="async" data-source="client" data-subject="A level: the bug line underlined in red"></button></div>
+          <div class="step__words"><h3 data-ar="نظام المنتج في Figma أولاً">Design the product system in Figma first</h3><p data-ar="الألوان والخطوط والمكوّنات تدخل Figma أولاً، ثم تُبنى كل شاشة من هذه القطع فيبقى التطبيق قطعة واحدة.">Colours, type and components go into Figma first. Every screen is then built from those parts, so the app stays one piece.</p></div>
+        </li>
+        <li class="step">
+          <div class="set"><button class="shot" style="--r:1.6000" type="button" data-full="img/p/amer-coding-1152.webp" data-r="1.6000" data-name="Amer working on his laptop, seen from over his shoulder" data-ar-name="عامر يعمل على حاسوبه، من فوق كتفه" aria-label="Open the picture: Amer working on his laptop, seen from over his shoulder" data-ar-aria="افتح الصورة: عامر يعمل على حاسوبه، من فوق كتفه"><img src="img/p/amer-coding-1152.webp" srcset="img/p/amer-coding-640.webp 640w, img/p/amer-coding-1152.webp 1152w" sizes="(max-width: 639px) 92vw, (max-width: 1259px) 46vw, 395px" width="1152" height="720" alt="Amer working on his laptop, seen from over his shoulder" data-ar-alt="عامر يعمل على حاسوبه، من فوق كتفه" loading="lazy" decoding="async" data-source="client" data-subject="Amer working on his laptop, seen from over his shoulder"></button></div>
+          <div class="step__words"><h3 data-ar="أبنيه بـ Flutter">Build it in Flutter</h3><p data-ar="أكتب التطبيق من ملف Figma الخاص بي، بالعربية والإنجليزية، وأنشره على Google Play بنفسي.">I write the app from my own Figma file, in Arabic and English, and publish it on Google Play myself.</p></div>
+        </li>
+        <li class="step">
+          <div class="set"><button class="shot" style="--r:0.7070" type="button" data-full="img/p/marketing-poster-dark-1200.webp" data-r="0.7070" data-save="download/marketing-poster-dark.jpg" data-name="The dark A4 poster, with a QR code to Google Play" data-ar-name="ملصق A4 الداكن مع رمز QR إلى Google Play" aria-label="Open the picture: The dark A4 poster, with a QR code to Google Play" data-ar-aria="افتح الصورة: ملصق A4 الداكن مع رمز QR إلى Google Play"><img src="img/p/marketing-poster-dark-1200.webp" srcset="img/p/marketing-poster-dark-400.webp 400w, img/p/marketing-poster-dark-800.webp 800w, img/p/marketing-poster-dark-1200.webp 1200w" sizes="(max-width: 639px) 44vw, (max-width: 1259px) 22vw, 186px" width="2480" height="3508" alt="The dark A4 poster, with a QR code to Google Play" data-ar-alt="ملصق A4 الداكن مع رمز QR إلى Google Play" loading="lazy" decoding="async" data-source="client" data-subject="The dark A4 poster, with a QR code to Google Play"></button><button class="shot" style="--r:0.8000" type="button" data-full="img/p/marketing-launch-post-1080.webp" data-r="0.8000" data-save="download/marketing-launch-post.jpg" data-name="The launch post: the game is out" data-ar-name="منشور الإطلاق: اللعبة نزلت" aria-label="Open the picture: The launch post: the game is out" data-ar-aria="افتح الصورة: منشور الإطلاق: اللعبة نزلت"><img src="img/p/marketing-launch-post-1080.webp" srcset="img/p/marketing-launch-post-400.webp 400w, img/p/marketing-launch-post-800.webp 800w, img/p/marketing-launch-post-1080.webp 1080w" sizes="(max-width: 639px) 49vw, (max-width: 1259px) 25vw, 210px" width="1080" height="1350" alt="The launch post: the game is out" data-ar-alt="منشور الإطلاق: اللعبة نزلت" loading="lazy" decoding="async" data-source="client" data-subject="The launch post: the game is out"></button></div>
+          <div class="step__words"><h3 data-ar="منشورات وفيديوهات الإطلاق بهوية التطبيق">Launch posts and reels in the app’s brand</h3><p data-ar="صور المتجر وملصقات A4 للجامعة وفيديوهات إنستغرام، كلها بأسلوب التطبيق نفسه.">Store art, A4 posters for campus and reels for Instagram, all in the app’s own style.</p></div>
+        </li>
+      </ol>
     </div>
   </section>
 
   <section class="section ground-surface" id="services" aria-labelledby="sv-h">
     <div class="wrap">
-      <div class="grid">
-        <div class="span-5">
-          <h2 id="sv-h" data-ar="خدمات التصميم والبناء">Design and build services</h2>
-          <p class="muted-lead section-lead" data-ar="أرسل لي رسمة أو وصفاً أو فكرة، وأردّ عليك بالبريد بما سأصنعه.">Send me a sketch, a brief or an idea, and I reply by email with what I would make.</p>
-          <ul class="rows services-rows"><li><span class="rows__name" data-ar="تصميم التطبيقات والواجهات">App and UI design</span><p class="rows__line" data-ar="شاشات ونظام تصميم في Figma، بالعربية والإنجليزية.">Screens and a design system in Figma, in Arabic and English.</p></li><li><span class="rows__name" data-ar="الشعارات والهوية البصرية">Logos and brand identity</span><p class="rows__line" data-ar="اسم وعلامة وألوان تبقى واضحة حتى بحجم صورة الحساب.">A name, a mark and colours that still read at profile-picture size.</p></li><li><span class="rows__name" data-ar="المنشورات والفيديوهات القصيرة">Posts and reels</span><p class="rows__line" data-ar="منشورات إنستغرام وكاروسيل وفيديوهات قصيرة مصنوعة بالكود باستخدام Remotion.">Instagram posts, carousels and short videos animated in code with Remotion.</p></li><li><span class="rows__name" data-ar="تطبيقات Flutter">Flutter apps</span><p class="rows__line" data-ar="من تصميمي حتى تطبيق يعمل على Google Play.">From my design to a working app on Google Play.</p></li></ul>
-        </div>
-        <div class="frame frame--photo span-6 start-7 services-pic"><img class="frame__img" src="img/wasla/logo-dark-1600.webp" srcset="img/wasla/logo-dark-800.webp 800w, img/wasla/logo-dark-1600.webp 1600w" sizes="(min-width: 1024px) 628px, 92vw" width="1600" height="900" alt="The Wasla logo, the studio name I sell my design work under" data-ar-alt="شعار وَصلة، اسم الاستوديو الذي أبيع تحته أعمال التصميم" loading="lazy" decoding="async" data-source="client" data-subject="The Wasla logo, the studio name I sell my design work under"></div>
+      <div class="grid head-row">
+        <h2 id="sv-h" class="span-5" data-ar="خدمات التصميم والبناء">Design and build services</h2>
+        <p class="span-6 start-7 muted-lead" data-ar="أرسل لي رسمة أو وصفاً أو فكرة، وأردّ عليك بالبريد بما سأصنعه.">Send me a sketch, a brief or an idea, and I reply by email with what I would make.</p>
       </div>
+      <ul class="offers" role="list"><li><h3 class="offer__name" data-ar="تصميم التطبيقات والواجهات">App and UI design</h3><p class="offer__line" data-ar="شاشات ونظام تصميم في Figma، بالعربية والإنجليزية.">Screens and a design system in Figma, in Arabic and English.</p></li><li><h3 class="offer__name" data-ar="الشعارات والهوية البصرية">Logos and brand identity</h3><p class="offer__line" data-ar="اسم وعلامة وألوان تبقى واضحة حتى بحجم صورة الحساب.">A name, a mark and colours that still read at profile-picture size.</p></li><li><h3 class="offer__name" data-ar="المنشورات والفيديوهات القصيرة">Posts and reels</h3><p class="offer__line" data-ar="منشورات إنستغرام وكاروسيل وفيديوهات قصيرة مصنوعة بالكود باستخدام Remotion.">Instagram posts, carousels and short videos animated in code with Remotion.</p></li><li><h3 class="offer__name" data-ar="تطبيقات Flutter">Flutter apps</h3><p class="offer__line" data-ar="من تصميمي حتى تطبيق يعمل على Google Play.">From my design to a working app on Google Play.</p></li></ul>
     </div>
   </section>
 
-  <section class="section ground-surface" id="about" aria-labelledby="ab-h">
+  <section class="section about" id="about" aria-labelledby="ab-h">
     <div class="wrap">
-      <div class="grid">
-        <h2 id="ab-h" class="span-5" data-ar="طالب ومصمم ومطوّر Flutter">Student, designer and Flutter developer</h2>
-        <div class="span-6 start-7 stack-4">
+      <div class="about__grid">
+        <div class="about__photo"><img src="img/p/amer-table-1152.webp" srcset="img/p/amer-table-640.webp 640w, img/p/amer-table-1152.webp 1152w" sizes="(max-width: 1099px) 92vw, 680px" width="1152" height="720" alt="Amer in a white jacket, working on his laptop at a shared table" data-ar-alt="عامر بجاكيت أبيض يعمل على حاسوبه على طاولة مشتركة" loading="lazy" decoding="async" data-source="client" data-subject="Amer in a white jacket, working on his laptop at a shared table"></div>
+        <div class="about__text">
+          <h2 id="ab-h" data-ar="طالب ومصمم ومطوّر Flutter">Student, designer and Flutter developer</h2>
           <p class="about__p" data-ar="بدأت مع Figma بتطبيق سياحي صمّمته على مدى ثمانية أشهر. ثم أردت أن تصبح تصاميمي حقيقية، فتعلّمت Flutter ونشرت Bug Hunter بنفسي.">I started with Figma on a tourism app I designed over eight months. Then I wanted my designs to be real, so I learned Flutter and shipped Bug Hunter myself.</p>
           <p class="about__p" data-ar="أستخدم أدوات الذكاء الاصطناعي، وأكثرها Claude، لأسرع في الكود والفيديو. الأفكار وكل قرار أخير مني.">I use AI tools, mostly Claude, to move faster on code and video. The ideas and every final decision are mine.</p>
           <ul class="tools" aria-label="Tools I use" data-ar-aria="الأدوات التي أستخدمها"><li><img src="assets/icons/figma.svg" alt="" width="28" height="28" loading="lazy" decoding="async" data-icon="figma">Figma</li><li><img src="assets/icons/flutter.svg" alt="" width="28" height="28" loading="lazy" decoding="async" data-icon="flutter">Flutter</li><li><img src="assets/icons/react.svg" alt="" width="28" height="28" loading="lazy" decoding="async" data-icon="react">React and Remotion</li><li><img src="assets/icons/claude.svg" alt="" width="28" height="28" loading="lazy" decoding="async" data-icon="claude">Claude</li></ul>
         </div>
       </div>
-      <div class="frame frame--photo about-pic"><img class="frame__img" src="img/hero/travel-jo-2192.webp" srcset="img/hero/travel-jo-1096.webp 1096w, img/hero/travel-jo-2192.webp 2192w" sizes="(min-width: 1360px) 1280px, 94vw" width="2192" height="1013" alt="Five Travel JO screens from my first big Figma file: Petra, places, car rental and tour guides" data-ar-alt="خمس شاشات من Travel JO، أول ملف كبير لي في Figma: البتراء والأماكن وتأجير السيارات والمرشدون" loading="lazy" decoding="async" data-source="client" data-subject="Five Travel JO screens from my first big Figma file: Petra, places, car rental and tour guides"></div>
     </div>
   </section>
 </main>
@@ -241,29 +222,18 @@
         <p class="mail-row close-mail"><span data-ar="أخبرني بما تريد صنعه. أقرأ كل رسالة تصل إلى">Tell me what you are making. I read every message at</span> <span class="mail-pair"><a href="mailto:amer.mdddd.2007@gmail.com">amer.mdddd.2007@gmail.com</a><button class="copy-mail" type="button" data-copy="amer.mdddd.2007@gmail.com" aria-label="Copy the email address" data-ar-aria="انسخ عنوان البريد"><svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><svg class="i-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></button></span></p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="mailto:amer.mdddd.2007@gmail.com"><span data-ar="راسل عامر">Email Amer</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-3 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span><span data-ar="عامر الدلق">Amer AL Dalaq</span></a>
-          <p class="footer__lede" data-ar="أصمّم التطبيقات والشعارات والمنشورات والفيديوهات القصيرة، وأبني التطبيقات بـ Flutter.">I design apps, logos, posts and reels, and build the apps in Flutter.</p>
-          
-        <p class="footer__review" data-ar="تراجع أعمالي في التصميم؟ ابدأ بهذه الثلاثة:">Reviewing my design work? Start with these three:</p><ul class="footer__start"><li><a class="link" href="ieee-sight.html">IEEE SIGHT PU</a></li><li><a class="link" href="bug-hunter.html">Bug Hunter</a></li><li><a class="link" href="bug-hunter-launch.html" data-ar="إطلاق Bug Hunter">Bug Hunter launch</a></li></ul>
-        </div>
-        <div class="span-3 start-5 footer__col"><h3 data-ar="المشاريع">Projects</h3><ul><li><a href="bug-hunter.html" data-ar="Bug Hunter">Bug Hunter</a></li><li><a href="ieee-sight.html" data-ar="IEEE SIGHT PU">IEEE SIGHT PU</a></li><li><a href="reels.html" data-ar="فيديوهات ⁦@bughunter_code⁩">Reels for @bughunter_code</a></li><li><a href="bug-hunter-launch.html" data-ar="إطلاق Bug Hunter">Bug Hunter launch</a></li><li><a href="workplace.html" data-ar="محاكاة Virtual Workplace">Virtual Workplace simulation</a></li><li><a href="wasla.html" data-ar="هوية وموقع وَصلة">Wasla brand and website</a></li><li><a href="masar.html" data-ar="تطبيق مسار">Masar study app</a></li><li><a href="pocketdeck.html" data-ar="تطبيق PocketDeck">PocketDeck PC control app</a></li><li><a href="travel-jo.html" data-ar="تطبيق Travel JO">Travel JO tourism app</a></li></ul></div>
-        <div class="span-2 start-8 footer__col"><h3 data-ar="الصفحات">Pages</h3><ul><li><a href="#work" data-ar="الأعمال">Work</a></li><li><a href="#process" data-ar="الطريقة">Process</a></li><li><a href="#services" data-ar="الخدمات">Services</a></li><li><a href="#about" data-ar="عنّي">About</a></li></ul></div>
-        <div class="span-3 start-10 footer__col"><h3 data-ar="التواصل">Contact</h3><ul><li class="mail-row"><a href="mailto:amer.mdddd.2007@gmail.com">amer.mdddd.2007@gmail.com</a><button class="copy-mail" type="button" data-copy="amer.mdddd.2007@gmail.com" aria-label="Copy the email address" data-ar-aria="انسخ عنوان البريد"><svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><svg class="i-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></button></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 <span data-ar="عامر الدلق">Amer AL Dalaq</span></span>
-        <a class="lang-link" href="?lang=ar" lang="ar" data-lang-link>العربية</a>
-      </div>
+    <div class="closing__links foot">
+      <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span><span data-ar="عامر الدلق">Amer AL Dalaq</span></a>
+      <ul class="foot__links"><li><a href="#work" data-ar="الأعمال">Work</a></li><li><a href="#process" data-ar="الطريقة">Process</a></li><li><a href="#services" data-ar="الخدمات">Services</a></li><li><a href="#about" data-ar="عنّي">About</a></li><li><a class="lang-link" href="?lang=ar" lang="ar" data-lang-link>العربية</a></li></ul>
+      <p class="foot__legal">&copy; 2026 <span data-ar="عامر الدلق">Amer AL Dalaq</span></p>
     </div>
   </div>
 </footer>
 
 <nav class="actionbar" aria-label="Quick actions" data-ar-aria="إجراءات سريعة"><a class="btn btn--primary" href="mailto:amer.mdddd.2007@gmail.com" data-ar="راسل عامر">Email Amer</a></nav>
-<script type="module" src="site.js?v=e314c089"></script>
+<script type="module" src="site.js?v=666f2ce8"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
