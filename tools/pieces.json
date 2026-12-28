@@ -253,6 +253,39 @@
   ],
   "save": true
  },
+ "sufra/phone-hero": {
+  "f": "sufra-phone-hero",
+  "w": 720,
+  "h": 1558,
+  "widths": [
+   260,
+   520,
+   720
+  ],
+  "save": true
+ },
+ "sufra/phone-item": {
+  "f": "sufra-phone-item",
+  "w": 720,
+  "h": 1558,
+  "widths": [
+   260,
+   520,
+   720
+  ],
+  "save": true
+ },
+ "sufra/phone-track": {
+  "f": "sufra-phone-track",
+  "w": 720,
+  "h": 1558,
+  "widths": [
+   260,
+   520,
+   720
+  ],
+  "save": true
+ },
  "bug-hunter/design-system": {
   "f": "bug-hunter-design-system",
   "w": 2880,
@@ -264,14 +297,16 @@
   ],
   "save": true
  },
- "amer/coding": {
-  "f": "amer-coding",
-  "w": 1152,
-  "h": 720,
+ "bug-hunter/code-flutter": {
+  "f": "bug-hunter-code-flutter",
+  "w": 1550,
+  "h": 734,
   "widths": [
    640,
-   1152
-  ]
+   1280,
+   1550
+  ],
+  "save": true
  },
  "amer/table": {
   "f": "amer-table",
@@ -1241,6 +1276,83 @@
    260,
    520,
    720
+  ],
+  "save": true
+ },
+ "sufra/hero": {
+  "f": "sufra-hero",
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   2400
+  ],
+  "save": true
+ },
+ "sufra/qr": {
+  "f": "sufra-qr",
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   2400
+  ],
+  "save": true
+ },
+ "sufra/cashier": {
+  "f": "sufra-cashier",
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   2400
+  ],
+  "save": true
+ },
+ "sufra/kitchen": {
+  "f": "sufra-kitchen",
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   2400
+  ],
+  "save": true
+ },
+ "sufra/phone-menu": {
+  "f": "sufra-phone-menu",
+  "w": 720,
+  "h": 1558,
+  "widths": [
+   260,
+   520,
+   720
+  ],
+  "save": true
+ },
+ "sufra/phone-cart": {
+  "f": "sufra-phone-cart",
+  "w": 720,
+  "h": 1558,
+  "widths": [
+   260,
+   520,
+   720
+  ],
+  "save": true
+ },
+ "sufra/stock": {
+  "f": "sufra-stock",
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   2400
   ],
   "save": true
  }

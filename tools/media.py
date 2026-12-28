@@ -100,6 +100,8 @@ ITEMS = [
       for n in ['hero', 'designer', 'island', 'models', 'materials', 'phone-hero', 'phone-designer', 'phone-models']],
     *[('wasla-wood', n, r('15 Wood catalogue*', '?? ' + n + '.png'), WIDE, None)
       for n in ['hero', 'works', 'kinds', 'piece', 'draw', 'en-works', 'phone-hero', 'phone-kinds', 'phone-works', 'phone-piece']],
+    *[('sufra', n, r('16 Sufra*', '?? ' + n + '.png'), WIDE, None)
+      for n in ['hero', 'qr', 'cashier', 'kitchen', 'stock', 'phone-hero', 'phone-menu', 'phone-item', 'phone-cart', 'phone-track']],
     # IEEE SIGHT Philadelphia University
     ('ieee', 'post-right', one(os.path.join(IEEE, 'بوستات coming soon', 'ينشر أولاً.png')), POST, None),
     ('ieee', 'post-middle', one(os.path.join(IEEE, 'بوستات coming soon', 'ينشر ثانياً.png')), POST, None),

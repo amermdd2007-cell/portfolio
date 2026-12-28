@@ -407,15 +407,15 @@ html[lang="ar"] .fix-head h1 { font-size: clamp(34px, 3.9vw, 56px); line-height:
 /* zoomed in, or a smaller window: two a row (the first one with its words beside it, so no row has a hole) */
 @media (max-width: 1259px) {
   .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
-  .covers > :first-child { grid-column: 1 / -1; }
-  .covers > :first-child .cover { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; align-items: center; }
-  .covers > :first-child .cover__words { padding: 0; } .covers > :first-child .cover__name { font-size: 30px; line-height: 1.2; } .covers > :first-child .cover__line { font-size: 19px; margin-top: 8px; max-width: 26ch; }
+  .covers > :is(:first-child, :last-child:nth-child(even)) { grid-column: 1 / -1; }
+  .covers > :is(:first-child, :last-child:nth-child(even)) .cover { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; align-items: center; }
+  .covers > :is(:first-child, :last-child:nth-child(even)) .cover__words { padding: 0; } .covers > :is(:first-child, :last-child:nth-child(even)) .cover__name { font-size: 30px; line-height: 1.2; } .covers > :is(:first-child, :last-child:nth-child(even)) .cover__line { font-size: 19px; margin-top: 8px; max-width: 26ch; }
 }
 /* then one a row, the full width */
 @media (max-width: 899px) and (pointer: fine), (max-width: 639px) {
   .covers { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
-  .covers > :first-child .cover { display: block; }
-  .covers > :first-child .cover__words { padding: 14px 0 0; } .covers > :first-child .cover__name { font-size: 20px; } .covers > :first-child .cover__line { font-size: 16px; margin-top: 4px; max-width: 40ch; }
+  .covers > :is(:first-child, :last-child:nth-child(even)) .cover { display: block; }
+  .covers > :is(:first-child, :last-child:nth-child(even)) .cover__words { padding: 14px 0 0; } .covers > :is(:first-child, :last-child:nth-child(even)) .cover__name { font-size: 20px; } .covers > :is(:first-child, :last-child:nth-child(even)) .cover__line { font-size: 16px; margin-top: 4px; max-width: 40ch; }
 }
 @media (max-width: 639px) { .covers { margin-top: 28px; } }
 
@@ -514,7 +514,7 @@ button.shot:focus-visible { outline: 2px solid var(--p-action); outline-offset: 
   .covers .cover { grid-row: span 2; display: grid; grid-template-rows: subgrid; row-gap: 0; }
   .covers .cover__pic { align-self: end; }
 }
-@media (max-width: 1259px) { .covers > :first-child, .covers > :first-child .cover { grid-row: auto; grid-template-rows: none; } .covers > :first-child .cover__pic { align-self: center; } }
+@media (max-width: 1259px) { .covers > :is(:first-child, :last-child:nth-child(even)), .covers > :is(:first-child, :last-child:nth-child(even)) .cover { grid-row: auto; grid-template-rows: none; } .covers > :is(:first-child, :last-child:nth-child(even)) .cover__pic { align-self: center; } }
 @media (min-width: 1260px) {
   .steps > .step { grid-row: span 2; display: grid; grid-template-rows: subgrid; row-gap: 0; }
   .steps > .step > .set { align-self: end; }
@@ -525,14 +525,14 @@ button.shot:focus-visible { outline: 2px solid var(--p-action); outline-offset: 
 .show--workplace > .shot { flex: 0 0 calc((100% - .2 * var(--pg)) * 2 / 3); }
 @media (max-width: 1259px) {
   .show { margin-top: 30px; }
-  .show > .shot:nth-child(n + 5), :is(.show--wasla, .show--wasla-kitchen, .show--wasla-wood) > :nth-child(3), .show--reels > :nth-child(4), .show--bug-hunter-launch > :nth-child(3), .show--ieee-sight > :nth-child(2), .show > .set__col { display: none; }
+  .show > .shot:nth-child(n + 5), :is(.show--wasla, .show--wasla-kitchen, .show--wasla-wood, .show--sufra) > :nth-child(3), .show--reels > :nth-child(4), .show--bug-hunter-launch > :nth-child(3), .show--ieee-sight > :nth-child(2), .show > .set__col { display: none; }
   .show--workplace > .shot { flex-basis: 100%; }
 }
-@media (max-width: 959px) { .show > .shot:nth-child(n + 4), :is(.show--wasla, .show--wasla-kitchen, .show--wasla-wood) > :nth-child(2) { display: none; } }
+@media (max-width: 959px) { .show > .shot:nth-child(n + 4), :is(.show--wasla, .show--wasla-kitchen, .show--wasla-wood, .show--sufra) > :nth-child(2) { display: none; } }
 @media (max-width: 639px) {
   .show { margin-top: 28px; }
   .show > .shot:nth-child(n + 3) { display: none; }
-  :is(.show--wasla, .show--wasla-kitchen, .show--wasla-wood) > :first-child, .show--ieee-sight > :first-child { display: none; } :is(.show--wasla, .show--wasla-kitchen, .show--wasla-wood) > .shot:nth-child(n + 2), .show--ieee-sight > :nth-child(2) { display: block; }
+  :is(.show--wasla, .show--wasla-kitchen, .show--wasla-wood, .show--sufra) > :first-child, .show--ieee-sight > :first-child { display: none; } :is(.show--wasla, .show--wasla-kitchen, .show--wasla-wood, .show--sufra) > .shot:nth-child(n + 2), .show--ieee-sight > :nth-child(2) { display: block; }
 }
 
 /* the galleries: six screens in a row, three and three when the page is narrow or zoomed */

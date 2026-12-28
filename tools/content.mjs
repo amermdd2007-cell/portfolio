@@ -113,7 +113,7 @@ export const home = {
         en: 'I write the app from my own Figma file, in Arabic and English, and publish it on Google Play myself.',
         ar: 'أكتب التطبيق من ملف Figma الخاص بي، بالعربية والإنجليزية، وأنشره على Google Play بنفسي.',
       },
-      pics: ['amer/coding'],
+      pics: ['bug-hunter/code-flutter'],
     },
     {
       h: { en: 'Launch posts and reels in the app’s brand', ar: 'منشورات وفيديوهات الإطلاق بهوية التطبيق' },
@@ -138,8 +138,8 @@ export const home = {
   aboutH: { en: 'Student, designer and Flutter developer', ar: 'طالب ومصمم ومطوّر Flutter' },
   aboutP: [
     {
-      en: 'I started with Figma on a tourism app I designed over eight months. Then I wanted my designs to be real, so I learned Flutter and shipped Bug Hunter myself.',
-      ar: 'بدأت مع Figma بتطبيق سياحي صمّمته على مدى ثمانية أشهر. ثم أردت أن تصبح تصاميمي حقيقية، فتعلّمت Flutter ونشرت Bug Hunter بنفسي.',
+      en: 'I started with Figma in 2023, in grade 11, on a tourism app I designed over eight months. Then I wanted my designs to be real, so I learned Flutter and shipped Bug Hunter myself.',
+      ar: 'بدأت مع Figma عام 2023، وأنا في الصف الأول الثانوي، بتطبيق سياحي صمّمته على مدى ثمانية أشهر. ثم أردت أن تصبح تصاميمي حقيقية، فتعلّمت Flutter ونشرت Bug Hunter بنفسي.',
     },
     {
       en: 'I use AI tools, mostly Claude, to move faster on code and video. The ideas and every final decision are mine.',
@@ -967,11 +967,79 @@ export const projects = [
       },
     ],
   },
+  {
+    slug: 'sufra',   // no link to the demo, and the codes in the qr picture lead to example.com: Amer does not want visitors in it
+    name: { en: 'Sufra restaurant menu', ar: 'قائمة مطعم سُفرة' },
+    card: { en: 'A demo menu: order from your table, and the cashier and the kitchen get it.', ar: 'قائمة تجريبية: تطلب من طاولتك، فيصل الطلب إلى الكاش والمطبخ.' },
+    cover: ['sufra/phone-hero', 'sufra/phone-item', 'sufra/phone-track'],
+    show: ['sufra/hero', 'sufra/phone-hero', 'sufra/phone-track'],
+    coverAlt: { en: 'Three phone screens of the Sufra menu: the first screen, a mixed grill with its extras, and an order being cooked', ar: 'ثلاث شاشات هاتف من قائمة سُفرة: الشاشة الأولى، ومشاوي مشكّلة مع إضافاتها، وطلب قيد التحضير' },
+    title: { en: 'Sufra restaurant menu, by Amer AL Dalaq', ar: 'قائمة مطعم سُفرة، من عامر الدلق' },
+    desc: {
+      en: 'A demo restaurant menu: customers scan the code on the table and order from their phone, and the order reaches the cashier and the kitchen.',
+      ar: 'قائمة مطعم تجريبية: يمسح الزبون الكود الذي على الطاولة ويطلب من هاتفه، فيصل الطلب إلى الكاش والمطبخ.',
+    },
+    h1: { en: 'A restaurant menu with ordering from the table', ar: 'قائمة مطعم مع الطلب من الطاولة' },
+    lead: {
+      en: 'Sufra is a demo menu for restaurants. Customers scan the code on the table and order from their phone, and the order reaches the cashier and the kitchen. The dishes and prices are samples.',
+      ar: 'سُفرة قائمة تجريبية للمطاعم. يمسح الزبون الكود الذي على الطاولة ويطلب من هاتفه، فيصل الطلب إلى الكاش والمطبخ. الأصناف والأسعار للعرض فقط.',
+    },
+    facts: [
+      { en: 'Demo menu', ar: 'قائمة تجريبية' },
+      { en: '19 dishes and drinks', ar: '19 صنفاً' },
+      { en: 'Customer side in Arabic and English', ar: 'واجهة الزبون بالعربية والإنجليزية' },
+    ],
+    heroAlt: { en: 'The Sufra menu on a computer, and two of its phone screens', ar: 'قائمة سُفرة على الحاسوب، وشاشتان منها على الهاتف' },
+    storyH: { en: 'From the table to the kitchen', ar: 'من الطاولة إلى المطبخ' },
+    story: [
+      {
+        h: { en: 'A code for every table', ar: 'كود لكل طاولة' },
+        p: { en: 'One page prints a card for each table, and the order arrives with the table number on it.', ar: 'صفحة واحدة تطبع بطاقة لكل طاولة، ويصل الطلب وعليه رقم الطاولة.' },
+        pics: ['sufra/qr'],
+      },
+      {
+        h: { en: 'The cashier’s screen', ar: 'شاشة الكاش' },
+        p: { en: 'A new order rings until someone answers it. The cashier confirms or declines it, and sees which table wants the bill.', ar: 'يرنّ الطلب الجديد حتى يردّ عليه أحد. يؤكده الكاش أو يرفضه، ويرى أي طاولة تطلب الحساب.' },
+        pics: ['sufra/cashier'],
+      },
+      {
+        h: { en: 'The kitchen’s screen', ar: 'شاشة المطبخ' },
+        p: { en: 'Each order moves from waiting to cooking to ready, with the customer’s notes marked in yellow.', ar: 'ينتقل كل طلب من الانتظار إلى التحضير ثم الجاهز، وملاحظات الزبون معلّمة بالأصفر.' },
+        pics: ['sufra/kitchen'],
+      },
+    ],
+    galleries: [
+      {
+        h: { en: 'Ordering on a phone', ar: 'الطلب من الهاتف' },
+        p: { en: 'Customers pick extras, write a note for the kitchen and send the order. Then the same page shows its steps: received, confirmed, cooking and ready.', ar: 'يختار الزبون الإضافات، ويكتب ملاحظة للمطبخ، ويرسل الطلب. ثم تعرض الصفحة نفسها خطواته: وصل، تأكد، بالمطبخ، جاهز.' },
+        kind: 'phones',
+        items: [
+          ['sufra/phone-menu', 'The grills on the menu', 'قسم المشاوي في القائمة'],
+          ['sufra/phone-item', 'A mixed grill with its extras', 'مشاوي مشكّلة مع إضافاتها'],
+          ['sufra/phone-cart', 'The order before it is sent', 'الطلب قبل إرساله'],
+        ],
+      },
+      {
+        h: { en: 'Switching off a sold-out dish', ar: 'إطفاء صنف نفد' },
+        p: { en: 'The restaurant switches the dish off, and the menus open on the customers’ phones mark it as sold out.', ar: 'يطفئ المطعم الصنف، فتظهر عليه عبارة «خلص اليوم» في القوائم المفتوحة على هواتف الزبائن.' },
+        kind: 'desktop',
+        items: [
+          ['sufra/stock', 'The list of dishes with lamb chops switched off', 'قائمة الأصناف وريش الغنم مطفأة'],
+        ],
+      },
+    ],
+  },
 ];
 
 // ---------------------------------------------------------------- the words of each picture that is not in a gallery (those carry their own)
 // read by screen readers and shown over the picture when it is open; [English, Arabic]
 export const labels = {
+  'sufra/hero': ['The first screen of the Sufra menu', 'الشاشة الأولى من قائمة سُفرة'],
+  'sufra/phone-hero': ['The first screen on a phone at table 5', 'الشاشة الأولى على هاتف في الطاولة 5'],
+  'sufra/phone-track': ['An order being cooked, step by step', 'طلب قيد التحضير خطوة بخطوة'],
+  'sufra/qr': ['The cards to print, one code for each table', 'البطاقات الجاهزة للطباعة، كود لكل طاولة'],
+  'sufra/cashier': ['The cashier’s screen with orders from four tables', 'شاشة الكاش وفيها طلبات من أربع طاولات'],
+  'sufra/kitchen': ['The kitchen’s screen: waiting, cooking and ready', 'شاشة المطبخ: بالانتظار وقيد التحضير وجاهز'],
   'wasla-kitchen/hero': ['The first screen of the kitchens website', 'الشاشة الأولى من موقع المطابخ'],
   'wasla-kitchen/island': ['A green kitchen with an island in the 3D designer', 'مطبخ زيتي بجزيرة في المصمّم ⁦3D⁩'],
   'wasla-kitchen/models': ['The kitchens to pick from', 'المطابخ للاختيار'],
@@ -984,7 +1052,7 @@ export const labels = {
   'bug-hunter/design-system': ['The Bug Hunter 3.0 design system in Figma', 'نظام تصميم Bug Hunter 3.0 في Figma'],
   'bug-hunter/v2-home': ['Bug Hunter 2.0: home, with neon gradients', 'Bug Hunter 2.0: الرئيسية بتدرّجات النيون'],
   'bug-hunter/v2-level': ['Bug Hunter 2.0: a level', 'Bug Hunter 2.0: مرحلة'],
-  'amer/coding': ['Amer working on his laptop, seen from over his shoulder', 'عامر يعمل على حاسوبه، من فوق كتفه'],
+  'bug-hunter/code-flutter': ['Flutter code for a Bug Hunter screen, open in VS Code', 'كود Flutter لإحدى شاشات Bug Hunter مفتوح في VS Code'],
   'marketing/poster-dark': ['The dark A4 poster, with a QR code to Google Play', 'ملصق A4 الداكن مع رمز QR إلى Google Play'],
   'marketing/poster-light': ['The light A4 poster, with a QR code to Google Play', 'ملصق A4 الفاتح مع رمز QR إلى Google Play'],
   'marketing/update-post': ['The post for update 3.1.1', 'منشور تحديث 3.1.1'],
