@@ -95,6 +95,11 @@ ITEMS = [
     ('travel-jo', 'sheet', r('10 TRAVEL JO*', '01 Overview sheet 1.jpg'), WIDE, None),
     *[('travel-jo', n, r('10 TRAVEL JO*', 'screens', n + ' *'), PHONE, None)
       for n in ['001', '010', '012', '014', '017', '018', '022', '038', '049', '057', '066', '069']],
+    # Wasla demo websites: real captures of the sites (2560 wide on a computer, 720 wide on a phone)
+    *[('wasla-kitchen', n, r('14 Wasla Kitchens*', '?? ' + n + '.png'), WIDE, None)
+      for n in ['hero', 'designer', 'island', 'models', 'materials', 'phone-hero', 'phone-designer', 'phone-models']],
+    *[('wasla-wood', n, r('15 Wood catalogue*', '?? ' + n + '.png'), WIDE, None)
+      for n in ['hero', 'works', 'kinds', 'piece', 'draw', 'en-works', 'phone-hero', 'phone-kinds', 'phone-works', 'phone-piece']],
     # IEEE SIGHT Philadelphia University
     ('ieee', 'post-right', one(os.path.join(IEEE, 'بوستات coming soon', 'ينشر أولاً.png')), POST, None),
     ('ieee', 'post-middle', one(os.path.join(IEEE, 'بوستات coming soon', 'ينشر ثانياً.png')), POST, None),

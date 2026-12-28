@@ -231,6 +231,28 @@
   ],
   "save": true
  },
+ "wasla-kitchen/designer": {
+  "f": "wasla-kitchen-designer",
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   2400
+  ],
+  "save": true
+ },
+ "wasla-wood/hero": {
+  "f": "wasla-wood-hero",
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   2400
+  ],
+  "save": true
+ },
  "bug-hunter/design-system": {
   "f": "bug-hunter-design-system",
   "w": 2880,
@@ -1043,6 +1065,182 @@
   "h": 430,
   "widths": [
    197
+  ],
+  "save": true
+ },
+ "wasla-kitchen/hero": {
+  "f": "wasla-kitchen-hero",
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   2400
+  ],
+  "save": true
+ },
+ "wasla-kitchen/phone-hero": {
+  "f": "wasla-kitchen-phone-hero",
+  "w": 720,
+  "h": 1558,
+  "widths": [
+   260,
+   520,
+   720
+  ],
+  "save": true
+ },
+ "wasla-kitchen/phone-designer": {
+  "f": "wasla-kitchen-phone-designer",
+  "w": 720,
+  "h": 1558,
+  "widths": [
+   260,
+   520,
+   720
+  ],
+  "save": true
+ },
+ "wasla-kitchen/island": {
+  "f": "wasla-kitchen-island",
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   2400
+  ],
+  "save": true
+ },
+ "wasla-kitchen/models": {
+  "f": "wasla-kitchen-models",
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   2400
+  ],
+  "save": true
+ },
+ "wasla-kitchen/materials": {
+  "f": "wasla-kitchen-materials",
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   2400
+  ],
+  "save": true
+ },
+ "wasla-kitchen/phone-models": {
+  "f": "wasla-kitchen-phone-models",
+  "w": 720,
+  "h": 1558,
+  "widths": [
+   260,
+   520,
+   720
+  ],
+  "save": true
+ },
+ "wasla-wood/phone-hero": {
+  "f": "wasla-wood-phone-hero",
+  "w": 720,
+  "h": 1558,
+  "widths": [
+   260,
+   520,
+   720
+  ],
+  "save": true
+ },
+ "wasla-wood/phone-works": {
+  "f": "wasla-wood-phone-works",
+  "w": 720,
+  "h": 1558,
+  "widths": [
+   260,
+   520,
+   720
+  ],
+  "save": true
+ },
+ "wasla-wood/kinds": {
+  "f": "wasla-wood-kinds",
+  "w": 2532,
+  "h": 1582,
+  "widths": [
+   640,
+   1280,
+   2400
+  ],
+  "save": true
+ },
+ "wasla-wood/piece": {
+  "f": "wasla-wood-piece",
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   2400
+  ],
+  "save": true
+ },
+ "wasla-wood/draw": {
+  "f": "wasla-wood-draw",
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   2400
+  ],
+  "save": true
+ },
+ "wasla-wood/works": {
+  "f": "wasla-wood-works",
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   2400
+  ],
+  "save": true
+ },
+ "wasla-wood/en-works": {
+  "f": "wasla-wood-en-works",
+  "w": 2560,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   2400
+  ],
+  "save": true
+ },
+ "wasla-wood/phone-kinds": {
+  "f": "wasla-wood-phone-kinds",
+  "w": 720,
+  "h": 1558,
+  "widths": [
+   260,
+   520,
+   720
+  ],
+  "save": true
+ },
+ "wasla-wood/phone-piece": {
+  "f": "wasla-wood-phone-piece",
+  "w": 720,
+  "h": 1558,
+  "widths": [
+   260,
+   520,
+   720
   ],
   "save": true
  }

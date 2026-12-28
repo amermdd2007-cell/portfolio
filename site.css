@@ -525,14 +525,14 @@ button.shot:focus-visible { outline: 2px solid var(--p-action); outline-offset: 
 .show--workplace > .shot { flex: 0 0 calc((100% - .2 * var(--pg)) * 2 / 3); }
 @media (max-width: 1259px) {
   .show { margin-top: 30px; }
-  .show > .shot:nth-child(n + 5), .show--wasla > :nth-child(3), .show--reels > :nth-child(4), .show--bug-hunter-launch > :nth-child(3), .show--ieee-sight > :nth-child(2), .show > .set__col { display: none; }
+  .show > .shot:nth-child(n + 5), :is(.show--wasla, .show--wasla-kitchen, .show--wasla-wood) > :nth-child(3), .show--reels > :nth-child(4), .show--bug-hunter-launch > :nth-child(3), .show--ieee-sight > :nth-child(2), .show > .set__col { display: none; }
   .show--workplace > .shot { flex-basis: 100%; }
 }
-@media (max-width: 959px) { .show > .shot:nth-child(n + 4), .show--wasla > :nth-child(2) { display: none; } }
+@media (max-width: 959px) { .show > .shot:nth-child(n + 4), :is(.show--wasla, .show--wasla-kitchen, .show--wasla-wood) > :nth-child(2) { display: none; } }
 @media (max-width: 639px) {
   .show { margin-top: 28px; }
   .show > .shot:nth-child(n + 3) { display: none; }
-  .show--wasla > :first-child, .show--ieee-sight > :first-child { display: none; } .show--wasla > .shot:nth-child(n + 2), .show--ieee-sight > :nth-child(2) { display: block; }
+  :is(.show--wasla, .show--wasla-kitchen, .show--wasla-wood) > :first-child, .show--ieee-sight > :first-child { display: none; } :is(.show--wasla, .show--wasla-kitchen, .show--wasla-wood) > .shot:nth-child(n + 2), .show--ieee-sight > :nth-child(2) { display: block; }
 }
 
 /* the galleries: six screens in a row, three and three when the page is narrow or zoomed */

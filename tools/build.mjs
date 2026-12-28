@@ -8,8 +8,8 @@
 // (Amer bans random gradients, and every quiet ground the deal offers is a gradient field);
 // moments: liquid-type on the home statement, pinned-chapters on the home process and on every project story.
 import fs from 'node:fs';
-import { site, home, projects, labels, EMAIL, LINKEDIN, PLAY, IG_BH, IG_WASLA, WASLA_SITE, VWS, VWS_VIDEO } from './content.mjs';
-const LINKS = { PLAY, IG_BH, IG_WASLA, WASLA_SITE, VWS, VWS_VIDEO };
+import { site, home, projects, labels, EMAIL, LINKEDIN, PLAY, IG_BH, IG_WASLA, WASLA_SITE, KITCHEN_SITE, VWS, VWS_VIDEO } from './content.mjs';
+const LINKS = { PLAY, IG_BH, IG_WASLA, WASLA_SITE, KITCHEN_SITE, VWS, VWS_VIDEO };
 
 // tools/pieces.py: every picture as a file of its own, and the full-size file to save
 const pieces = fs.existsSync('tools/pieces.json') ? JSON.parse(fs.readFileSync('tools/pieces.json', 'utf8')) : {};
